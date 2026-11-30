@@ -50,7 +50,7 @@ export function longDate(iso: string): string {
 
 /** "Sat 14 Nov": how a chosen date reads back under a date box, whatever
  *  order the phone's own date box uses. */
-export function shortDay(iso: string): string {
+function shortDay(iso: string): string {
   return dayFormat.format(new Date(`${iso}T00:00:00Z`))
 }
 

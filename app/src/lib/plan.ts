@@ -5,13 +5,11 @@ import { friendlyError } from './errors'
 import { supabase } from './supabase'
 import { rules } from './rules'
 
-export const FREE_WEEKLY_REQUESTS = rules.requests.perWeekFree
+const FREE_WEEKLY_REQUESTS = rules.requests.perWeekFree
 /** Sodalis+ requests are unlimited to members; this only stops spam. */
-export const PLUS_WEEKLY_REQUESTS = rules.requests.plusSafetyCap
+const PLUS_WEEKLY_REQUESTS = rules.requests.plusSafetyCap
 /** Sodalis+ members only see a count when this close to the spam guard. */
 export const PLUS_SHOW_LEFT_BELOW = rules.requests.plusShowLeftBelow
-export const FREE_GROUPS = rules.groups.maxOwnedFree
-export const PLUS_GROUPS = rules.groups.maxOwnedPlus
 
 /** False when the database doesn't know about plans yet. */
 export async function hasPlus(): Promise<boolean> {

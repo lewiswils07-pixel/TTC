@@ -5,7 +5,7 @@ import { friendlyError } from './errors'
 import { isoDate } from './dates'
 import { supabase } from './supabase'
 
-export type Visibility = 'members' | 'hidden'
+type Visibility = 'members' | 'hidden'
 
 export type Trip = {
   id: number

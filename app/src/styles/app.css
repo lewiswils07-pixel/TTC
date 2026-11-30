@@ -73,8 +73,6 @@ legend { padding: 0; }
 .skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); }
 .skeleton-line { height: 14px; width: 70%; }
 .skeleton-line-short { width: 40%; }
-.skeleton-feed { gap: var(--space-3); }
-.skeleton-photo { height: clamp(240px, calc(100dvh - 560px), 500px); aspect-ratio: 3 / 4; max-width: 100%; margin-inline: auto; border-radius: var(--radius); }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 .loading { display: flex; align-items: center; gap: var(--space-3); color: var(--muted); padding: var(--space-6) 0; opacity: 0; animation: appear 0.2s ease-out 0.35s forwards; }
 @keyframes appear { to { opacity: 1; } }
@@ -803,7 +801,6 @@ html:has(.has-tabs) { scroll-padding: calc(var(--safe-top) + 76px) 0 calc(var(--
 .shared-interests h4 { margin: 0 0 var(--space-2); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .tag-place { background: var(--card); border: 1px solid var(--line); }
 .tag-place::before { content: '✈'; margin-right: 6px; color: var(--accent); }
-.tag-shared { background: color-mix(in srgb, var(--brand-gold) 18%, var(--card)); border: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); }
 .match-card .shared-interests { padding: 0; }
 .kpi-bar.is-zero { background: var(--line) !important; }
 

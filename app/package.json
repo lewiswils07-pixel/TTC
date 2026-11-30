@@ -25,7 +25,6 @@
     "react-router": "^8.4.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.5.2",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
     "@playwright/test": "^1.63.0",
