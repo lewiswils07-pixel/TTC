@@ -8,22 +8,6 @@ import { loadRequests, PLUS_SHOW_LEFT_BELOW, weeklyRequests } from '../lib/plan'
 import { MAX_NOTE } from '../lib/validation'
 import { Field } from './Field'
 
-/** Every interest two members share, as tags (Lewis, 5 Oct: show them all). */
-export function SharedInterests({ labels }: { labels: string[] }) {
-  return (
-    <div className="shared-interests">
-      <h4>Interests you share</h4>
-      <ul className="chip-list">
-        {labels.map((label) => (
-          <li key={label} className="tag tag-shared">
-            {label}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 type Person = {
   profile_id: string
   display_name: string

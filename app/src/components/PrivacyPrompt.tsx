@@ -38,7 +38,7 @@ export function PrivacyPrompt() {
   return <PrivacyDialog onChoose={choose} onManage={() => setShow(false)} />
 }
 
-export function PrivacyDialog({ onChoose, onManage }: { onChoose: (c: PrivacyChoices) => void; onManage: () => void }) {
+function PrivacyDialog({ onChoose, onManage }: { onChoose: (c: PrivacyChoices) => void; onManage: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const title = useId()
   const text = useId()

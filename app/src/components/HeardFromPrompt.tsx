@@ -59,7 +59,7 @@ export function HeardFromPrompt() {
   return <HeardFromDialog onPick={(v) => void saveHeardFrom(userId, v).catch(() => undefined).finally(close)} onSkip={close} />
 }
 
-export function HeardFromDialog({ onPick, onSkip }: { onPick: (value: HeardFrom) => void; onSkip: () => void }) {
+function HeardFromDialog({ onPick, onSkip }: { onPick: (value: HeardFrom) => void; onSkip: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const title = useId()
   useEffect(() => {

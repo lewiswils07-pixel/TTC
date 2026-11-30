@@ -100,7 +100,7 @@ async function fromWikipedia(city: string, region: string | null, country: strin
 
 /** A landscape photo of a place: Unsplash first, then the place's Wikipedia photo. Null when there's neither (the branded art shows instead).
  *  `country` is the two-letter code; `region` the county or region, both to find the right place. */
-export function cityPhoto(city: string, country?: string | null, region?: string | null): Promise<CityPhoto | null> {
+function cityPhoto(city: string, country?: string | null, region?: string | null): Promise<CityPhoto | null> {
   const place = placeKey(city, country)
   const saved = cached(place)
   if (saved !== undefined) return Promise.resolve(saved)

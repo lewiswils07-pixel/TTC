@@ -17,7 +17,7 @@ export type Filters = {
 } & Record<PlusFilter, string[]>
 
 /** Every chip filter: travel style (free since 23 Oct) and holiday preferences (Sodalis+). */
-export const PLUS_FILTERS = ['paces', 'budgets', 'styles', 'movings', 'travel_oftens', 'bookings', 'group_sizes', 'stays', 'lengths', 'seasons'] as const
+const PLUS_FILTERS = ['paces', 'budgets', 'styles', 'movings', 'travel_oftens', 'bookings', 'group_sizes', 'stays', 'lengths', 'seasons'] as const
 export type PlusFilter = (typeof PLUS_FILTERS)[number]
 export const NO_PLUS_FILTERS = Object.fromEntries(PLUS_FILTERS.map((k) => [k, []])) as unknown as Record<PlusFilter, string[]>
 

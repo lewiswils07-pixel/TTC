@@ -36,7 +36,7 @@ export type FeedPerson = {
 }
 
 /** Shared interests needed for the “Similar interests” callout (out of the ones each member picks). */
-export const SIMILAR_INTERESTS = 3
+const SIMILAR_INTERESTS = 3
 
 /** `trip` is a trip at the same time as one of yours; `trip-close` is on nearby dates.
  *  `hint` is read out after the text, since the two differ only by colour on screen. */
@@ -108,7 +108,7 @@ export async function loadFeed(): Promise<FeedPerson[]> {
 }
 
 /** Which of these people used the app recently. Empty if the database can't say yet. */
-export async function recentlyOnline(ids: string[]): Promise<Set<string>> {
+async function recentlyOnline(ids: string[]): Promise<Set<string>> {
   if (!ids.length) return new Set()
   const { data, error } = await supabase.rpc('recently_online', { p_ids: ids.slice(0, 100) })
   return new Set(error ? [] : ((data ?? []) as string[]))

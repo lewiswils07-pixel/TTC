@@ -78,7 +78,7 @@ function writeStore() {
 }
 
 /** A photo's link if we already have a fresh one, without waiting. */
-export function cachedPhotoUrl(path: string | null | undefined): string | null {
+function cachedPhotoUrl(path: string | null | undefined): string | null {
   if (!path) return null
   const link = links.get(path)
   return link && Date.now() - link.at < REUSE_MS ? link.url : null

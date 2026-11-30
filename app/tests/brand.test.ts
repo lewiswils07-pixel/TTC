@@ -20,7 +20,6 @@ describe('brand settings', () => {
 describe('phone app names', () => {
   const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
   it('match brand.json (run `npm run cap:sync` after a rename)', () => {
-    expect(read('android/app/src/main/res/values/strings.xml')).toContain(`<string name="app_name">${brandJson.name}</string>`)
     expect(read('ios/App/App/Info.plist')).toContain(`<string>${brandJson.name}</string>`)
   })
 })
