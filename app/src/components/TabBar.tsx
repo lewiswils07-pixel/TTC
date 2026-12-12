@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { NavLink } from 'react-router'
 import { MessageCircle, Plane, UserRound, type LucideIcon } from 'lucide-react'
+import { tap } from '../lib/native'
 import { cachedTabCounts, loadTabCounts, type Tab } from '../lib/tabCounts'
 
 export type { Tab }
@@ -51,7 +52,10 @@ export function TabBar({ current: shown, top = false }: { current: Tab; top?: bo
                 className={tab === current ? 'tab is-current' : 'tab'}
                 aria-current={tab === current ? 'page' : undefined}
                 // Slide straight away, before the next screen has loaded.
-                onClick={() => setSlider(i)}
+                onClick={() => {
+                  setSlider(i)
+                  if (tab !== current) tap()
+                }}
               >
                 <span className="tab-icon" aria-hidden="true">
                   <Icon size={22} strokeWidth={tab === current ? 2.1 : 1.8} aria-hidden={true} focusable={false} />

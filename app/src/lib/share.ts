@@ -5,6 +5,7 @@ import { friendlyError } from './errors'
 import { brand } from './brand'
 import { supabase } from './supabase'
 import { rules } from './rules'
+import { publicOrigin } from './native'
 
 export const MAX_PLACE = rules.meetups.placeMax
 export const MAX_NOTE = rules.meetups.noteMax
@@ -78,7 +79,7 @@ export async function viewShare(token: string): Promise<SharedMeetup | null> {
 }
 
 function shareUrl(token: string): string {
-  return `${window.location.origin}/safe/${token}`
+  return `${publicOrigin()}/safe/${token}`
 }
 
 /** Opens the phone's share sheet, or copies the link where there isn't one. Returns what happened. */

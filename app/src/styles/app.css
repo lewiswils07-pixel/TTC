@@ -2613,3 +2613,15 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .safety-promise.is-compact h2 { font-size: 1rem; }
 .hello .safety-promise { width: 100%; margin: 0; text-align: left; }
 .plus-year { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--ink-soft); }
+
+/* Inside the iPhone app: feel like an app, not a web page. No grey flash on tap, no
+   "copy / look up" pop-up when a button or picture is held, and no rubber-band past the page. */
+.is-native {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+.is-native :is(a, button, label, img, .tabbar, .chip) {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

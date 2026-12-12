@@ -8,9 +8,11 @@ import { count, rules } from '../../lib/rules'
 import { myPriceTest, notePlusInterest, plusPrice, plusYear, plusUntil, pounds, stopMyPlus } from '../../lib/plan'
 import { useConfirm } from '../../lib/useConfirm'
 import { CloseIcon } from '../../components/Icons'
+import { isIOSApp } from '../../lib/native'
 
 /** What Sodalis+ lets them do, and how long they have it. Members in the pricing test see their
- *  test price and a Join button; a tap is only counted, nothing is charged (rules.pricingTest). */
+ *  test price and a Join button; a tap is only counted, nothing is charged (rules.pricingTest).
+ *  In the iPhone app there are no prices or Join button: Apple only allows paid plans through its own payments. */
 export function PlusPanel({ from }: { from: string | null }) {
   const [until, setUntil] = useState<string | null | undefined | 'loading'>('loading')
   const [test, setTest] = useState<{ price_pence: number; joined: boolean } | null>(null)
@@ -19,6 +21,7 @@ export function PlusPanel({ from }: { from: string | null }) {
   const { ask, dialog } = useConfirm()
   useEffect(() => {
     plusUntil().then(setUntil, () => setUntil(undefined))
+    if (isIOSApp) return
     myPriceTest().then((t) => {
       setTest(t)
       if (t) notePlusInterest('view', from).catch(() => undefined)
@@ -85,50 +88,52 @@ export function PlusPanel({ from }: { from: string | null }) {
         <h1>{brand.plusName}</h1>
         <p>More ways to find good company for every trip.</p>
       </div>
-      <section className="card plus-offer" aria-label={`Your ${brand.plusName}`}>
-        {has ? (
-          <>
-            <span className="plus-eyebrow">You have {brand.plusName}</span>
-            <h2>{until ? `Free until ${date(until)}` : 'Yours, with no end date'}</h2>
-            {until && <p className="hint">When the free months end, you move to the free plan on your own. We never ask for a card, so there’s nothing to cancel.</p>}
-            <button type="button" className="btn btn-secondary btn-small" onClick={stop}>
-              Stop {brand.plusName} now
-            </button>
-          </>
-        ) : (
-          <>
-            <span className="plus-eyebrow">Coming soon</span>
-            <h2>
-              {test ? pounds(test.price_pence) : plusPrice()} <span>a month</span>
-            </h2>
-            {/* The price test compares monthly prices only, so its members don't see the yearly one. */}
-            {!test && (
-              <p className="plus-year">
-                or <strong>{plusYear().price} a year</strong> <span className="tag tag-plus">Save {plusYear().save}%</span>
-              </p>
-            )}
-            {test?.joined ? (
-              <p className="notice notice-success" role="status">
-                Thanks, you’re on the list. {brand.plusName} isn’t open yet, so nothing has been charged. We’ll tell you when it starts.
-              </p>
-            ) : (
-              <>
-                <p className="hint">{stopped ? 'You’re on the free plan now. ' : ''}When it starts you can stop it any time in one tap.</p>
-                {test && (
-                  <button type="button" className="btn btn-primary btn-block" onClick={join}>
-                    Join {brand.plusName}
-                  </button>
-                )}
-              </>
-            )}
-          </>
-        )}
-        {error && (
-          <p className="notice notice-error" role="alert">
-            {error}
-          </p>
-        )}
-      </section>
+      {(has || !isIOSApp) && (
+        <section className="card plus-offer" aria-label={`Your ${brand.plusName}`}>
+          {has ? (
+            <>
+              <span className="plus-eyebrow">You have {brand.plusName}</span>
+              <h2>{until ? `Free until ${date(until)}` : 'Yours, with no end date'}</h2>
+              {until && <p className="hint">When the free months end, you move to the free plan on your own. We never ask for a card, so there’s nothing to cancel.</p>}
+              <button type="button" className="btn btn-secondary btn-small" onClick={stop}>
+                Stop {brand.plusName} now
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="plus-eyebrow">Coming soon</span>
+              <h2>
+                {test ? pounds(test.price_pence) : plusPrice()} <span>a month</span>
+              </h2>
+              {/* The price test compares monthly prices only, so its members don't see the yearly one. */}
+              {!test && (
+                <p className="plus-year">
+                  or <strong>{plusYear().price} a year</strong> <span className="tag tag-plus">Save {plusYear().save}%</span>
+                </p>
+              )}
+              {test?.joined ? (
+                <p className="notice notice-success" role="status">
+                  Thanks, you’re on the list. {brand.plusName} isn’t open yet, so nothing has been charged. We’ll tell you when it starts.
+                </p>
+              ) : (
+                <>
+                  <p className="hint">{stopped ? 'You’re on the free plan now. ' : ''}When it starts you can stop it any time in one tap.</p>
+                  {test && (
+                    <button type="button" className="btn btn-primary btn-block" onClick={join}>
+                      Join {brand.plusName}
+                    </button>
+                  )}
+                </>
+              )}
+            </>
+          )}
+          {error && (
+            <p className="notice notice-error" role="alert">
+              {error}
+            </p>
+          )}
+        </section>
+      )}
       {dialog}
       <h2 className="list-label">Free for everyone</h2>
       <ul className="card plus-free">

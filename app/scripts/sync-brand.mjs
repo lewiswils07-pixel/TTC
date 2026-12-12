@@ -1,4 +1,4 @@
-// Copies the app name from brand.json into the iPhone and Android projects,
+// Copies the app name from brand.json into the iPhone project,
 // which keep their own copy. Run by `npm run cap:sync`.
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -15,5 +15,6 @@ function edit(path, pattern, replacement) {
   }
 }
 
-const name = xmlEscape(brand.name)
+// The short name fits under the icon on the home screen; the App Store listing keeps the full name.
+const name = xmlEscape(brand.shortName)
 edit('ios/App/App/Info.plist', /(<key>CFBundleDisplayName<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${name}$2`)
