@@ -1,0 +1,12 @@
+{
+  // For `npm run typecheck` only: the shared files in ../app/src/lib are checked against this app's
+  // copies of React and Supabase, as they run on the phone. (Metro reads tsconfig.json, not this file.)
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@lib/*": ["../app/src/lib/*"],
+      "react": ["./node_modules/@types/react"],
+      "@supabase/supabase-js": ["./node_modules/@supabase/supabase-js"]
+    }
+  }
+}
