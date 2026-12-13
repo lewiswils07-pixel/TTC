@@ -17,9 +17,9 @@ describe('brand settings', () => {
   })
 })
 
-describe('iPhone app name', () => {
+describe('phone app names', () => {
   const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
-  it('matches brand.json shortName (run `npm run cap:sync` after a rename)', () => {
-    expect(read('ios/App/App/Info.plist')).toContain(`<string>${brandJson.shortName}</string>`)
+  it('match brand.json (run `npm run cap:sync` after a rename)', () => {
+    expect(read('ios/App/App/Info.plist')).toContain(`<string>${brandJson.name}</string>`)
   })
 })

@@ -13,7 +13,6 @@ import { loadCard, type CardAnswer } from '../../lib/card'
 import { monthName, shortDates } from '../../lib/dates'
 import { nearYou, NOT_NOW_DAYS, type FeedPerson } from '../../lib/feed'
 import { plusLink } from '../../lib/plan'
-import { tap } from '../../lib/native'
 import { fitWords, homeLabel, listLabels, LOTS_IN_COMMON } from '../../lib/matching'
 import { ageLabel, BOOKING, GROUP_SIZES, HOLIDAY_QUESTIONS, labelFor, MOVING, ROOM_SHARING, TRAVEL_OFTEN } from '../../lib/options'
 import { usePhotoUrl } from '../../lib/photo'
@@ -190,16 +189,7 @@ function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onS
         <button type="button" className="btn btn-secondary" onClick={onNotNow} aria-label={`Not now: ${person.display_name}`}>
           Not now
         </button>
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={requests.left <= 0}
-          onClick={() => {
-            tap()
-            setConnecting(true)
-          }}
-          aria-label={`Connect with ${person.display_name}`}
-        >
+        <button type="button" className="btn btn-primary" disabled={requests.left <= 0} onClick={() => setConnecting(true)} aria-label={`Connect with ${person.display_name}`}>
           {requests.left > 0 && <UserPlus size={20} strokeWidth={2} aria-hidden="true" />}
           {requests.left > 0 ? 'Connect' : 'No requests left this week'}
         </button>

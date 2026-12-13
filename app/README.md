@@ -2,7 +2,7 @@
 
 The signed-in part of the club: sign-in with an email code, profile set-up,
 and (from week 2) trips, suggestions, connections and chat. A Vite + React +
-TypeScript web app, wrapped as an iPhone app with Capacitor (`ios/`).
+TypeScript web app, wrapped as iPhone and Android apps with Capacitor.
 
 ## Renaming the club
 
@@ -37,13 +37,8 @@ Supabase's Auth settings.
     npm run lint
     npm test
     npm run build         # type check + production build into dist/
-    npm run ios           # build, copy into ios/ and open in Xcode (Mac)
-
-iPhone app notes: `src/lib/native.ts` holds the app-only bits (status bar,
-launch screen, taps you can feel, `isIOSApp`). The iPhone app hides Sodalis+
-prices and Join buttons, because Apple only allows paid plans through its own
-in-app purchase. The icon and launch screen in `ios/App/App/Assets.xcassets`
-are drawn from the logos in `src/lib/logo.ts` and the colours in `brand.json`.
+    npm run cap:sync      # build and copy into ios/
+    npx cap open ios      # open in Xcode (Mac)
 
 Database (from the repo root, needs Docker):
 
