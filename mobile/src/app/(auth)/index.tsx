@@ -7,7 +7,7 @@ import { brand } from '@lib/brand'
 import { useSession } from '@lib/session-context'
 import { Button, H1, P, s as kit } from '../../ui/kit'
 import { Logo } from '../../ui/logo'
-import { openWeb } from '../../ui/web'
+import { go } from '../../ui/links'
 import { colors, space } from '../../theme'
 
 export default function Welcome() {
@@ -28,15 +28,15 @@ export default function Welcome() {
         <Button title="Sign in" kind="secondary" onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'signin' } })} />
         <Text style={[kit.hint, { textAlign: 'center' }]}>
           By continuing you agree to our{' '}
-          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => openWeb('/terms')}>
+          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => go('/terms')}>
             terms
           </Text>
           ,{' '}
-          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => openWeb('/privacy')}>
+          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => go('/privacy')}>
             privacy notice
           </Text>{' '}
           and{' '}
-          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => openWeb('/community-rules')}>
+          <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => go('/community-rules')}>
             community rules
           </Text>
           .

@@ -3,7 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@lib/*": ["../app/src/lib/*"]
+      "@lib/*": ["../app/src/lib/*"],
+      "@web/*": ["../app/src/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

@@ -33,11 +33,7 @@ const config: ExpoConfig = {
   ios: {
     bundleIdentifier: brand.appId,
     supportsTablet: false,
-    infoPlist: {
-      ITSAppUsesNonExemptEncryption: false,
-      NSCameraUsageDescription: 'To take a profile photo, so members can see who they’re chatting with.',
-      NSPhotoLibraryUsageDescription: 'To choose profile photos from your library.',
-    },
+    infoPlist: { ITSAppUsesNonExemptEncryption: false },
   },
   plugins: [
     'expo-router',
@@ -45,6 +41,9 @@ const config: ExpoConfig = {
     'expo-font',
     'expo-image',
     'expo-web-browser',
+    ['expo-image-picker', { photosPermission: 'To choose profile photos from your library.', cameraPermission: 'To take a profile photo, so members can see who they’re chatting with.' }],
+    ['expo-location', { locationWhenInUsePermission: 'To set your home town and show how far away members are. Your exact spot is never shown.' }],
+    '@react-native-community/datetimepicker',
   ],
   extra: {
     supabaseUrl: env.VITE_SUPABASE_URL,

@@ -17,6 +17,8 @@ export function useChecks<K extends string>(errors: Record<K, string | null>) {
     setSubmitted(true)
     const first = (Object.keys(errors) as K[]).find((k) => errors[k])
     if (!first) return true
+    // The iPhone app shows the error by the field without moving focus.
+    if (typeof document === 'undefined') return false
     requestAnimationFrame(() => {
       const el = document.querySelector<HTMLElement>(
         `[data-field="${first}"] input, [data-field="${first}"] textarea, [data-field="${first}"] select, [data-field="${first}"] .range-day:not(:disabled)`,

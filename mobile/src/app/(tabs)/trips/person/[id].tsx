@@ -4,7 +4,7 @@ import { Ellipsis, UsersRound } from 'lucide-react-native'
 import { useEffect, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { peek } from '@lib/cache'
-import { questionText, loadCard, type CardAnswer } from '@lib/card'
+import { loadCard, type CardAnswer } from '@lib/card'
 import { monthName, shortDates } from '@lib/dates'
 import type { FeedPerson } from '@lib/feed'
 import { loadExtras, type MemberExtras } from '@lib/member'
@@ -13,6 +13,7 @@ import { useSession } from '@lib/session-context'
 import { wishlistOf } from '@lib/trips'
 import { useMyProfile } from '@lib/useMyProfile'
 import { Card, H2, Loading, P, Page, s as kit } from '../../../../ui/kit'
+import { CardBack, ProfileExtras } from '../../../../ui/extras'
 import { PersonHead, WhatYouShare } from '../../../../ui/person'
 import { onBlocked, safetyMenu } from '../../../../ui/safety'
 import { colors, fonts, radius, space } from '../../../../theme'
@@ -71,6 +72,11 @@ export default function PersonPage() {
         <Card>
           <WhatYouShare person={person} extras={extras} mine={mine} />
         </Card>
+        {extras && (extras.photo_book.length > 0 || Object.keys(extras.holiday_prefs ?? {}).length > 0) && (
+          <Card style={{ gap: space[3] }}>
+            <ProfileExtras extras={extras} name={name} />
+          </Card>
+        )}
         {person.trips.length > 0 && (
           <Card style={{ gap: space[3] }}>
             <H2>Trips you have in common</H2>
@@ -108,15 +114,8 @@ export default function PersonPage() {
             <P muted>Loading their answers…</P>
           ) : answers === 'error' ? (
             <P muted>We couldn’t load this just now.</P>
-          ) : answers.length === 0 ? (
-            <P muted>{name} hasn’t filled in the back of their card yet.</P>
           ) : (
-            answers.map((x) => (
-              <View key={x.q} style={{ gap: 2 }}>
-                <Text style={kit.hint}>{questionText(x.q)}</Text>
-                <P>{x.a}</P>
-              </View>
-            ))
+            <CardBack name={name} answers={answers} />
           )}
         </Card>
         {style.length > 0 && (

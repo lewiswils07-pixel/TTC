@@ -7,12 +7,14 @@ import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 import { useCallback, useEffect, useState } from 'react'
 import { needsPasswordChoice } from '@lib/auth'
+import { installGeolocation } from '../platform/geolocation'
 import { installStorage } from '../platform/storage'
 import { SessionProvider } from '../session'
 import { colors, fonts } from '../theme'
 
 // Keep the launch screen (logo on cream) up until the first screen is ready.
 void SplashScreen.preventAutoHideAsync()
+installGeolocation()
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, Newsreader_500Medium })
@@ -48,7 +50,8 @@ export default function RootLayout() {
               </Stack.Protected>
               <Stack.Protected guard={inside}>
                 <Stack.Screen name="(tabs)" />
-                <Stack.Screen name="finish-setup" />
+                <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+                <Stack.Screen name="welcome" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="report" options={{ presentation: 'formSheet', headerShown: true, title: 'Report', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
               </Stack.Protected>
             </Stack>

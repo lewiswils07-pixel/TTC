@@ -1,6 +1,9 @@
 import { Stack } from 'expo-router'
 import { colors, fonts } from '../../../theme'
 
+// A screen opened straight from elsewhere still has the tab's first screen under it, for Back.
+export const unstable_settings = { initialRouteName: 'index' }
+
 export default function TabStack() {
   return (
     <Stack

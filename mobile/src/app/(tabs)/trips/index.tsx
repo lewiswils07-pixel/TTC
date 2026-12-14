@@ -1,6 +1,6 @@
 // Trips: your trips along the top, then the people going your way one at a time, with Connect or Not now.
 // The iPhone version of the web app's Who's going (../app/src/routes/ForYou.tsx), using the same data code.
-import { router, Stack } from 'expo-router'
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ellipsis, Plane, Plus, Sparkles } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native'
@@ -22,7 +22,7 @@ import { Button, Card, Empty, Field, H2, Loading, Notice, P, s as kit, tap } fro
 import { Logo } from '../../../ui/logo'
 import { PersonHead, WhatYouShare } from '../../../ui/person'
 import { onBlocked, safetyMenu } from '../../../ui/safety'
-import { openWeb } from '../../../ui/web'
+import { go } from '../../../ui/links'
 import { colors, fonts, radius, space } from '../../../theme'
 
 type Requests = { left: number; limit: number; plus: boolean }
@@ -72,9 +72,17 @@ export default function WhosGoing() {
     }
   }, [me, visible])
 
+  // Back from adding a trip or changing filters: show who's going now.
+  useFocusEffect(
+    useCallback(() => {
+      void load()
+    }, [load]),
+  )
+  // Opened from a trip page: just the people going there.
+  const { trip: tripParam } = useLocalSearchParams<{ trip?: string }>()
   useEffect(() => {
-    void load()
-  }, [load])
+    if (tripParam) setOnly(tripParam)
+  }, [tripParam])
   useEffect(
     () =>
       onBlocked((id, message) => {
@@ -121,7 +129,7 @@ export default function WhosGoing() {
 
   return (
     <>
-      <Stack.Screen options={{ headerTitle: () => <Logo height={30} />, headerRight: () => <Button kind="link" title="Filters" onPress={() => openWeb('/filters')} /> }} />
+      <Stack.Screen options={{ headerTitle: () => <Logo height={30} />, headerRight: () => <Button kind="link" title="Filters" onPress={() => go('/filters')} /> }} />
       <ScrollView
         style={kit.page}
         contentContainerStyle={kit.pageInner}
@@ -154,7 +162,10 @@ export default function WhosGoing() {
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <H2>Your trips</H2>
-              <Button kind="link" title="Add a trip" icon={<Plus size={16} color={colors.accent} />} onPress={() => openWeb('/trips/new')} />
+              <View style={{ flexDirection: 'row' }}>
+                {myTrips.length > 0 && <Button kind="link" title="See all" onPress={() => router.push('/trips/mine')} />}
+                <Button kind="link" title="Add a trip" icon={<Plus size={16} color={colors.accent} />} onPress={() => go('/trips/new')} />
+              </View>
             </View>
             {trips.length > 0 ? (
               <ScrollView
@@ -198,7 +209,7 @@ export default function WhosGoing() {
               </ScrollView>
             ) : (
               <Card>
-                <Pressable accessibilityRole="button" onPress={() => openWeb('/trips/new')} style={{ gap: 4 }}>
+                <Pressable accessibilityRole="button" onPress={() => go('/trips/new')} style={{ gap: 4 }}>
                   <Text style={kit.strong}>Where are you off to next?</Text>
                   <P muted>Add a trip to see who’s going when you are.</P>
                 </Pressable>
@@ -240,7 +251,7 @@ export default function WhosGoing() {
             )}
             {people.length === 0 && (
               <Empty title="You’ve seen everyone for now" text="New members join every week. Widen your filters or add another trip to meet more people going your way.">
-                <Button title="Add a trip" onPress={() => openWeb('/trips/new')} style={{ alignSelf: 'stretch' }} />
+                <Button title="Add a trip" onPress={() => go('/trips/new')} style={{ alignSelf: 'stretch' }} />
                 {skipped > 0 && <Button kind="link" title={`Show the ${count(skipped, 'person', 'people')} you passed on`} onPress={showSkipped} />}
               </Empty>
             )}
@@ -350,7 +361,7 @@ function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onS
         </P>
         <View style={{ flexDirection: 'row', gap: space[3] }}>
           <Button flex kind="secondary" title="Not yet" onPress={() => setConnecting(false)} />
-          <Button flex title="Add a photo" onPress={() => openWeb(stepLink('photo'))} />
+          <Button flex title="Add a photo" onPress={() => go(stepLink('photo', '/connections'))} />
         </View>
       </View>
     )

@@ -1,10 +1,7 @@
 import { Link } from 'react-router'
 import { brand } from '../lib/brand'
-import { sameTime, type FeedPerson } from '../lib/feed'
+import { goingWhenYouAre, type FeedPerson } from '../lib/feed'
 import { Avatar } from './Avatar'
-
-/** Members going to the same place as you, at the same time (with a trip to match one of yours). */
-export const goingWhenYouAre = (people: FeedPerson[]) => people.filter((p) => sameTime(p) && p.trip_id !== null)
 
 /** “Trips in common”: a quiet row of faces that opens the Sodalis+ page. Hidden when there's no one. */
 export function SameTimeStrip({ people }: { people: FeedPerson[] }) {

@@ -13,7 +13,7 @@ import { loadRequests, requestsLeftText } from '@lib/plan'
 import { refreshTabCounts } from '@lib/tabCounts'
 import { Avatar, Button, Card, Empty, H2, Loading, Notice, P, Page, s as kit } from '../../../ui/kit'
 import { onBlocked, safetyMenu } from '../../../ui/safety'
-import { openWeb } from '../../../ui/web'
+import { go } from '../../../ui/links'
 import { colors, fonts, space } from '../../../theme'
 
 export default function Requests() {
@@ -67,7 +67,7 @@ export default function Requests() {
         {items && received.length > 0 && <P muted>Members who’d like to connect with you.</P>}
         {items && received.length === 0 && (
           <Empty title="No requests right now" text="When a member asks to connect, you’ll see it here. Adding a trip helps people find you.">
-            <Button title="Add a trip" onPress={() => openWeb('/trips/new')} style={{ alignSelf: 'stretch' }} />
+            <Button title="Add a trip" onPress={() => go('/trips/new')} style={{ alignSelf: 'stretch' }} />
             <Button kind="secondary" title="Back to your chats" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
           </Empty>
         )}

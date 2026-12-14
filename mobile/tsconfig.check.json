@@ -5,6 +5,7 @@
   "compilerOptions": {
     "paths": {
       "@lib/*": ["../app/src/lib/*"],
+      "@web/*": ["../app/src/*"],
       "react": ["./node_modules/@types/react"],
       "@supabase/supabase-js": ["./node_modules/@supabase/supabase-js"]
     }

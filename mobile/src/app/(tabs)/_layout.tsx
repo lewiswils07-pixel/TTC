@@ -31,7 +31,7 @@ export default function TabsLayout() {
   }, [])
 
   // Members who haven't finished setting up their profile do that first.
-  if (data && !data.profile.onboarded_at) return <Redirect href="/finish-setup" />
+  if (data && !data.profile.onboarded_at) return <Redirect href="/onboarding" />
   const chats = (counts.chat ?? 0) + (counts.requests ?? 0)
 
   return (

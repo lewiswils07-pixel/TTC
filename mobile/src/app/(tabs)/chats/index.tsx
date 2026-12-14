@@ -11,7 +11,7 @@ import { homeLabel } from '@lib/matching'
 import { ageLabel } from '@lib/options'
 import { Avatar, Button, Card, Empty, Label, Loading, Notice, P, s as kit } from '../../../ui/kit'
 import { onBlocked } from '../../../ui/safety'
-import { openWeb } from '../../../ui/web'
+import { go } from '../../../ui/links'
 import { colors, fonts, space } from '../../../theme'
 
 export default function Chats() {
@@ -131,7 +131,7 @@ export default function Chats() {
             <Label>Other connections</Label>
             <P muted>
               You’re connected but haven’t chatted yet. Before you meet, read our tips for{' '}
-              <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => openWeb('/meeting-safely')}>
+              <Text style={{ color: colors.accent, textDecorationLine: 'underline' }} onPress={() => go('/meeting-safely')}>
                 meeting up safely
               </Text>
               .

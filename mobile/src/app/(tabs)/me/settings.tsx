@@ -8,7 +8,7 @@ import { signOut } from '@lib/auth'
 import { messageOf } from '@lib/errors'
 import { useSession } from '@lib/session-context'
 import { Button, Card, Field, H2, Label, Notice, P, Page, Row } from '../../../ui/kit'
-import { openWeb } from '../../../ui/web'
+import { go } from '../../../ui/links'
 import { colors, space } from '../../../theme'
 
 const CONFIRM_WORD = 'DELETE'
@@ -45,7 +45,7 @@ export default function SettingsScreen() {
       <Stack.Screen options={{ title: 'Settings' }} />
       <Page>
         <Card style={{ padding: 0 }}>
-          <Row title="Password and your data" detail="Change your password, download your data" onPress={() => openWeb('/account')} last />
+          <Row title="Password and your data" detail="Change your password, download your data" onPress={() => go('/account')} last />
         </Card>
         <Button kind="secondary" title="Sign out" onPress={confirmSignOut} />
 
