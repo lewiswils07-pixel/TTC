@@ -40,7 +40,11 @@ export default function CardPreview() {
         </P>
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           <View style={{ aspectRatio: 3 / 4, backgroundColor: colors.photoA, alignItems: 'center', justifyContent: 'center' }}>
-            {photo ? <Image source={{ uri: photo }} style={{ width: '100%', height: '100%' }} contentFit="cover" /> : <Text style={{ fontFamily: fonts.serif, fontSize: 90, color: '#fff' }}>{name.slice(0, 1).toUpperCase()}</Text>}
+            {photo ? (
+              <Image source={{ uri: photo }} style={{ width: '100%', height: '100%' }} contentFit="cover" />
+            ) : (
+              <Text style={{ fontFamily: fonts.serif, fontSize: 90, color: '#fff' }}>{name.slice(0, 1).toUpperCase()}</Text>
+            )}
             <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: space[4], backgroundColor: 'rgba(36,31,30,0.55)' }}>
               <Text style={{ fontFamily: fonts.serif, fontSize: 28, color: '#fff' }}>
                 {name}

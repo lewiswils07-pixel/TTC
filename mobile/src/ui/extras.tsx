@@ -78,7 +78,13 @@ export function PhotoBookStrip({ paths, name }: { paths: string[]; name: string 
 
 function BookPhoto({ path, size }: { path: string; size?: number }) {
   const url = usePhotoUrl(path)
-  return <Image source={url ? { uri: url } : undefined} style={size ? { width: size, height: size, borderRadius: radius.md, backgroundColor: colors.photoA } : { flex: 1 }} contentFit={size ? 'cover' : 'contain'} />
+  return (
+    <Image
+      source={url ? { uri: url } : undefined}
+      style={size ? { width: size, height: size, borderRadius: radius.md, backgroundColor: colors.photoA } : { flex: 1 }}
+      contentFit={size ? 'cover' : 'contain'}
+    />
+  )
 }
 
 function PhotoViewer({ paths, start, name, onClose }: { paths: string[]; start: number; name: string; onClose: () => void }) {

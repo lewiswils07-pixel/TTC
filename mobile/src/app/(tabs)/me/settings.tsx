@@ -1,88 +1,55 @@
-// Settings: sign out, and delete your account (Apple asks every app with accounts to offer this inside the app).
+// Settings: your account, help and the small print, and sign out. Same lists as the web app's Settings.tsx.
+// Deleting your account is under Account and data (Apple asks every app with accounts to offer it inside the app).
 import { Stack } from 'expo-router'
-import { TriangleAlert } from 'lucide-react-native'
-import { useState } from 'react'
-import { Alert, Text, View } from 'react-native'
-import { deleteMyAccount, signOutHere } from '@lib/account'
+import { Alert } from 'react-native'
 import { signOut } from '@lib/auth'
-import { messageOf } from '@lib/errors'
-import { useSession } from '@lib/session-context'
-import { Button, Card, Field, H2, Label, Notice, P, Page, Row } from '../../../ui/kit'
+import { Button, Card, Label, Page, Row } from '../../../ui/kit'
 import { go } from '../../../ui/links'
-import { colors, space } from '../../../theme'
 
-const CONFIRM_WORD = 'DELETE'
+type Item = { to: string; title: string; text?: string }
+
+const YOU: Item[] = [
+  { to: '/account', title: 'Account and data', text: 'Password, download your data, delete your account' },
+  { to: '/settings/privacy', title: 'Privacy choices' },
+  { to: '/filters', title: 'Filters', text: 'Who you see on Trips' },
+  { to: '/requests#blocked', title: 'Blocked members' },
+]
+const HELP: Item[] = [{ to: '/help', title: 'Help and contact', text: 'Questions, and how to reach us' }]
+const LEGAL: Item[] = [
+  { to: '/community-rules', title: 'Community rules' },
+  { to: '/terms', title: 'Terms' },
+  { to: '/privacy', title: 'Privacy policy' },
+]
 
 export default function SettingsScreen() {
-  const { session } = useSession()
-  const [deleting, setDeleting] = useState(false)
-  const [typed, setTyped] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
   function confirmSignOut() {
     Alert.alert('Sign out?', 'You can sign in again with your email and password, or an emailed code.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => void signOut() },
     ])
   }
-
-  async function remove() {
-    setBusy(true)
-    setError(null)
-    try {
-      await deleteMyAccount(session!.user.id)
-      Alert.alert('Your account has been deleted', 'Thank you for being part of the Collective.')
-      await signOutHere()
-    } catch (e) {
-      setError(messageOf(e))
-      setBusy(false)
-    }
-  }
-
   return (
     <>
       <Stack.Screen options={{ title: 'Settings' }} />
       <Page>
-        <Card style={{ padding: 0 }}>
-          <Row title="Password and your data" detail="Change your password, download your data" onPress={() => go('/account')} last />
-        </Card>
+        <List title="You" items={YOU} />
+        <List title="Help" items={HELP} />
+        <List title="Legal" items={LEGAL} />
         <Button kind="secondary" title="Sign out" onPress={confirmSignOut} />
-
-        <Label>Danger zone</Label>
-        <Card style={{ gap: space[3], borderColor: colors.danger }}>
-          <View style={{ flexDirection: 'row', gap: space[2], alignItems: 'center' }}>
-            <TriangleAlert size={22} color={colors.danger} />
-            <H2 style={{ fontSize: 22 }}>Delete my account</H2>
-          </View>
-          <P>
-            This removes your profile, photos, trips, connections and messages for good. People you’ve chatted with will no longer see your messages. If you started a group, another member takes it
-            over. It can’t be undone.
-          </P>
-          {!deleting ? (
-            <Button kind="danger" title="Delete my account" onPress={() => setDeleting(true)} />
-          ) : (
-            <>
-              <Field label={`Type ${CONFIRM_WORD} to confirm`} value={typed} onChangeText={setTyped} autoCapitalize="characters" autoCorrect={false} autoComplete="off" />
-              <Notice text={error} />
-              <View style={{ flexDirection: 'row', gap: space[3] }}>
-                <Button
-                  flex
-                  kind="secondary"
-                  title="Keep my account"
-                  disabled={busy}
-                  onPress={() => {
-                    setDeleting(false)
-                    setTyped('')
-                  }}
-                />
-                <Button flex kind="danger" title={busy ? 'Deleting…' : 'Delete for good'} busy={busy} disabled={typed.trim().toUpperCase() !== CONFIRM_WORD} onPress={remove} />
-              </View>
-            </>
-          )}
-        </Card>
-        <Text accessibilityElementsHidden style={{ height: space[4] }} />
       </Page>
+    </>
+  )
+}
+
+function List({ title, items }: { title: string; items: Item[] }) {
+  return (
+    <>
+      <Label>{title}</Label>
+      <Card style={{ padding: 0, overflow: 'hidden' }}>
+        {items.map((l, i) => (
+          <Row key={l.to} title={l.title} detail={l.text} onPress={() => go(l.to)} last={i === items.length - 1} />
+        ))}
+      </Card>
     </>
   )
 }

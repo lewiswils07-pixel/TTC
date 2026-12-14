@@ -84,7 +84,15 @@ export function CityTips({ cityId, city, opensOn }: { cityId: number; city: stri
       )}
       {plus && (
         <View style={{ gap: space[3] }}>
-          <TextInput style={kit.input} placeholder="Search, e.g. tapas or rooftop" placeholderTextColor={colors.muted} value={query} onChangeText={setQuery} clearButtonMode="while-editing" accessibilityLabel="Search tips" />
+          <TextInput
+            style={kit.input}
+            placeholder="Search, e.g. tapas or rooftop"
+            placeholderTextColor={colors.muted}
+            value={query}
+            onChangeText={setQuery}
+            clearButtonMode="while-editing"
+            accessibilityLabel="Search tips"
+          />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }}>
             {TIP_CATEGORIES.map((o) => (
               <Chip key={o.value} label={o.label} on={category === o.value} onPress={() => setCategory(category === o.value ? null : o.value)} />
@@ -157,7 +165,13 @@ function TipForm({ city, onSave, onCancel }: { city: string; onSave: (t: NewTip)
     <Card style={{ gap: space[4] }}>
       <ChipChoice legend="What kind of tip?" options={TIP_CATEGORIES} selected={tip.category ? [tip.category] : []} onChange={(v) => setTip({ ...tip, category: v[0] ?? null })} />
       <Field label="The place" maxLength={rules.tips.placeMax} placeholder="e.g. Time Out Market, Cais do Sodré" value={tip.place} onChangeText={(place) => setTip({ ...tip, place })} />
-      <TextArea label="Why it’s worth knowing (optional)" maxLength={rules.tips.textMax} placeholder="What did you love? Best time to go?" value={tip.body} onChangeText={(body) => setTip({ ...tip, body })} />
+      <TextArea
+        label="Why it’s worth knowing (optional)"
+        maxLength={rules.tips.textMax}
+        placeholder="What did you love? Best time to go?"
+        value={tip.body}
+        onChangeText={(body) => setTip({ ...tip, body })}
+      />
       <View style={{ gap: space[2] }}>
         <Text style={kit.fieldLabel}>Your rating (optional)</Text>
         <View style={{ flexDirection: 'row', gap: space[2] }} accessibilityRole="radiogroup">

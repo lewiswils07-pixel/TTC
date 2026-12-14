@@ -86,7 +86,14 @@ export function TravelStep({ userId, data, interests, onDone }: StepProps & { in
           </View>
           <Text style={kit.hint}>More information about your travel interests helps us improve the quality of your matches. Pick as many as apply in each.</Text>
           {HOLIDAY_QUESTIONS.map((q) => (
-            <ChipChoice<string> key={q.key} legend={q.label} options={q.options} selected={holiday[q.key] ?? []} onChange={(v) => setHoliday((h) => ({ ...h, [q.key]: v.length ? v : undefined }))} multiple />
+            <ChipChoice<string>
+              key={q.key}
+              legend={q.label}
+              options={q.options}
+              selected={holiday[q.key] ?? []}
+              onChange={(v) => setHoliday((h) => ({ ...h, [q.key]: v.length ? v : undefined }))}
+              multiple
+            />
           ))}
         </Card>
       )}

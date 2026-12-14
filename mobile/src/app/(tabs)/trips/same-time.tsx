@@ -52,7 +52,10 @@ export default function SameTime() {
   const [picked, setPicked] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    listMyTrips().then((t) => setMyTrips(t ?? []), () => undefined)
+    listMyTrips().then(
+      (t) => setMyTrips(t ?? []),
+      () => undefined,
+    )
     remember('feed', loadFeed()).then(
       (list) => setPeople(goingWhenYouAre(list)),
       (e) => setError(messageOf(e)),

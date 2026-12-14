@@ -43,7 +43,21 @@ export default function Me() {
           <View style={{ flexDirection: 'row', gap: space[4], alignItems: 'center' }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Change your photo" onPress={() => go(stepLink('photo'))}>
               <Avatar name={profile.display_name ?? '?'} path={profile.photo_path} size={84} rounded={42} />
-              <View style={{ position: 'absolute', right: -2, bottom: -2, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.accent, borderWidth: 2, borderColor: colors.card, alignItems: 'center', justifyContent: 'center' }}>
+              <View
+                style={{
+                  position: 'absolute',
+                  right: -2,
+                  bottom: -2,
+                  width: 30,
+                  height: 30,
+                  borderRadius: 15,
+                  backgroundColor: colors.accent,
+                  borderWidth: 2,
+                  borderColor: colors.card,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
                 <Camera size={15} color={colors.onAccent} />
               </View>
             </Pressable>
@@ -53,7 +67,12 @@ export default function Me() {
                 {profile.birth_date ? ageFromDate(profile.birth_date) : ageLabel(profile.birth_year)} · {profile.home_city ? profile.home_city.name : 'Home not set'}
               </P>
               {profile.member_number && <Text style={[kit.hint, { color: colors.goldInk, fontFamily: fonts.semibold }]}>Founding member No. {profile.member_number}</Text>}
-              <Button kind="link" title={profile.photo_path ? 'Change photo' : 'Add a photo'} style={{ alignItems: 'flex-start', paddingHorizontal: 0, minHeight: 32 }} onPress={() => go(stepLink('photo'))} />
+              <Button
+                kind="link"
+                title={profile.photo_path ? 'Change photo' : 'Add a photo'}
+                style={{ alignItems: 'flex-start', paddingHorizontal: 0, minHeight: 32 }}
+                onPress={() => go(stepLink('photo'))}
+              />
             </View>
           </View>
           {profile.headline && <P style={{ fontFamily: fonts.serif, fontSize: 19 }}>“{profile.headline}”</P>}
@@ -79,7 +98,7 @@ export default function Me() {
         <Card style={{ padding: 0 }}>
           <Row title="Meeting up safely" icon={<Coffee {...icon} />} onPress={() => router.push('/meeting-safely')} />
           <Row title="Tell someone you trust" icon={<Share2 {...icon} />} onPress={() => router.push('/meeting-safely')} />
-          <Row title="Community rules" icon={<ShieldCheck {...icon} />} onPress={() => router.push('/community-rules')} />
+          <Row title="Community rules" icon={<ShieldCheck {...icon} />} onPress={() => go('/community-rules')} />
           <Row title="Report someone" icon={<Flag size={22} color={colors.danger} />} onPress={() => router.push('/me/safety')} danger />
           <Row title="Help" icon={<LifeBuoy {...icon} />} onPress={() => router.push('/help')} last />
         </Card>
@@ -88,8 +107,8 @@ export default function Me() {
 
         <Label>The small print</Label>
         <Card style={{ padding: 0 }}>
-          <Row title="Terms of use" icon={<FileText {...icon} />} onPress={() => router.push('/terms')} />
-          <Row title="Privacy notice" icon={<BookOpen {...icon} />} onPress={() => router.push('/privacy')} last />
+          <Row title="Terms of use" icon={<FileText {...icon} />} onPress={() => go('/terms')} />
+          <Row title="Privacy notice" icon={<BookOpen {...icon} />} onPress={() => go('/privacy')} last />
         </Card>
       </Page>
     </>

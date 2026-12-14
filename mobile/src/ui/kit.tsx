@@ -90,7 +90,14 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 /** A scrolling page on cream paper. The tab bar and the phone's edges are allowed for. */
 export function Page({ children, style, refreshing }: { children: ReactNode; style?: StyleProp<ViewStyle>; refreshing?: ReactNode }) {
   return (
-    <ScrollView style={s.page} contentContainerStyle={[s.pageInner, style]} contentInsetAdjustmentBehavior="automatic" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" refreshControl={refreshing as never}>
+    <ScrollView
+      style={s.page}
+      contentContainerStyle={[s.pageInner, style]}
+      contentInsetAdjustmentBehavior="automatic"
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+      refreshControl={refreshing as never}
+    >
       {children}
     </ScrollView>
   )

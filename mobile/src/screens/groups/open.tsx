@@ -62,7 +62,14 @@ export function OpenGroups({ cityId, title = 'Groups you can join' }: { cityId?:
                   <Badge key={t} text={t} />
                 ))}
               </View>
-              <Button kind="secondary" title={busy === g.id ? 'Joining…' : 'Join'} disabled={busy === g.id} accessibilityLabel={`Join ${g.name}`} onPress={() => void join(g)} style={{ minHeight: 40, borderColor: colors.accent }} />
+              <Button
+                kind="secondary"
+                title={busy === g.id ? 'Joining…' : 'Join'}
+                disabled={busy === g.id}
+                accessibilityLabel={`Join ${g.name}`}
+                onPress={() => void join(g)}
+                style={{ minHeight: 40, borderColor: colors.accent }}
+              />
             </View>
           </Card>
         )

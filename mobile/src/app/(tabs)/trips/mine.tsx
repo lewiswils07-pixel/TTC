@@ -30,7 +30,12 @@ export default function MyTripsPage() {
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Your trips', headerRight: () => <Button kind="link" title="Add" icon={<Plus size={18} color={colors.accent} />} onPress={() => router.push('/trips/new')} style={{ flexDirection: 'row', gap: 4 }} /> }} />
+      <Stack.Screen
+        options={{
+          title: 'Your trips',
+          headerRight: () => <Button kind="link" title="Add" icon={<Plus size={18} color={colors.accent} />} onPress={() => router.push('/trips/new')} style={{ flexDirection: 'row', gap: 4 }} />,
+        }}
+      />
       <Page>
         <Notice text={error} />
         {trips === undefined && !error && <Loading label="Loading your trips…" />}
@@ -80,7 +85,12 @@ export default function MyTripsPage() {
           )
         })}
         <Card style={{ padding: 0 }}>
-          <Row title="Travel as a group" detail="Join or start a small group for one of your trips" icon={<UsersRound size={22} color={colors.inkSoft} />} onPress={() => router.push('/trips/groups')} />
+          <Row
+            title="Travel as a group"
+            detail="Join or start a small group for one of your trips"
+            icon={<UsersRound size={22} color={colors.inkSoft} />}
+            onPress={() => router.push('/chats/groups')}
+          />
           <Row title="Going when you are" detail="See the exact days you overlap" icon={<CalendarDays size={22} color={colors.inkSoft} />} onPress={() => router.push('/trips/same-time')} last />
         </Card>
         <PopularPlaces />

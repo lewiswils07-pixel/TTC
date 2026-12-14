@@ -147,7 +147,14 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
             }}
             error={shown('city')}
           />
-          <Button kind="link" title={locating ? 'Finding you…' : 'Use my location'} icon={<LocateFixed size={18} color={colors.accent} />} disabled={locating} onPress={() => void locate()} style={{ alignSelf: 'flex-start', flexDirection: 'row', gap: 6 }} />
+          <Button
+            kind="link"
+            title={locating ? 'Finding you…' : 'Use my location'}
+            icon={<LocateFixed size={18} color={colors.accent} />}
+            disabled={locating}
+            onPress={() => void locate()}
+            style={{ alignSelf: 'flex-start', flexDirection: 'row', gap: 6 }}
+          />
           {located && city && <Text style={kit.hint}>We’ve set your home to {cityLabel(city)}. Not quite right? Type your town above instead.</Text>}
           {!!locateError && <Text style={kit.fieldError}>{locateError}</Text>}
         </View>
@@ -159,7 +166,18 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
               accessibilityRole="button"
               accessibilityLabel={preview ? 'Change photo' : 'Add photo'}
               onPress={() => void choosePhoto()}
-              style={{ width: 96, height: 128, borderRadius: radius.md, backgroundColor: colors.paperTint, borderWidth: 1.5, borderStyle: preview ? 'solid' : 'dashed', borderColor: colors.line, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
+              style={{
+                width: 96,
+                height: 128,
+                borderRadius: radius.md,
+                backgroundColor: colors.paperTint,
+                borderWidth: 1.5,
+                borderStyle: preview ? 'solid' : 'dashed',
+                borderColor: colors.line,
+                alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden',
+              }}
             >
               {preview ? <Image source={{ uri: preview }} style={{ width: '100%', height: '100%' }} contentFit="cover" /> : <Camera size={26} color={colors.accent} />}
             </Pressable>
@@ -181,7 +199,14 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
         {p.onboarded_at && data.more && <PhotoBook userId={userId} start={data.more.photo_book} />}
         {p.onboarded_at && (
           <>
-            <Field label="You in one line (optional)" hint="Shown under your name on your card" maxLength={rules.profile.headlineMax} placeholder="For example, happiest with a map and a good coffee." value={headline} onChangeText={setHeadline} />
+            <Field
+              label="You in one line (optional)"
+              hint="Shown under your name on your card"
+              maxLength={rules.profile.headlineMax}
+              placeholder="For example, happiest with a map and a good coffee."
+              value={headline}
+              onChangeText={setHeadline}
+            />
             <TextArea
               label="A few words about you (optional)"
               maxLength={rules.profile.bioMax}

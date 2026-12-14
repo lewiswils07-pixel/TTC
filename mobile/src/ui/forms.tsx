@@ -1,6 +1,7 @@
 // Form pieces shared by sign-up, profile, trips, groups and filters: chips, the interest picker,
 // the place search and the card question chooser. Same behaviour as the web app's versions.
 import DateTimePicker from '@react-native-community/datetimepicker'
+import Slider from '@react-native-community/slider'
 import { Check, Plus, Search, X } from 'lucide-react-native'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ActionSheetIOS, ActivityIndicator, Pressable, Switch, Text, TextInput, View, type TextInputProps } from 'react-native'
@@ -11,7 +12,7 @@ import { fold, matchesInterest } from '@lib/interests'
 import type { Option } from '@lib/options'
 import type { Interest } from '@lib/profile'
 import { colors, fonts, radius, space } from '../theme'
-import { Button, Notice, s as kit, tap } from './kit'
+import { Avatar, Button, Notice, s as kit, tap } from './kit'
 
 export function Chip({ label, on, onPress, locked, icon }: { label: string; on: boolean; onPress: () => void; locked?: boolean; icon?: 'plus' | 'none' }) {
   return (
@@ -42,7 +43,21 @@ export function Chip({ label, on, onPress, locked, icon }: { label: string; on: 
 }
 
 /** A question with chip answers. One answer by default; tapping the chosen one again clears it. */
-export function ChipChoice<T extends string>({ legend, hint, options, selected, onChange, multiple = false }: { legend: string; hint?: string; options: readonly Option<T>[]; selected: readonly T[]; onChange: (next: T[]) => void; multiple?: boolean }) {
+export function ChipChoice<T extends string>({
+  legend,
+  hint,
+  options,
+  selected,
+  onChange,
+  multiple = false,
+}: {
+  legend: string
+  hint?: string
+  options: readonly Option<T>[]
+  selected: readonly T[]
+  onChange: (next: T[]) => void
+  multiple?: boolean
+}) {
   return (
     <View style={{ gap: space[2] }} accessibilityRole="radiogroup" accessibilityLabel={legend}>
       <Text style={kit.fieldLabel}>{legend}</Text>
@@ -132,7 +147,23 @@ export function InterestPicker({ interests, selected, onChange, max, error }: { 
 const inputBox = { minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card, paddingHorizontal: space[4] } as const
 
 /** Search for a town, city (or country, with searchPlaces) and pick one from the list. */
-export function CityPicker({ label, hint, value, onChange, search = searchCities, error, placeholder = 'Start typing a town or city' }: { label: string; hint?: string; value: City | null; onChange: (city: City | null) => void; search?: (q: string) => Promise<City[]>; error?: string | null; placeholder?: string }) {
+export function CityPicker({
+  label,
+  hint,
+  value,
+  onChange,
+  search = searchCities,
+  error,
+  placeholder = 'Start typing a town or city',
+}: {
+  label: string
+  hint?: string
+  value: City | null
+  onChange: (city: City | null) => void
+  search?: (q: string) => Promise<City[]>
+  error?: string | null
+  placeholder?: string
+}) {
   const [text, setText] = useState(value ? pickerLabel(value) : '')
   const [results, setResults] = useState<City[]>([])
   const [busy, setBusy] = useState(false)
@@ -205,14 +236,20 @@ export function CityPicker({ label, hint, value, onChange, search = searchCities
                 setResults([])
                 onChange(c)
               }}
-              style={({ pressed }) => [{ paddingVertical: 12, paddingHorizontal: space[4] }, i > 0 && { borderTopWidth: 1, borderTopColor: colors.line }, pressed && { backgroundColor: colors.paperTint }]}
+              style={({ pressed }) => [
+                { paddingVertical: 12, paddingHorizontal: space[4] },
+                i > 0 && { borderTopWidth: 1, borderTopColor: colors.line },
+                pressed && { backgroundColor: colors.paperTint },
+              ]}
             >
               <Text style={kit.p}>{pickerLabel(c)}</Text>
             </Pressable>
           ))}
         </View>
       )}
-      {open && !busy && text.trim().length >= 2 && results.length === 0 && !value && !failed && <Text style={kit.hint}>No places match “{text.trim()}”. Check the spelling, or try a nearby town.</Text>}
+      {open && !busy && text.trim().length >= 2 && results.length === 0 && !value && !failed && (
+        <Text style={kit.hint}>No places match “{text.trim()}”. Check the spelling, or try a nearby town.</Text>
+      )}
       {!!(error || failed) && <Text style={kit.fieldError}>{error || failed}</Text>}
     </View>
   )
@@ -221,21 +258,37 @@ export function CityPicker({ label, hint, value, onChange, search = searchCities
 /** The card question chooser, as an iPhone action sheet per group. Used ones can't be picked twice. */
 export function chooseQuestion(taken: Set<string>, canClear: boolean, onPick: (key: string) => void): void {
   const groups = CARD_QUESTIONS.map((g) => g.group)
-  ActionSheetIOS.showActionSheetWithOptions({ title: 'Choose a question', options: [...groups, ...(canClear ? ['No question'] : []), 'Cancel'], cancelButtonIndex: groups.length + (canClear ? 1 : 0), destructiveButtonIndex: canClear ? groups.length : undefined }, (g) => {
-    if (canClear && g === groups.length) return onPick('')
-    const group = CARD_QUESTIONS[g]
-    if (!group) return
-    const free = group.questions.filter((q) => !taken.has(q.key))
-    ActionSheetIOS.showActionSheetWithOptions({ title: group.group, options: [...free.map((q) => q.text), 'Cancel'], cancelButtonIndex: free.length }, (i) => {
-      if (free[i]) onPick(free[i].key)
-    })
-  })
+  ActionSheetIOS.showActionSheetWithOptions(
+    {
+      title: 'Choose a question',
+      options: [...groups, ...(canClear ? ['No question'] : []), 'Cancel'],
+      cancelButtonIndex: groups.length + (canClear ? 1 : 0),
+      destructiveButtonIndex: canClear ? groups.length : undefined,
+    },
+    (g) => {
+      if (canClear && g === groups.length) return onPick('')
+      const group = CARD_QUESTIONS[g]
+      if (!group) return
+      const free = group.questions.filter((q) => !taken.has(q.key))
+      ActionSheetIOS.showActionSheetWithOptions({ title: group.group, options: [...free.map((q) => q.text), 'Cancel'], cancelButtonIndex: free.length }, (i) => {
+        if (free[i]) onPick(free[i].key)
+      })
+    },
+  )
 }
 
 export { questionText }
 
 /** A box for a few lines of text, with a count under it. */
-export function TextArea({ label, hint, error, value, maxLength, count = true, ...input }: TextInputProps & { label: string; hint?: string; error?: string | null; value: string; maxLength: number; count?: boolean }) {
+export function TextArea({
+  label,
+  hint,
+  error,
+  value,
+  maxLength,
+  count = true,
+  ...input
+}: TextInputProps & { label: string; hint?: string; error?: string | null; value: string; maxLength: number; count?: boolean }) {
   return (
     <View style={kit.field}>
       <Text style={kit.fieldLabel}>{label}</Text>
@@ -260,7 +313,21 @@ export function TextArea({ label, hint, error, value, maxLength, count = true, .
 }
 
 /** The main button at the end of a form, with any save error above it. */
-export function ActionBar({ title = 'Continue', busy, error, onPress, note, children }: { title?: string; busy?: boolean; error?: string | null; onPress: () => void; note?: ReactNode; children?: ReactNode }) {
+export function ActionBar({
+  title = 'Continue',
+  busy,
+  error,
+  onPress,
+  note,
+  children,
+}: {
+  title?: string
+  busy?: boolean
+  error?: string | null
+  onPress: () => void
+  note?: ReactNode
+  children?: ReactNode
+}) {
   return (
     <View style={{ gap: space[3], marginTop: space[2] }}>
       <Notice text={error} />
@@ -272,7 +339,21 @@ export function ActionBar({ title = 'Continue', busy, error, onPress, note, chil
 }
 
 /** One choice from a short list, as full-width rows with a round tick. */
-export function RadioList<T extends string>({ legend, hint, options, value, onChange, error }: { legend: string; hint?: string; options: readonly Option<T>[]; value: T | null; onChange: (v: T) => void; error?: string | null }) {
+export function RadioList<T extends string>({
+  legend,
+  hint,
+  options,
+  value,
+  onChange,
+  error,
+}: {
+  legend: string
+  hint?: string
+  options: readonly Option<T>[]
+  value: T | null
+  onChange: (v: T) => void
+  error?: string | null
+}) {
   return (
     <View style={{ gap: space[2] }} accessibilityRole="radiogroup" accessibilityLabel={legend}>
       <Text style={kit.fieldLabel}>{legend}</Text>
@@ -320,7 +401,27 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const fromIso = (v: string) => new Date(Number(v.slice(0, 4)), Number(v.slice(5, 7)) - 1, Number(v.slice(8, 10)))
 
 /** A date (YYYY-MM-DD) chosen with the iPhone's own date wheel, which opens under the field when tapped. */
-export function DateField({ label, hint, value, onChange, error, min, max, start, placeholder = 'Choose a date' }: { label: string; hint?: string; value: string; onChange: (v: string) => void; error?: string | null; min?: string; max?: string; start?: string; placeholder?: string }) {
+export function DateField({
+  label,
+  hint,
+  value,
+  onChange,
+  error,
+  min,
+  max,
+  start,
+  placeholder = 'Choose a date',
+}: {
+  label: string
+  hint?: string
+  value: string
+  onChange: (v: string) => void
+  error?: string | null
+  min?: string
+  max?: string
+  start?: string
+  placeholder?: string
+}) {
   const [open, setOpen] = useState(false)
   const shown = value ? fromIso(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : placeholder
   return (
@@ -416,9 +517,106 @@ export function Segmented<T extends string>({ options, value, onChange }: { opti
               tap()
               onChange(o.key)
             }}
-            style={{ flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - 3, backgroundColor: on ? colors.card : 'transparent', shadowColor: '#000', shadowOpacity: on ? 0.08 : 0, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } }}
+            style={{
+              flex: 1,
+              minHeight: 40,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: radius.md - 3,
+              backgroundColor: on ? colors.card : 'transparent',
+              shadowColor: '#000',
+              shadowOpacity: on ? 0.08 : 0,
+              shadowRadius: 4,
+              shadowOffset: { width: 0, height: 1 },
+            }}
           >
             <Text style={{ fontFamily: on ? fonts.semibold : fonts.medium, fontSize: 15, color: on ? colors.ink : colors.muted }}>{o.label}</Text>
+          </Pressable>
+        )
+      })}
+    </View>
+  )
+}
+
+const ageText = (age: number, top: number) => (age >= top ? `${top}+` : String(age))
+
+/** Youngest and oldest age, each on its own slider. */
+export function AgeRange({ legend, min, max, value, onChange }: { legend: string; min: number; max: number; value: readonly [number, number]; onChange: (next: [number, number]) => void }) {
+  const [low, high] = value
+  const slider = (label: string, v: number, set: (n: number) => void) => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
+      <Text style={[kit.hint, { width: 64 }]}>{label}</Text>
+      <Slider
+        style={{ flex: 1, height: 40 }}
+        minimumValue={min}
+        maximumValue={max}
+        step={1}
+        value={v}
+        onValueChange={set}
+        minimumTrackTintColor={colors.accent}
+        maximumTrackTintColor={colors.line}
+        accessibilityLabel={label === 'From' ? 'Youngest age' : 'Oldest age'}
+        accessibilityValue={{ text: `${ageText(v, max)} years` }}
+      />
+    </View>
+  )
+  return (
+    <View style={{ gap: space[1] }}>
+      <Text style={kit.fieldLabel}>{legend}</Text>
+      <Text style={kit.p}>
+        <Text style={kit.strong}>{ageText(low, max)}</Text> to <Text style={kit.strong}>{ageText(high, max)}</Text>
+      </Text>
+      {slider('From', low, (n) => onChange([Math.min(n, high), high]))}
+      {slider('To', high, (n) => onChange([low, Math.max(n, low)]))}
+    </View>
+  )
+}
+
+/** Tick people from a list, up to `room`. */
+export function PeoplePicker({
+  people,
+  chosen,
+  room,
+  onChange,
+}: {
+  people: { profile_id: string; display_name: string; photo_path: string | null }[]
+  chosen: string[]
+  room: number
+  onChange: (next: string[]) => void
+}) {
+  return (
+    <View style={{ borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card, overflow: 'hidden' }}>
+      {people.map((p, i) => {
+        const on = chosen.includes(p.profile_id)
+        const full = !on && chosen.length >= room
+        return (
+          <Pressable
+            key={p.profile_id}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: on, disabled: full }}
+            disabled={full}
+            onPress={() => {
+              tap()
+              onChange(on ? chosen.filter((x) => x !== p.profile_id) : [...chosen, p.profile_id])
+            }}
+            style={[{ flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[3], opacity: full ? 0.4 : 1 }, i > 0 && { borderTopWidth: 1, borderTopColor: colors.line }]}
+          >
+            <Avatar name={p.display_name} path={p.photo_path} size={36} rounded={18} />
+            <Text style={[kit.p, { flex: 1 }]}>{p.display_name}</Text>
+            <View
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: 7,
+                borderWidth: 2,
+                borderColor: on ? colors.accent : colors.line,
+                backgroundColor: on ? colors.accent : 'transparent',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {on && <Check size={15} color={colors.onAccent} strokeWidth={3} />}
+            </View>
           </Pressable>
         )
       })}

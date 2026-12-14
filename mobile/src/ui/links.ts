@@ -1,6 +1,10 @@
 // The shared code links to web addresses (like "/connections" or "/onboarding?step=2"). These turn them into the
 // iPhone app's own screens, so a link written once works in both apps.
 import { router, type Href } from 'expo-router'
+import { openWeb } from './web'
+
+/** The legal pages open from the web app in a Safari sheet, so there's one copy of the wording to keep up to date. */
+const WEB_ONLY = /^\/(terms|privacy|community-rules|company)\b/
 
 const MAP: [RegExp, string][] = [
   [/^\/connections\/same-time/, '/trips/same-time'],
@@ -13,9 +17,9 @@ const MAP: [RegExp, string][] = [
   [/^\/messages\b.*/, '/chats'],
   [/^\/plan-together\/([^/?#]+)/, '/chats/plan-together/$1'],
   [/^\/trips\/?$/, '/trips/mine'],
-  [/^\/groups\/new/, '/trips/groups/new'],
-  [/^\/groups\/([^/?#]+)/, '/trips/groups/$1'],
-  [/^\/groups\b.*/, '/trips/groups'],
+  [/^\/groups\/new/, '/chats/groups/new'],
+  [/^\/groups\/([^/?#]+)/, '/chats/groups/$1'],
+  [/^\/groups\b.*/, '/chats/groups'],
   [/^\/profile\/preview/, '/me/preview'],
   [/^\/profile\?tab=plus.*/, '/me/plus'],
   [/^\/profile\?tab=safety.*/, '/me/safety'],
@@ -33,4 +37,7 @@ export function href(webPath: string): Href {
 }
 
 /** Opens the screen for a web app address. */
-export const go = (webPath: string) => router.push(href(webPath))
+export function go(webPath: string): void {
+  if (WEB_ONLY.test(webPath)) openWeb(webPath)
+  else router.push(href(webPath))
+}

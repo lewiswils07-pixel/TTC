@@ -40,7 +40,7 @@ export function PersonHead({ person, myHome, big = false }: { person: FeedPerson
 }
 
 /** "What you share": interests, places and travel style in plain words. */
-export function WhatYouShare({ person, extras, mine }: { person: FeedPerson; extras: MemberExtras | null; mine: MyProfile['profile'] }) {
+export function WhatYouShare({ person, extras, mine }: { person: Pick<FeedPerson, 'shared_interests' | 'shared_places'>; extras: MemberExtras | null; mine: MyProfile['profile'] | undefined }) {
   const style = sharedStyle(extras, mine)
   const shares = [
     person.shared_interests.length > 0 && {

@@ -12,6 +12,9 @@ import { installStorage } from '../platform/storage'
 import { SessionProvider } from '../session'
 import { colors, fonts } from '../theme'
 
+/** Pages opened over the tabs, with a Back button. */
+const page = { headerShown: true, headerStyle: { backgroundColor: colors.paper }, headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal' } as const
+
 // Keep the launch screen (logo on cream) up until the first screen is ready.
 void SplashScreen.preventAutoHideAsync()
 installGeolocation()
@@ -53,6 +56,10 @@ export default function RootLayout() {
                 <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
                 <Stack.Screen name="welcome" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="report" options={{ presentation: 'formSheet', headerShown: true, title: 'Report', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
+                <Stack.Screen name="filters" options={{ presentation: 'modal', headerShown: true, title: 'Filters', headerStyle: { backgroundColor: colors.paper }, headerShadowVisible: false }} />
+                <Stack.Screen name="member/[id]" options={{ ...page, title: '' }} />
+                <Stack.Screen name="meeting-safely" options={{ ...page, title: 'Safety guide' }} />
+                <Stack.Screen name="help" options={{ ...page, title: 'Help' }} />
               </Stack.Protected>
             </Stack>
           </>

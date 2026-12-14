@@ -98,7 +98,9 @@ function StepFrame({ step, signingUp, onBack, children }: { step: number; signin
         ) : (
           <View style={{ width: 44 }} />
         )}
-        <Text style={{ flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 15, color: colors.muted }}>{signingUp ? `Step ${step} of ${SIGNUP_STEPS} · ${title}` : 'Edit your profile'}</Text>
+        <Text style={{ flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 15, color: colors.muted }}>
+          {signingUp ? `Step ${step} of ${SIGNUP_STEPS} · ${title}` : 'Edit your profile'}
+        </Text>
         <View style={{ width: 44, alignItems: 'center' }}>
           <Monogram size={34} />
         </View>
@@ -112,7 +114,18 @@ function StepFrame({ step, signingUp, onBack, children }: { step: number; signin
       )}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: space[4], paddingBottom: space[7] * 2, gap: space[4] }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         {welcome && (
-          <View style={{ flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.accentTint }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'flex-start',
+              alignItems: 'center',
+              gap: 6,
+              paddingHorizontal: 12,
+              paddingVertical: 6,
+              borderRadius: radius.pill,
+              backgroundColor: colors.accentTint,
+            }}
+          >
             <UsersRound size={16} color={colors.accentDeep} />
             <Text style={{ fontFamily: fonts.semibold, fontSize: 14, color: colors.accentDeep }}>Friendship and travel · not dating</Text>
           </View>

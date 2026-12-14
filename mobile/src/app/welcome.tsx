@@ -12,6 +12,7 @@ import { supabase } from '@lib/supabase'
 import { useMyProfile } from '@lib/useMyProfile'
 import { colors, fonts, radius, shadow, space } from '../theme'
 import { Button, Card, H1, P, s as kit } from '../ui/kit'
+import { go } from '../ui/links'
 import { Logo } from '../ui/logo'
 
 export default function Welcome() {
@@ -50,7 +51,7 @@ export default function Welcome() {
           <View style={{ flex: 1, gap: space[1] }}>
             <Text style={[kit.p, kit.strong]}>Here for friendship and travel</Text>
             <P muted>Be kind, meet somewhere public first, and keep it friendly.</P>
-            <Button kind="link" title="Read the community rules" style={{ alignItems: 'flex-start', paddingHorizontal: 0 }} onPress={() => router.push('/community-rules')} />
+            <Button kind="link" title="Read the community rules" style={{ alignItems: 'flex-start', paddingHorizontal: 0 }} onPress={() => go('/community-rules')} />
           </View>
         </Card>
         {plusUntil && (

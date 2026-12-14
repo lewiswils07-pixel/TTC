@@ -16,5 +16,9 @@ Screens live in `src/app/` (Expo Router: every file is a screen).
     npm run tunnel      # the same, when the phone and the Mac aren't on the same Wi-Fi
     npm run typecheck   # checks this app and the shared web files it uses
 
-Not built in yet (they open the web app for now): adding and editing trips, profile set-up and editing, filters,
-travel groups, plan board and privacy choices. Push alerts and the App Store build need the paid Apple developer account.
+Every member screen of the web app is built in. The terms, privacy policy and community rules open the web app's pages in a
+Safari sheet, so there's one copy of that wording. Not here on purpose: the admin pages (use the web app), and any Sodalis+
+upgrade link or price (Apple only allows in-app purchase for that). Push alerts and the App Store build need the paid
+Apple developer account.
+
+`src/ui/links.ts` turns the web addresses used by the shared code (like `/messages/12`) into the iPhone screens.

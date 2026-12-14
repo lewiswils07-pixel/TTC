@@ -49,6 +49,7 @@ export default function Chats() {
   )
 
   const active = chats?.filter((c) => c.kind === 'direct' && c.last_body) ?? []
+  const groupUnread = chats?.filter((c) => c.kind !== 'direct' && c.unread > 0).length ?? 0
   const received = connections?.filter((c) => c.status === 'pending' && c.direction === 'received') ?? []
   const chatFor = new Map((chats ?? []).flatMap((x) => (x.kind === 'direct' && x.profile_id ? [[x.profile_id, x] as const] : [])))
   const quiet = connections?.filter((c) => c.status === 'accepted' && !chatFor.get(c.profile_id)?.last_body) ?? []
@@ -85,6 +86,18 @@ export default function Chats() {
                 <Text style={{ color: colors.onAccent, fontFamily: fonts.bold }}>{received.length}</Text>
               </View>
             )}
+            <Text style={kit.chevron}>›</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/chats/groups')}
+            style={({ pressed }) => [kit.row, { borderTopWidth: 1, borderTopColor: colors.line }, pressed && { backgroundColor: colors.paperTint }]}
+          >
+            <View style={{ flex: 1 }}>
+              <Text style={kit.rowTitle}>Travel groups</Text>
+              <Text style={kit.hint}>{groupUnread ? `${groupUnread} with new messages` : 'Your groups, invites and groups to join'}</Text>
+            </View>
+            {groupUnread > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accent }} />}
             <Text style={kit.chevron}>›</Text>
           </Pressable>
         </Card>

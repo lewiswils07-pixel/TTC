@@ -62,7 +62,14 @@ export default function TripPage() {
 
   return (
     <>
-      <Stack.Screen options={{ title: trip.city.name, headerRight: () => <Button kind="link" title="Edit" icon={<Pencil size={16} color={colors.accent} />} onPress={() => router.push(`/trips/${trip.id}/edit` as Href)} style={{ flexDirection: 'row', gap: 4 }} /> }} />
+      <Stack.Screen
+        options={{
+          title: trip.city.name,
+          headerRight: () => (
+            <Button kind="link" title="Edit" icon={<Pencil size={16} color={colors.accent} />} onPress={() => router.push(`/trips/${trip.id}/edit` as Href)} style={{ flexDirection: 'row', gap: 4 }} />
+          ),
+        }}
+      />
       <Page>
         <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
           <CityPhoto city={trip.city.name} country={trip.city.country_code} region={trip.city.region} width={720} code style={{ height: 200 }} />
@@ -84,12 +91,18 @@ export default function TripPage() {
           <>
             {companions.length > 0 && (
               <>
-                <DateOverlap city={trip.city.name} mine={{ start: trip.start_date, end: trip.end_date }} others={companions.map((p) => ({ name: p.display_name, start: p.trip_start, end: p.trip_end }))} />
+                <DateOverlap
+                  city={trip.city.name}
+                  mine={{ start: trip.start_date, end: trip.end_date }}
+                  others={companions.map((p) => ({ name: p.display_name, start: p.trip_start, end: p.trip_end }))}
+                />
                 <H2>People you know going too</H2>
                 {companions.map((c) => (
                   <CompanionRow key={c.profile_id} person={c} />
                 ))}
-                {companions.some((c) => c.status === 'connected') && <Button kind="secondary" title="Start a group for this trip" onPress={() => router.push(`/trips/groups/new?trip=${trip.id}` as Href)} />}
+                {companions.some((c) => c.status === 'connected') && (
+                  <Button kind="secondary" title="Start a group for this trip" onPress={() => router.push(`/chats/groups/new?trip=${trip.id}` as Href)} />
+                )}
               </>
             )}
             {companions.length === 0 && (
@@ -101,7 +114,7 @@ export default function TripPage() {
                     : `Meet members going to ${trip.city.name} one at a time on Trips. Once you connect, they’ll show here.`
                 }
               >
-                <Button title={`See who’s going to ${trip.city.name}`} onPress={() => router.dismissTo(`/trips?trip=${encodeURIComponent(trip.city.name)}` as Href)} style={{ alignSelf: 'stretch' }} />
+                <Button title={`See who’s going to ${trip.city.name}`} onPress={() => router.navigate(`/trips?trip=${encodeURIComponent(trip.city.name)}` as Href)} style={{ alignSelf: 'stretch' }} />
               </Empty>
             )}
             <OpenGroups cityId={trip.city_id} title={`Groups going to ${trip.city.name}`} />

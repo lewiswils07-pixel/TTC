@@ -123,7 +123,9 @@ export function MeetPrompts() {
     <Card style={{ gap: space[3] }}>
       <View style={{ flexDirection: 'row', gap: space[3], alignItems: 'center' }}>
         <Avatar name={p.display_name} path={p.photo_path} size={44} rounded={22} />
-        <H2 style={{ flex: 1, fontSize: 20 }}>{step === 'thanks' ? 'Thank you' : step === 'met' ? `Did you meet ${p.display_name} in ${p.trip_city}?` : `Would you travel with ${p.display_name} again?`}</H2>
+        <H2 style={{ flex: 1, fontSize: 20 }}>
+          {step === 'thanks' ? 'Thank you' : step === 'met' ? `Did you meet ${p.display_name} in ${p.trip_city}?` : `Would you travel with ${p.display_name} again?`}
+        </H2>
       </View>
       {step === 'met' && (
         <>
@@ -204,7 +206,16 @@ export function RecommendCard() {
                   tap()
                   setScore(n)
                 }}
-                style={{ width: 40, height: 40, borderRadius: radius.sm, borderWidth: 1.5, borderColor: score === n ? colors.accent : colors.line, backgroundColor: score === n ? colors.accent : colors.card, alignItems: 'center', justifyContent: 'center' }}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: radius.sm,
+                  borderWidth: 1.5,
+                  borderColor: score === n ? colors.accent : colors.line,
+                  backgroundColor: score === n ? colors.accent : colors.card,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
               >
                 <Text style={{ fontFamily: fonts.semibold, fontSize: 16, color: score === n ? colors.onAccent : colors.ink }}>{n}</Text>
               </Pressable>

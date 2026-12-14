@@ -3,43 +3,8 @@ import { Link } from 'react-router'
 import { EmergencyNumbers } from '../components/EmergencyNumbers'
 import { Layout } from '../components/Layout'
 import { brand } from '../lib/brand'
-import { count, rules } from '../lib/rules'
+import { HELP_QUESTIONS } from '../lib/help'
 import { PageTop } from '../components/PageBack'
-import { plusLink } from '../lib/plan'
-
-const QUESTIONS: { q: string; a: string; link?: { to: string; label: string } }[] = [
-  {
-    q: 'How do I meet people?',
-    a: 'Add a trip and we’ll show you members going to the same place at the same time. Or browse Trips and tap Connect on anyone you’d like to travel with.',
-    link: { to: '/trips/new', label: 'Add a trip' },
-  },
-  {
-    q: 'How do requests work?',
-    a: `Free members can send ${count(rules.requests.perWeekFree, 'request')} a week, and get more each Monday. Nothing beyond your first name, age and home town is shared until someone accepts.`,
-  },
-  {
-    q: 'How do I plan a trip with someone?',
-    a: 'Once you’re connected, open your chat with them and tap Plan a trip together. You can choose one of your trips or somewhere new.',
-  },
-  {
-    q: `What does ${brand.plusName} cost?`,
-    a: `Founding members get it free for ${count(rules.founding.plusMonths, 'month')}, with no card needed. After that you move to the free plan on your own, and you can stop ${brand.plusName} any time in one tap.`,
-    link: { to: plusLink('help'), label: `About ${brand.plusName}` },
-  },
-  {
-    q: 'I forgot my password',
-    a: 'On the sign-in screen, tap Forgotten your password? and we’ll email you a code to choose a new one.',
-  },
-  {
-    q: 'How do I block or report someone?',
-    a: 'Tap Block or report at the foot of their card, or in the ⋯ menu of your chat. They aren’t told who reported them.',
-  },
-  {
-    q: 'How do I download or delete my data?',
-    a: 'Go to Settings, then Account and data.',
-    link: { to: '/account', label: 'Account and data' },
-  },
-]
 
 /** Help and contact: common questions, and an email address that reaches a person. */
 export function Help() {
@@ -55,7 +20,7 @@ export function Help() {
       <p className="lede">Answers to common questions, or talk to us.</p>
       <h2 className="list-label">Common questions</h2>
       <ul className="help-list faq-list">
-        {QUESTIONS.map((x) => (
+        {HELP_QUESTIONS.map((x) => (
           <li key={x.q} className="card">
             <details>
               <summary>{x.q}</summary>

@@ -72,7 +72,17 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
   return (
     <View style={{ gap: space[4] }}>
       {removed && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.ink, borderRadius: radius.md, paddingHorizontal: space[4], paddingVertical: space[2] }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            backgroundColor: colors.ink,
+            borderRadius: radius.md,
+            paddingHorizontal: space[4],
+            paddingVertical: space[2],
+          }}
+        >
           <Text style={{ color: '#fff', fontFamily: fonts.medium, flex: 1 }}>{removed.title} removed.</Text>
           <Button
             kind="link"
@@ -132,7 +142,13 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
                       />
                     </View>
                   ) : (
-                    <View key={item.id} style={[{ flexDirection: 'row', alignItems: 'center', gap: space[3], paddingHorizontal: space[3], paddingVertical: space[2], minHeight: 52 }, n > 0 && { borderTopWidth: 1, borderTopColor: colors.line }]}>
+                    <View
+                      key={item.id}
+                      style={[
+                        { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingHorizontal: space[3], paddingVertical: space[2], minHeight: 52 },
+                        n > 0 && { borderTopWidth: 1, borderTopColor: colors.line },
+                      ]}
+                    >
                       <Pressable
                         accessibilityRole="checkbox"
                         accessibilityState={{ checked: item.done }}
@@ -144,7 +160,16 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
                           setItems((all) => all && all.map((x) => (x.id === item.id ? { ...x, done: on } : x)))
                           void run(() => updateTripIdea(item, { done: on }))
                         }}
-                        style={{ width: 26, height: 26, borderRadius: 7, borderWidth: 2, borderColor: item.done ? colors.accent : colors.line, backgroundColor: item.done ? colors.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: 7,
+                          borderWidth: 2,
+                          borderColor: item.done ? colors.accent : colors.line,
+                          backgroundColor: item.done ? colors.accent : 'transparent',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
                       >
                         {item.done && <Check size={16} color={colors.onAccent} strokeWidth={3} />}
                       </Pressable>
@@ -177,7 +202,21 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
 }
 
 /** Change an idea's words and day, in place. */
-export function IdeaEditor({ item, days, start, onSave, onCancel, canEditTitle = true }: { item: { id: number; title: string; day: number | null }; days: number; start: string | null; onSave: (title: string, day: number | null) => void; onCancel: () => void; canEditTitle?: boolean }) {
+export function IdeaEditor({
+  item,
+  days,
+  start,
+  onSave,
+  onCancel,
+  canEditTitle = true,
+}: {
+  item: { id: number; title: string; day: number | null }
+  days: number
+  start: string | null
+  onSave: (title: string, day: number | null) => void
+  onCancel: () => void
+  canEditTitle?: boolean
+}) {
   const [title, setTitle] = useState(item.title)
   const [day, setDay] = useState(item.day ? String(item.day) : '')
   const error = checkIdea(title)

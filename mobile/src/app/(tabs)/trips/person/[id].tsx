@@ -110,13 +110,7 @@ export default function PersonPage() {
         )}
         <Card style={{ gap: space[3] }}>
           <H2>In their words</H2>
-          {answers === null ? (
-            <P muted>Loading their answers…</P>
-          ) : answers === 'error' ? (
-            <P muted>We couldn’t load this just now.</P>
-          ) : (
-            <CardBack name={name} answers={answers} />
-          )}
+          {answers === null ? <P muted>Loading their answers…</P> : answers === 'error' ? <P muted>We couldn’t load this just now.</P> : <CardBack name={name} answers={answers} />}
         </Card>
         {style.length > 0 && (
           <Card style={{ gap: space[3] }}>

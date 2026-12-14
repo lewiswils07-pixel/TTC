@@ -1,4 +1,4 @@
-// Pages not built into the iPhone app yet open from the web app, in a Safari sheet inside the app.
+// The legal pages open from the web app, in a Safari sheet inside the app.
 import * as WebBrowser from 'expo-web-browser'
 import { brand } from '@lib/brand'
 import { colors } from '../theme'

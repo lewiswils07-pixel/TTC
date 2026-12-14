@@ -36,13 +36,27 @@ export function DateRangePicker({ start, end, min, max, maxDays, onChange, error
     <View style={{ gap: space[2] }}>
       <Text style={kit.fieldLabel}>{legend}</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" disabled={!canBack} onPress={() => setMonth(prevMonth)} hitSlop={10} style={{ opacity: canBack ? 1 : 0.3, padding: space[2] }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Previous month"
+          disabled={!canBack}
+          onPress={() => setMonth(prevMonth)}
+          hitSlop={10}
+          style={{ opacity: canBack ? 1 : 0.3, padding: space[2] }}
+        >
           <ChevronLeft size={24} color={colors.accent} />
         </Pressable>
         <Text style={{ fontFamily: fonts.serif, fontSize: 20, color: colors.ink }} accessibilityLiveRegion="polite">
           {monthTitle.format(new Date(`${month}T00:00:00Z`))}
         </Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next month" disabled={!canNext} onPress={() => setMonth(nextMonth)} hitSlop={10} style={{ opacity: canNext ? 1 : 0.3, padding: space[2] }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Next month"
+          disabled={!canNext}
+          onPress={() => setMonth(nextMonth)}
+          hitSlop={10}
+          style={{ opacity: canNext ? 1 : 0.3, padding: space[2] }}
+        >
           <ChevronRight size={24} color={colors.accent} />
         </Pressable>
       </View>

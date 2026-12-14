@@ -20,13 +20,7 @@ export function WishStep({ userId, data, onDone }: StepProps) {
   return (
     <View style={{ gap: space[5] }}>
       <WishlistPicker />
-      {!data.card ? (
-        <FinishOnly editing={editing} onDone={onDone} />
-      ) : editing ? (
-        <CardStep userId={userId} data={data} onDone={onDone} />
-      ) : (
-        <OneAnswer userId={userId} data={data} onDone={onDone} />
-      )}
+      {!data.card ? <FinishOnly editing={editing} onDone={onDone} /> : editing ? <CardStep userId={userId} data={data} onDone={onDone} /> : <OneAnswer userId={userId} data={data} onDone={onDone} />}
     </View>
   )
 }
@@ -88,7 +82,17 @@ export function WishlistPicker() {
 
   return (
     <View style={{ gap: space[3] }}>
-      {!full && <CityPicker key={pickerKey} label="Places you’d love to go" hint="A country, town or city" value={null} onChange={(c) => void add(c)} search={searchPlaces} placeholder="Start typing a place" />}
+      {!full && (
+        <CityPicker
+          key={pickerKey}
+          label="Places you’d love to go"
+          hint="A country, town or city"
+          value={null}
+          onChange={(c) => void add(c)}
+          search={searchPlaces}
+          placeholder="Start typing a place"
+        />
+      )}
       {saved.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }}>
           {saved.map((item) => (
@@ -170,7 +174,12 @@ function OneAnswer({ userId, data, onDone }: StepProps) {
       <Text style={kit.hint}>Optional · shown on your card</Text>
       <Card style={{ gap: space[3] }}>
         <Text style={{ fontFamily: fonts.serif, fontSize: 20, color: colors.ink }}>{questionText(answer.q)}</Text>
-        <Button kind="link" title="Change question" style={{ alignItems: 'flex-start', paddingHorizontal: 0 }} onPress={() => chooseQuestion(new Set(), false, (q) => setAnswer({ ...answer, q: q || FIRST_QUESTION }))} />
+        <Button
+          kind="link"
+          title="Change question"
+          style={{ alignItems: 'flex-start', paddingHorizontal: 0 }}
+          onPress={() => chooseQuestion(new Set(), false, (q) => setAnswer({ ...answer, q: q || FIRST_QUESTION }))}
+        />
         <TextArea
           label="Your answer"
           maxLength={ANSWER_MAX_CHARS}
@@ -206,7 +215,10 @@ function CardStep({ userId, data, onDone }: StepProps) {
     'card.answers',
     EMPTY_ANSWERS.map((empty, i) => (data.card?.card_answers ?? [])[i] ?? empty),
   )
-  const errors = Object.fromEntries(answers.map((x, i) => [`a${i}`, x.q ? (x.a.trim() ? checkAnswer(x) : 'Please answer this question, or choose “No question”.') : null])) as Record<string, string | null>
+  const errors = Object.fromEntries(answers.map((x, i) => [`a${i}`, x.q ? (x.a.trim() ? checkAnswer(x) : 'Please answer this question, or choose “No question”.') : null])) as Record<
+    string,
+    string | null
+  >
   const { shown, touch, validateAll } = useChecks(errors)
   const { busy, error, submit } = useStepSubmit(async () => {
     await saveCard(userId, answers)
@@ -233,7 +245,9 @@ function CardStep({ userId, data, onDone }: StepProps) {
               }}
               style={[kit.input, { justifyContent: 'center', paddingVertical: 12 }]}
             >
-              <Text style={{ fontFamily: answer.q ? fonts.serif : fonts.body, fontSize: answer.q ? 19 : 17, color: answer.q ? colors.ink : colors.muted }}>{answer.q ? questionText(answer.q) : 'Choose a question (optional)'}</Text>
+              <Text style={{ fontFamily: answer.q ? fonts.serif : fonts.body, fontSize: answer.q ? 19 : 17, color: answer.q ? colors.ink : colors.muted }}>
+                {answer.q ? questionText(answer.q) : 'Choose a question (optional)'}
+              </Text>
             </Pressable>
             {!!answer.q && (
               <TextArea
