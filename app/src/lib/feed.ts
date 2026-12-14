@@ -93,6 +93,9 @@ export function mergeFeed(byTrip: { tripId: number; people: TripSuggestion[] }[]
 /** The first trip where this person is there at the same time as the member, if any. */
 export const sameTime = (p: FeedPerson) => p.trips.find((t) => t.overlap)
 
+/** Members going to the same place as you, at the same time (with a trip to match one of yours). */
+export const goingWhenYouAre = (people: FeedPerson[]) => people.filter((p) => sameTime(p) && p.trip_id !== null)
+
 /** Everyone suggested for the member's next 5 trips and for their interests. */
 export async function loadFeed(): Promise<FeedPerson[]> {
   const trips = ((await listMyTrips().catch(() => null)) ?? []).slice(0, 5)

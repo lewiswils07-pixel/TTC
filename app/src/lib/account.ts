@@ -5,15 +5,21 @@ import { friendlyError } from './errors'
 import { PHOTO_BUCKET } from './photo'
 import { supabase } from './supabase'
 
-/** Everything we hold about the signed-in member, saved as a JSON file on their device. */
-export async function downloadMyData(): Promise<void> {
+/** Everything we hold about the signed-in member, as a JSON file's name and text. */
+export async function myData(): Promise<{ name: string; text: string }> {
   const { data, error } = await supabase.rpc('my_data')
   if (error) throw friendlyError(error)
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+  return { name: `sodalis-my-data-${new Date().toISOString().slice(0, 10)}.json`, text: JSON.stringify(data, null, 2) }
+}
+
+/** Everything we hold about the signed-in member, saved as a JSON file on their device. */
+export async function downloadMyData(): Promise<void> {
+  const { name, text } = await myData()
+  const blob = new Blob([text], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `sodalis-my-data-${new Date().toISOString().slice(0, 10)}.json`
+  link.download = name
   document.body.append(link)
   link.click()
   link.remove()

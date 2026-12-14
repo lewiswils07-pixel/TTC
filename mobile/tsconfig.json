@@ -1,0 +1,11 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@lib/*": ["../app/src/lib/*"],
+      "@web/*": ["../app/src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
