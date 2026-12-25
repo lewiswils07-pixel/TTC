@@ -101,11 +101,24 @@ export function SameTime() {
             </p>
           )}
           {!people && !error && <SkeletonRows rows={3} label="Finding trips in common…" />}
-          {people && people.length === 0 && <p className="hint">No one yet. We’ll show members here as soon as someone books the same place and dates as you.</p>}
+          {people && people.length === 0 && (
+            <>
+              <p className="hint">
+                {myTrips.length
+                  ? 'No one yet. We’ll show members here as soon as someone adds a trip to the same place on your dates.'
+                  : 'Add a trip and we’ll show members going to the same place on your dates.'}
+              </p>
+              {!myTrips.length && (
+                <Link className="btn btn-primary btn-block" to="/trips/new">
+                  Add a trip
+                </Link>
+              )}
+            </>
+          )}
           {current && (
             <section aria-labelledby="same-count">
               <div className="same-count-row">
-                <h2 id="same-count">{current.people.length === 1 ? '1 member overlaps' : `${current.people.length} members overlap`}</h2>
+                <h2 id="same-count">{current.people.length === 1 ? '1 member on your dates' : `${current.people.length} members on your dates`}</h2>
                 {mine && (
                   <p className="same-legend" aria-hidden="true">
                     <span className="is-together" /> Together <span /> Apart

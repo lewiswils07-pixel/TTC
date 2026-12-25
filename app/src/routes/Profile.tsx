@@ -4,7 +4,7 @@ import { Ban, Camera, Coffee, Eye, Flag, Gem, Lock, Pencil, Settings, Share, Shi
 import { peek, remember } from '../lib/cache'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { Layout, Loading, Monogram } from '../components/Layout'
-import { BUDGETS, GROUP_SIZES, MAX_PREF_AGE, MOVING, PACES, ROOM_SHARING, TRAVEL_OFTEN, TRAVEL_STYLES, ageFromDate, ageLabel, labelFor } from '../lib/options'
+import { BUDGETS, GROUP_SIZES, MOVING, PACES, ROOM_SHARING, TRAVEL_OFTEN, TRAVEL_STYLES, ageFromDate, ageLabel, labelFor } from '../lib/options'
 import { listMyTrips } from '../lib/trips'
 import { stepLink } from '../lib/onboarding'
 import { brand } from '../lib/brand'
@@ -229,10 +229,7 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
         </ProfileSection>
       )}
       <ProfileSection id="me-companions" title="Travel companions" edit="/filters">
-        <p className="me-companions">
-          {interestedInText(preferences.genders) === 'Everyone' ? 'Anyone' : interestedInText(preferences.genders)}, aged {preferences.age_min} to{' '}
-          {preferences.age_max >= MAX_PREF_AGE ? `${MAX_PREF_AGE}+` : preferences.age_max}
-        </p>
+        <p className="me-companions">{interestedInText(preferences.genders) === 'Everyone' ? 'Anyone, any age' : `${interestedInText(preferences.genders)}, any age`}</p>
         <p className="hint">Who you see on Trips. Change it any time in Filters.</p>
       </ProfileSection>
       <Link className="plus-row" to={plusLink('profile')}>

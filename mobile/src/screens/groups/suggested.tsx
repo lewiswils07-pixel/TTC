@@ -109,7 +109,7 @@ export function PopularGroups({ canStart }: { canStart: boolean }) {
             <CityPhoto city={p.city} country={p.country_code} width={120} code style={{ width: 48, height: 48, borderRadius: radius.sm }} />
             <View style={{ flex: 1 }}>
               <Text style={[kit.p, kit.strong]}>{p.city}</Text>
-              <Text style={kit.hint}>{p.members} members going</Text>
+              <Text style={kit.hint}>{p.members === 1 ? '1 member has a trip here' : `${p.members} members have trips here`}</Text>
             </View>
             {canStart && (
               <Button

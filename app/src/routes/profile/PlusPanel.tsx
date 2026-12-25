@@ -70,7 +70,7 @@ export function PlusPanel({ from }: { from: string | null }) {
     `Join open travel groups, and start ${count(rules.groups.maxOwnedFree, 'group')} of your own`,
     `Join ${count(rules.groups.suggestedFree, 'group')} for your interests and trips`,
     'See the exact days you overlap with other members',
-    'Filters for gender, age, distance, pace and budget',
+    'Filters for gender, distance, pace and budget',
     'Members’ tips for every place',
     'All the safety tools',
   ]

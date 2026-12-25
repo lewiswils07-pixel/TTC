@@ -81,10 +81,10 @@ export default function SameTime() {
         )}
         <Notice text={error} />
         {!people && !error && <Loading label="Finding trips in common…" />}
-        {people && people.length === 0 && <P muted>No one yet. We’ll show members here as soon as someone books the same place and dates as you.</P>}
+        {people && people.length === 0 && <P muted>No one yet. We’ll show members here as soon as someone adds a trip to the same place on your dates.</P>}
         {current && (
           <>
-            <H2>{current.people.length === 1 ? '1 member overlaps' : `${current.people.length} members overlap`}</H2>
+            <H2>{current.people.length === 1 ? '1 member on your dates' : `${current.people.length} members on your dates`}</H2>
             {current.people.map(({ person: p, days }) => {
               const theirs = p.trips.find((t) => t.mine === current.tripId)
               return (

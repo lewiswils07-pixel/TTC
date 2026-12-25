@@ -101,7 +101,7 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
           <TextInput
             style={[kit.input, { flex: 1 }, !!ideaError && { borderColor: colors.danger }]}
             maxLength={MAX_IDEA}
-            placeholder="For example, sunset at a viewpoint"
+            placeholder="e.g. Sunset walk"
             placeholderTextColor={colors.muted}
             value={title}
             onChangeText={setTitle}

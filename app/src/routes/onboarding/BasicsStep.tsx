@@ -11,7 +11,7 @@ import { messageOf } from '../../lib/errors'
 import { clearMyLocation, locateMe } from '../../lib/location'
 import { saveMeetPreferences } from '../../lib/filters'
 import { rules } from '../../lib/rules'
-import { GENDERS, MAX_PREF_AGE, MIN_AGE, ageFromDate, PHOTO_BOOK_MAX, MONTHS, type Gender } from '../../lib/options'
+import { GENDERS, MIN_AGE, PHOTO_BOOK_MAX, MONTHS, type Gender } from '../../lib/options'
 import { addBookPhoto, photoUrl, preparePhoto, removeBookPhoto, uploadPhoto, usePhotoUrl } from '../../lib/photo'
 import { forgetExtras } from '../../lib/member'
 import { useConfirm } from '../../lib/useConfirm'
@@ -47,15 +47,8 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
 
   // Who they'd like to meet, asked at sign-up too (Lewis, 11 Oct, like Hinge).
   const prefs = data.preferences
-  // Who they see is chosen in Filters now (Claude Design, 15 Oct); until then, people around their own age
-  // (round 6 testers: 18 to 99+ mixed students with retirees).
+  // Members see people of every age: there's no age matching (Lewis, 25 Dec).
   const genders = prefs.genders
-  const chosenAges: [number, number] = [prefs.age_min, Math.min(prefs.age_max, MAX_PREF_AGE)]
-  const agesSet = prefs.age_min !== MIN_AGE || prefs.age_max < MAX_PREF_AGE
-  const dob = birthDate(dobDay, dobMonth, dobYear)
-  const myAge = dob ? ageFromDate(dob) : null
-  const suggested = !agesSet && myAge !== null && myAge >= MIN_AGE
-  const ages: [number, number] = suggested ? [Math.max(MIN_AGE, myAge - 10), Math.min(MAX_PREF_AGE, myAge + 10)] : chosenAges
   const distance = prefs.max_distance_km
   // The photo and a few words sit on this first screen too (Claude Design, 15 Oct). Both optional.
   const photo = usePhotoPick(p.photo_path)
@@ -78,7 +71,7 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
     // A town typed in by hand replaces any exact spot saved before.
     if (!located && city!.id !== p.home_city?.id) await clearMyLocation(userId)
     await saveBasics(userId, { display_name: name.trim(), birth_date: birthDate(dobDay, dobMonth, dobYear), gender: gender[0], home_city_id: city!.id })
-    await saveMeetPreferences(userId, { genders, age_min: ages[0], age_max: ages[1], max_distance_km: distance })
+    await saveMeetPreferences(userId, { genders, max_distance_km: distance })
     if (photo.blob) await uploadPhoto(userId, photo.blob, p.photo_path)
     if (p.onboarded_at) await saveAboutMe(userId, { headline: headline.trim() || null, bio: bio.trim() || null })
     clearDrafts('basics.')

@@ -50,7 +50,7 @@ export default function TripPage() {
         (e) => setError(messageOf(e)),
       )
       remember('feed', loadFeed()).then(
-        (list) => setGoing(list.filter((p) => p.trips.some((t) => t.mine === tripId)).length),
+        (list) => setGoing(list.filter((p) => p.trips.some((t) => t.mine === tripId && t.overlap)).length),
         () => undefined,
       )
     }, [tripId]),
@@ -78,7 +78,7 @@ export default function TripPage() {
             <Text style={{ fontFamily: fonts.serif, fontSize: 26, color: '#fff' }}>{cityLabel(trip.city)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }}>
               <Pill text={tripDates(trip.start_date, trip.end_date)} />
-              {trip.visibility === 'hidden' ? <Pill text="Only you can see this trip" /> : going > 0 && <Pill text={going === 1 ? '1 member going' : `${going} members going`} />}
+              {trip.visibility === 'hidden' ? <Pill text="Only you can see this trip" /> : going > 0 && <Pill text={going === 1 ? '1 member on your dates' : `${going} members on your dates`} />}
             </View>
           </View>
         </View>
@@ -110,7 +110,7 @@ export default function TripPage() {
                 title="No connections here yet"
                 text={
                   going > 0
-                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name}. Meet them one at a time on Trips. Once you connect, they’ll show here.`
+                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name} on your dates. Meet them one at a time on Trips. Once you connect, they’ll show here.`
                     : `Meet members going to ${trip.city.name} one at a time on Trips. Once you connect, they’ll show here.`
                 }
               >

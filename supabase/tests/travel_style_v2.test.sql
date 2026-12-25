@@ -1,5 +1,5 @@
 -- pgTAP: travel style v2 (Lewis, 11 Oct). The new questions and their
--- answers, flexible age, the Sodalis+ filters for every question, month-only
+-- answers, no age matching, the Sodalis+ filters for every question, month-only
 -- trip dates without Sodalis+, and trip plans for inspiration.
 -- Run with: npx supabase test db
 begin;
@@ -54,12 +54,12 @@ select lives_ok($$update public.profiles set moving = 'few', travel_often = 'twi
 select throws_ok($$update public.profiles set budget = 'shoestring' where id = auth.uid()$$, '23514', null, '"Shoestring" is gone');
 select throws_ok($$update public.profiles set moving = 'castle' where id = auth.uid()$$, '23514', null, 'only answers from the list');
 
--- ------------------------------------------------------------ flexible age
-select is_empty($$select 1 from public.suggest_by_interests() where display_name in ('Cat', 'Dee')$$, 'a strict age range hides people outside it');
-update public.preferences set age_flexible = true where profile_id = auth.uid();
-select isnt_empty($$select 1 from public.suggest_by_interests() where display_name = 'Cat'$$, 'a flexible range shows people just outside it');
-select ok((select score - rank between 9.5 and 10.5 from public.suggest_by_interests() where display_name = 'Cat'), 'lower down, by the flexible penalty');
-select is_empty($$select 1 from public.suggest_by_interests() where display_name = 'Dee'$$, 'but not people far outside it');
+-- ------------------------------------------------------------ no age matching (25 Dec)
+-- Ann still has an old 55 to 70 range saved: it no longer hides or lowers anyone.
+select isnt_empty($$select 1 from public.suggest_by_interests() where display_name = 'Cat'$$, 'a saved age range doesn''t hide people just outside it');
+select isnt_empty($$select 1 from public.suggest_by_interests() where display_name = 'Dee'$$, 'or people far outside it');
+select ok((select score - rank between -0.5 and 0.5 from public.suggest_by_interests() where display_name = 'Cat'), 'and doesn''t lower them');
+select ok((select score - rank between -0.5 and 0.5 from public.suggest_by_interests() where display_name = 'Dee'), 'whatever their age');
 
 -- ------------------------------------------------------------ trips, free
 select is((select trip_start from public.suggest_for_trip((select id from ann_trip)) where display_name = 'Bob'), (current_date + 42)::date,

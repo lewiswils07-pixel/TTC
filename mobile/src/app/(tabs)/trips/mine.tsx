@@ -45,7 +45,7 @@ export default function MyTripsPage() {
           </Empty>
         )}
         {trips?.map((trip) => {
-          const going = feed.filter((p) => p.trips.some((t) => t.mine === trip.id))
+          const going = feed.filter((p) => p.trips.some((t) => t.mine === trip.id && t.overlap))
           return (
             <Pressable key={trip.id} accessibilityRole="button" onPress={() => router.push(`/trips/${trip.id}` as Href)} style={({ pressed }) => pressed && { opacity: 0.85 }}>
               <Card style={{ padding: 0, overflow: 'hidden' }}>
@@ -73,7 +73,7 @@ export default function MyTripsPage() {
                             </View>
                           ))}
                         </View>
-                        <Text style={[kit.hint, kit.strong]}>{going.length === 1 ? '1 member going' : `${going.length} members going`}</Text>
+                        <Text style={[kit.hint, kit.strong]}>{going.length === 1 ? '1 member on your dates' : `${going.length} members on your dates`}</Text>
                       </>
                     ) : (
                       <Text style={[kit.hint, { color: colors.accent, fontFamily: fonts.semibold }]}>See who’s going</Text>

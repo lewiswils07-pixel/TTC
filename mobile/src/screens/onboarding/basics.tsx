@@ -10,7 +10,7 @@ import { messageOf } from '@lib/errors'
 import { saveMeetPreferences } from '@lib/filters'
 import { clearMyLocation, locateMe } from '@lib/location'
 import { forgetExtras } from '@lib/member'
-import { ageFromDate, GENDERS, MAX_PREF_AGE, MIN_AGE, PHOTO_BOOK_MAX, type Gender } from '@lib/options'
+import { GENDERS, MIN_AGE, PHOTO_BOOK_MAX, type Gender } from '@lib/options'
 import { addBookPhoto, removeBookPhoto, uploadPhoto, usePhotoUrl } from '@lib/photo'
 import { saveAboutMe, saveBasics } from '@lib/profile'
 import { rules } from '@lib/rules'
@@ -51,13 +51,9 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
   }
   const { shown, touch, validateAll } = useChecks(errors)
 
-  // Until they choose in Filters, they see people around their own age (round 6 testers).
+  // Members see people of every age: there's no age matching (Lewis, 25 Dec).
   const prefs = data.preferences
-  const agesSet = prefs.age_min !== MIN_AGE || prefs.age_max < MAX_PREF_AGE
   const date = birthDate(d, m, y)
-  const myAge = date ? ageFromDate(date) : null
-  const ages: [number, number] =
-    !agesSet && myAge !== null && myAge >= MIN_AGE ? [Math.max(MIN_AGE, myAge - 10), Math.min(MAX_PREF_AGE, myAge + 10)] : [prefs.age_min, Math.min(prefs.age_max, MAX_PREF_AGE)]
 
   async function locate() {
     setLocating(true)
@@ -86,7 +82,7 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
     // A town typed in by hand replaces any exact spot saved before.
     if (!located && city!.id !== p.home_city?.id) await clearMyLocation(userId)
     await saveBasics(userId, { display_name: name.trim(), birth_date: date, gender: gender!, home_city_id: city!.id })
-    await saveMeetPreferences(userId, { genders: prefs.genders, age_min: ages[0], age_max: ages[1], max_distance_km: prefs.max_distance_km })
+    await saveMeetPreferences(userId, { genders: prefs.genders, max_distance_km: prefs.max_distance_km })
     if (photo) await uploadPhoto(userId, photo.data, p.photo_path)
     if (p.onboarded_at) await saveAboutMe(userId, { headline: headline.trim() || null, bio: bio.trim() || null })
     clearDrafts('basics.')

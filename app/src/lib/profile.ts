@@ -40,11 +40,8 @@ export type Profile = {
 }
 
 export type Preferences = {
-  age_min: number
-  age_max: number
   genders: Gender[]
   max_distance_km: number | null
-  age_flexible: boolean
   distance_flexible: boolean
 }
 
@@ -66,7 +63,7 @@ export async function getMyProfile(userId: string): Promise<MyProfile> {
   const [profile, interests, preferences, card, more] = await Promise.all([
     supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).single(),
     supabase.from('profile_interests').select('interest_id').eq('profile_id', userId),
-    supabase.from('preferences').select('age_min, age_max, genders, max_distance_km, age_flexible, distance_flexible').eq('profile_id', userId).single(),
+    supabase.from('preferences').select('genders, max_distance_km, distance_flexible').eq('profile_id', userId).single(),
     // Read on its own so the rest of the profile still loads before the card columns exist.
     supabase.from('profiles').select('card_answers').eq('id', userId).single(),
     supabase.from('profiles').select('holiday_prefs, photo_book').eq('id', userId).single(),
