@@ -147,7 +147,7 @@ test('a new member joins, connects, chats, plans with a group, and reports', asy
     await expect(a.getByText('Your group is ready')).toBeVisible()
 
     await b.goto('/groups')
-    await b.getByRole('button', { name: 'Join' }).click()
+    await b.getByRole('button', { name: 'Join group', exact: true }).click()
     await b.getByRole('link', { name: /Paris in spring/ }).click()
     await b.getByRole('link', { name: 'Plan board' }).click()
     await b.getByLabel('What’s the idea?').fill('Musée d’Orsay on the first morning')

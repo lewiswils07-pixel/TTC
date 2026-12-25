@@ -137,7 +137,7 @@ export default function ShareMeetup() {
           <Field
             label="Where"
             hint="A busy café or public place is best for a first meet."
-            placeholder="For example, the café opposite Leeds station"
+            placeholder="e.g. Café by Leeds station"
             maxLength={MAX_PLACE}
             value={place}
             onChangeText={(v) => {

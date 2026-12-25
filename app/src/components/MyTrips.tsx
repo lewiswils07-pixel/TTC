@@ -47,7 +47,7 @@ export function MyTrips() {
       {trips && trips.length > 0 && (
         <ul className="trip-card-list">
           {trips.map((trip) => {
-            const going = (feed ?? []).filter((p) => p.trips.some((t) => t.mine === trip.id))
+            const going = (feed ?? []).filter((p) => p.trips.some((t) => t.mine === trip.id && t.overlap))
             return (
               <li key={trip.id}>
                 <Link className="card trip-card" to={`/trips/${trip.id}`}>
@@ -71,7 +71,7 @@ export function MyTrips() {
                               <Avatar key={p.profile_id} name={p.display_name} path={p.photo_path} size="sm" />
                             ))}
                           </span>
-                          <strong>{going.length === 1 ? '1 member going' : `${going.length} members going`}</strong>
+                          <strong>{going.length === 1 ? '1 member on your dates' : `${going.length} members on your dates`}</strong>
                         </>
                       ) : (
                         <span>See who’s going</span>

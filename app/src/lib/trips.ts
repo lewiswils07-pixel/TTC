@@ -40,6 +40,11 @@ export async function listMyTrips(today = isoDate(new Date())): Promise<Trip[] |
   return data as unknown as Trip[]
 }
 
+/** Another of your trips to the same place on overlapping dates, so the same trip isn't added twice (round 9 testers). */
+export function sameTrip(trips: readonly Pick<Trip, 'id' | 'city_id' | 'start_date' | 'end_date'>[], input: Pick<Trip, 'city_id' | 'start_date' | 'end_date'>, id?: number) {
+  return trips.find((t) => t.id !== id && t.city_id === input.city_id && t.start_date <= input.end_date && input.start_date <= t.end_date) ?? null
+}
+
 export async function getTrip(id: number): Promise<Trip | null> {
   const { data, error } = await supabase.from('trips').select(TRIP_COLUMNS).eq('id', id).maybeSingle()
   if (error) throw friendlyError(error)

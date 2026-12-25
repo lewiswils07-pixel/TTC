@@ -12,6 +12,8 @@ const demo = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0
 
 /** Accessibility problems and sideways overflow on the current screen, as readable lines. */
 async function problems(page: Page, name: string): Promise<string[]> {
+  // A screen that has only just opened (straight after "Create my account") may not have started fading in yet.
+  await page.waitForTimeout(400)
   // Let the screen finish fading in, so colours are checked as members see them.
   await page.evaluate(() =>
     Promise.all(

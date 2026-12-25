@@ -159,7 +159,7 @@ export function Chat() {
     ? groupInfo && isTripGroup(groupInfo)
       ? `${groupInfo.city} · ${shortDates(groupInfo.start_date, groupInfo.end_date)}`
       : groupInfo
-        ? `${groupInfo.members} members`
+        ? `${groupInfo.members} ${groupInfo.members === 1 ? 'member' : 'members'}`
         : 'Group chat'
     : together
   const blocked = (message: string) => navigate('/messages', { state: { message } })

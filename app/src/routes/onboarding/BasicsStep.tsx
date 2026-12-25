@@ -48,14 +48,15 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
   // Who they'd like to meet, asked at sign-up too (Lewis, 11 Oct, like Hinge).
   const prefs = data.preferences
   // Who they see is chosen in Filters now (Claude Design, 15 Oct); until then, people around their own age
-  // (round 6 testers: 18 to 99+ mixed students with retirees).
+  // (round 6 testers: 18 to 99+ mixed students with retirees). Widened from 10 to 15 years either side so the
+  // app doesn't look empty while membership is small (round 9, 25 Dec); members change it in Filters.
   const genders = prefs.genders
   const chosenAges: [number, number] = [prefs.age_min, Math.min(prefs.age_max, MAX_PREF_AGE)]
   const agesSet = prefs.age_min !== MIN_AGE || prefs.age_max < MAX_PREF_AGE
   const dob = birthDate(dobDay, dobMonth, dobYear)
   const myAge = dob ? ageFromDate(dob) : null
   const suggested = !agesSet && myAge !== null && myAge >= MIN_AGE
-  const ages: [number, number] = suggested ? [Math.max(MIN_AGE, myAge - 10), Math.min(MAX_PREF_AGE, myAge + 10)] : chosenAges
+  const ages: [number, number] = suggested ? [Math.max(MIN_AGE, myAge - rules.age.suggestedSpread), Math.min(MAX_PREF_AGE, myAge + rules.age.suggestedSpread)] : chosenAges
   const distance = prefs.max_distance_km
   // The photo and a few words sit on this first screen too (Claude Design, 15 Oct). Both optional.
   const photo = usePhotoPick(p.photo_path)

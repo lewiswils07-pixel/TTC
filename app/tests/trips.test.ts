@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addDays, daysBetween, isoDate, tripDates } from '../src/lib/dates'
 import { checkNote, checkTripDates } from '../src/lib/validation'
+import { sameTrip } from '../src/lib/trips'
 
 const today = '2026-10-05'
 
@@ -42,5 +43,17 @@ describe('date helpers', () => {
   it('reads ranges the British way', () => {
     expect(tripDates('2026-10-12', '2026-10-19')).toMatch(/^12\s?–\s?19 Oct 2026$/)
     expect(tripDates('2026-10-28', '2026-11-03')).toMatch(/^28 Oct\s?–\s?3 Nov 2026$/)
+  })
+})
+
+describe('the same trip twice', () => {
+  const mine = [{ id: 1, city_id: 2267057, start_date: '2027-05-12', end_date: '2027-05-16' }]
+  it('finds another trip to the same place on overlapping dates', () => {
+    expect(sameTrip(mine, { city_id: 2267057, start_date: '2027-05-16', end_date: '2027-05-20' })?.id).toBe(1)
+  })
+  it('allows other dates, other places, and saving the trip itself', () => {
+    expect(sameTrip(mine, { city_id: 2267057, start_date: '2027-05-17', end_date: '2027-05-20' })).toBeNull()
+    expect(sameTrip(mine, { city_id: 3117735, start_date: '2027-05-12', end_date: '2027-05-16' })).toBeNull()
+    expect(sameTrip(mine, { city_id: 2267057, start_date: '2027-05-12', end_date: '2027-05-16' }, 1)).toBeNull()
   })
 })

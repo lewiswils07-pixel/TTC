@@ -365,7 +365,7 @@ function TravelGroups({ canStart }: { canStart: number }) {
       <div className="going-head going-head-deck">
         <div>
           <h2 id="groups-title">Travel groups</h2>
-          <p>{mine.length ? 'Small groups on your trips.' : canStart > 0 ? 'Plan a trip with a few members, or join an open group.' : 'Join an open group going your way.'}</p>
+          <p>{mine.length ? 'The groups you’re in.' : canStart > 0 ? 'Plan a trip with a few members, or join an open group.' : 'Join an open group going your way.'}</p>
         </div>
         <Link className="going-head-link" to="/groups">
           See all
@@ -381,7 +381,7 @@ function TravelGroups({ canStart }: { canStart: number }) {
                 </span>
                 <span className="going-group-text">
                   <strong>{g.name}</strong>
-                  <span>{[g.start_date && g.end_date ? shortDates(g.start_date, g.end_date) : g.city, `${g.members} going`].filter(Boolean).join(' · ')}</span>
+                  <span>{[g.start_date && g.end_date ? shortDates(g.start_date, g.end_date) : g.city, g.members === 1 ? '1 member' : `${g.members} members`].filter(Boolean).join(' · ')}</span>
                 </span>
                 <span className="btn btn-secondary btn-small" aria-hidden="true">
                   View

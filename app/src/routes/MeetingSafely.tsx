@@ -5,18 +5,26 @@ import { Avatar } from '../components/Avatar'
 import { Layout } from '../components/Layout'
 import { EmergencyNumbers } from '../components/EmergencyNumbers'
 import { myConversations, type Conversation } from '../lib/chat'
+import { useSession } from '../lib/session-context'
 import { NextIcon } from '../components/Icons'
 import { MEETING_TIPS } from '../lib/safetyGuide'
 
 /** "Tell someone you trust", started from here: pick who you're meeting (testers, 13 Oct: the Profile link didn't start anything). */
 function TellSomeone() {
   const [people, setPeople] = useState<Conversation[] | null>(null)
+  const { session, loading } = useSession()
   useEffect(() => {
+    if (loading) return
+    // Signed out (this page is public): no chats to ask the server for.
+    if (!session) {
+      setPeople([])
+      return
+    }
     myConversations().then(
       (list) => setPeople((list ?? []).filter((c) => c.kind === 'direct' && c.can_message)),
       () => setPeople([]),
     )
-  }, [])
+  }, [session, loading])
   return (
     <section className="card tell-someone" id="tell-someone" aria-labelledby="tell-title">
       <h2 id="tell-title">Tell someone you trust</h2>

@@ -57,7 +57,9 @@ export function BasicsStep({ userId, data, onDone }: StepProps) {
   const date = birthDate(d, m, y)
   const myAge = date ? ageFromDate(date) : null
   const ages: [number, number] =
-    !agesSet && myAge !== null && myAge >= MIN_AGE ? [Math.max(MIN_AGE, myAge - 10), Math.min(MAX_PREF_AGE, myAge + 10)] : [prefs.age_min, Math.min(prefs.age_max, MAX_PREF_AGE)]
+    !agesSet && myAge !== null && myAge >= MIN_AGE
+      ? [Math.max(MIN_AGE, myAge - rules.age.suggestedSpread), Math.min(MAX_PREF_AGE, myAge + rules.age.suggestedSpread)]
+      : [prefs.age_min, Math.min(prefs.age_max, MAX_PREF_AGE)]
 
   async function locate() {
     setLocating(true)
