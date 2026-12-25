@@ -8,7 +8,7 @@ name: Members app CI
 
 on:
   pull_request:
-    paths: ['app/**', 'supabase/**', '.github/workflows/app-ci.yml']
+    paths: ['app/**', 'mobile/**', 'supabase/**', '.github/workflows/app-ci.yml']
   workflow_dispatch: {}
 
 permissions:
@@ -19,6 +19,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The iPhone app (mobile/) shares app/src/lib, so a change there is checked against it too.
+  iphone:
+    name: iPhone app (type check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
   app:
     name: App (lint, test, build)
     runs-on: ubuntu-latest
@@ -95,33 +113,3 @@ jobs:
             app/test-results
           retention-days: 7
 
-  android:
-    name: Android build
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    needs: app
-    if: github.event_name == 'workflow_dispatch'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - name: Build the web app and copy it into the Android project
-        working-directory: app
-        run: |
-          npm ci
-          npm run cap:sync
-      - name: Build a debug APK
-        working-directory: app/android
-        run: ./gradlew assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: android-debug-apk
-          path: app/android/app/build/outputs/apk/debug/*.apk
-          retention-days: 7

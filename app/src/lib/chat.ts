@@ -3,6 +3,7 @@
 import { friendlyError } from './errors'
 import { supabase } from './supabase'
 import { rules } from './rules'
+import { isVisible, onShow } from './visible'
 
 export const MAX_MESSAGE = rules.chat.messageMax
 export const PAGE_SIZE = 50
@@ -75,7 +76,7 @@ export async function conversationSenders(conversationId: number): Promise<Map<s
  * that stops listening.
  */
 /** How often an open chat checks for messages the live connection missed. */
-export const POLL_MS = 10_000
+const POLL_MS = 10_000
 
 export function onNewMessage(conversationId: number, onReady: () => void, onMessage: (m: Message) => void): () => void {
   let channel: ReturnType<typeof supabase.channel> | null = null
@@ -95,20 +96,17 @@ export function onNewMessage(conversationId: number, onReady: () => void, onMess
       })
   })
 
-  const onVisible = () => {
-    if (document.visibilityState === 'visible') onReady()
-  }
-  document.addEventListener('visibilitychange', onVisible)
+  const stopShow = onShow(onReady)
   // A safety net for a live connection that drops quietly: check again every
   // little while the chat is on screen.
   const poll = setInterval(() => {
-    if (document.visibilityState === 'visible') onReady()
+    if (isVisible()) onReady()
   }, POLL_MS)
 
   return () => {
     stopped = true
     clearInterval(poll)
-    document.removeEventListener('visibilitychange', onVisible)
+    stopShow()
     if (channel) void supabase.removeChannel(channel)
   }
 }

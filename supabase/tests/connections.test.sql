@@ -25,7 +25,7 @@ from (values
   (9, 'M9', 'man', 1960, true), (10, 'M10', 'man', 1960, true), (11, 'M11', 'man', 1960, true)
 ) as v(n, name, gender, born, done)
 where p.id = pg_temp.m(v.n);
-update public.preferences set age_min = 40 where profile_id = pg_temp.m(1);   -- Ann: 40 and over, so not Dan
+update public.preferences set genders = '{man}' where profile_id = pg_temp.m(4);   -- Dan would like to travel with men, so not Ann (ages no longer count, 25 Dec)
 
 create temp table ids (name text primary key, id bigint);
 grant select, insert on ids to authenticated;

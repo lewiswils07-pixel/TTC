@@ -37,9 +37,8 @@ Supabase's Auth settings.
     npm run lint
     npm test
     npm run build         # type check + production build into dist/
-    npm run cap:sync      # build and copy into ios/ and android/
+    npm run cap:sync      # build and copy into ios/
     npx cap open ios      # open in Xcode (Mac)
-    npx cap open android  # open in Android Studio
 
 Database (from the repo root, needs Docker):
 

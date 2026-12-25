@@ -37,7 +37,7 @@ export function PopularGroups({ canStart }: { canStart: boolean }) {
               <CityPhoto city={p.city} country={p.country_code} width={120} code className="group-tile" />
               <span className="chat-row-text">
                 <strong>{p.city}</strong>
-                <span className="hint">{p.members} members going</span>
+                <span className="hint">{p.members === 1 ? '1 member has a trip here' : `${p.members} members have trips here`}</span>
               </span>
               {canStart && (
                 <Link className="btn btn-secondary btn-small" to="/groups/new" state={{ city: { id: p.city_id, name: p.city, country_code: p.country_code } }}>

@@ -98,7 +98,7 @@ export function TripPlanner({ tripId, start, end, picks }: Props) {
             id="plan-title"
             className="input"
             maxLength={MAX_IDEA}
-            placeholder="For example, sunset at a viewpoint"
+            placeholder="e.g. Sunset walk"
             value={title}
             aria-invalid={!!ideaError || undefined}
             aria-describedby={ideaError ? 'plan-title-error' : undefined}

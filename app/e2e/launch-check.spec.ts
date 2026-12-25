@@ -12,6 +12,8 @@ const demo = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0
 
 /** Accessibility problems and sideways overflow on the current screen, as readable lines. */
 async function problems(page: Page, name: string): Promise<string[]> {
+  // A screen that has only just opened (straight after "Create my account") may not have started fading in yet.
+  await page.waitForTimeout(400)
   // Let the screen finish fading in, so colours are checked as members see them.
   await page.evaluate(() =>
     Promise.all(
@@ -95,9 +97,8 @@ test('every screen is accessible and fits a small phone and a laptop', async ({ 
   await expect(page.getByRole('alert').filter({ hasText: 'You’ve already picked 8' })).toBeVisible()
   await expect(page.getByRole('checkbox', { name: 'Art galleries', exact: true })).not.toBeChecked()
   issues.push(...(await problems(page, '/onboarding step 2 (at the limit)')))
-  await page.getByRole('checkbox', { name: 'Comfort', exact: true }).evaluate((el: HTMLElement) => el.click())
-  // Sign-up is 2 screens now (round 8, 23 Oct): only pace and budget are asked here.
-  await expect(page.getByRole('group', { name: /Moving around/ })).toHaveCount(0)
+  // Sign-up is 2 screens, and the second is only interests (17 Nov): travel style comes later.
+  await expect(page.getByRole('group', { name: /Budget|Moving around/ })).toHaveCount(0)
   await finishSignUp(page)
   await expect(page.getByRole('heading', { name: /^You’re in/ })).toBeVisible()
   issues.push(...(await problems(page, '/welcome')))
@@ -145,7 +146,7 @@ test('every screen is accessible and fits a small phone and a laptop', async ({ 
   await expect(page.getByRole('heading', { name: 'In their words' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   issues.push(...(await problems(page, '/connections?person (read more)')))
-  await page.getByRole('button', { name: 'Back to Who’s going' }).click()
+  await page.getByRole('button', { name: 'Back to Trips' }).click()
   await expect(page.locator('.going-person').first()).toBeVisible()
   await visit(page, '/requests', 'Chat', issues)
   await visit(page, '/messages', 'Chat', issues)
@@ -242,7 +243,7 @@ test('every screen is accessible and fits a small phone and a laptop', async ({ 
   await visit(page, '/filters', 'Filters', issues)
   await visit(page, '/account', 'Account', issues)
   await visit(page, '/onboarding?step=1', 'About you', issues)
-  await visit(page, '/onboarding?step=2', 'How do you like to travel?', issues)
+  await visit(page, '/onboarding?step=2', 'What do you love doing?', issues)
   await visit(page, '/onboarding?step=3', 'Where would you love to go?', issues)
   await visit(page, '/admin', /./, issues)
   await visit(page, '/company', /./, issues)

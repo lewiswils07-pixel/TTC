@@ -16,5 +16,4 @@ function edit(path, pattern, replacement) {
 }
 
 const name = xmlEscape(brand.name)
-edit('android/app/src/main/res/values/strings.xml', /(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${name}$2`)
 edit('ios/App/App/Info.plist', /(<key>CFBundleDisplayName<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${name}$2`)

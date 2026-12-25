@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-export type DropdownOption = { value: string; label: string; disabled?: boolean; note?: string }
-export type DropdownGroup = { label?: string; options: DropdownOption[] }
+type DropdownOption = { value: string; label: string; disabled?: boolean; note?: string }
+type DropdownGroup = { label?: string; options: DropdownOption[] }
 
 type Props = {
   id?: string

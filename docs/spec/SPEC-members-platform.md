@@ -362,7 +362,7 @@ app/                     members' app (new; separate Netlify site)
     styles/              tokens.css (copied from the root styles.css tokens), app.css
   tests/                 vitest unit tests
   e2e/                   playwright tests
-  ios/ android/          Capacitor native projects
+  ios/                   Capacitor iPhone project
 supabase/
   migrations/            SQL migrations (one per module change, named <timestamp>_<module-id>_<what>.sql)
   functions/             edge functions: planner, stripe-webhook, revenuecat-webhook,

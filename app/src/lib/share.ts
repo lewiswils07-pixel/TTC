@@ -77,12 +77,14 @@ export async function viewShare(token: string): Promise<SharedMeetup | null> {
   return (data ?? null) as SharedMeetup | null
 }
 
+/** The private link. The iPhone app has no web address of its own, so it uses the web app's. */
 export function shareUrl(token: string): string {
-  return `${window.location.origin}/safe/${token}`
+  const origin = typeof window !== 'undefined' && window.location?.origin ? window.location.origin : brand.appUrl
+  return `${origin}/safe/${token}`
 }
 
-/** Opens the phone's share sheet, or copies the link where there isn't one. Returns what happened. */
-function shareText(share: Pick<MeetupShare, 'place'>, member: string): string {
+/** The words sent with the link. */
+export function shareText(share: Pick<MeetupShare, 'place'>, member: string): string {
   return `${member} is meeting someone from ${brand.name} at ${share.place}. This private link shows who, where and when, and whether ${member} is back safe.`
 }
 
@@ -97,6 +99,7 @@ export function textHref(share: Pick<MeetupShare, 'token' | 'place'>, member: st
   return `sms:?&body=${encodeURIComponent(`${shareText(share, member)} ${shareUrl(share.token)}`)}`
 }
 
+/** Opens the phone's share sheet, or copies the link where there isn't one. Returns what happened. */
 export async function sendLink(share: Pick<MeetupShare, 'token' | 'place'>, member: string): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = shareUrl(share.token)
   const text = shareText(share, member)

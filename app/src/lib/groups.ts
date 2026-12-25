@@ -92,6 +92,12 @@ export async function myGroups(): Promise<Group[] | null> {
   return (data ?? []) as Group[]
 }
 
+/** Where to go after joining a group: straight into its chat (Lewis, 17 Nov), or the group page if the chat isn't found. */
+export async function afterJoining(groupId: number): Promise<string> {
+  const chat = (await myGroups().catch(() => null))?.find((g) => g.id === groupId)?.conversation_id
+  return chat ? `/messages/${chat}` : `/groups/${groupId}`
+}
+
 export async function groupsICanStart(): Promise<number> {
   const { data, error } = await supabase.rpc('groups_i_can_start')
   if (error) throw friendlyError(error)
@@ -153,13 +159,6 @@ export async function groupSettings(groupId: number): Promise<GroupSettings | nu
   const { data, error } = await supabase.rpc('group_settings', { p_group: groupId })
   if (error) return null
   return ((data ?? []) as GroupSettings[])[0] ?? null
-}
-
-/** "Open to anyone · Women only · Ages 45 to 75", or null for a plain invite-only group. */
-export function settingsLabel(s: Pick<GroupSettings, 'women_only' | 'age_min' | 'age_max'> & { open?: boolean }): string | null {
-  const ages = s.age_min && s.age_max ? `Ages ${s.age_min} to ${s.age_max}` : s.age_min ? `Ages ${s.age_min} and over` : s.age_max ? `Ages up to ${s.age_max}` : null
-  const parts = [s.open ? 'Open to anyone who fits' : null, s.women_only ? 'Women only' : null, ages].filter(Boolean)
-  return parts.length ? parts.join(' · ') : null
 }
 
 /** Turn a general group into a trip group, or change its trip. */

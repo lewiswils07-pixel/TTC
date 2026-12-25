@@ -9,7 +9,7 @@ export const CODE_LENGTH = rules.signIn.codeLength
 export const MIN_PASSWORD = rules.signIn.passwordMin
 export const MAX_PASSWORD = rules.signIn.passwordMax
 
-export function normaliseEmail(email: string): string {
+function normaliseEmail(email: string): string {
   return email.trim().toLowerCase()
 }
 

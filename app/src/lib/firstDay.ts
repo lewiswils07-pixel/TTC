@@ -5,7 +5,7 @@ const key = (me: string) => `sodalis.firstDay.${me}`
 export type FirstDay = { read?: boolean; sent?: boolean; hidden?: boolean }
 
 /** Shown for a member's first fortnight, unless they hide it. */
-export const FIRST_DAY_DAYS = 14
+const FIRST_DAY_DAYS = 14
 
 export function loadFirstDay(me: string): FirstDay {
   try {

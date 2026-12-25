@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SafetyPromise } from '../components/SafetyPromise'
 import { EmptyState } from '../components/EmptyState'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Layout, Loading } from '../components/Layout'
@@ -51,7 +52,7 @@ export function TripMatches() {
       (e) => setError(messageOf(e)),
     )
     remember('feed', loadFeed()).then(
-      (list) => setGoing(list.filter((p) => p.trips.some((t) => t.mine === tripId)).length),
+      (list) => setGoing(list.filter((p) => p.trips.some((t) => t.mine === tripId && t.overlap)).length),
       () => {},
     )
   }, [tripId])
@@ -101,7 +102,7 @@ export function TripMatches() {
             {trip.visibility === 'hidden' ? (
               <span className="trip-pill trip-pill-dark">Only you can see this trip</span>
             ) : (
-              going > 0 && <span className="trip-pill trip-pill-dark">{going === 1 ? '1 member going' : `${going} members going`}</span>
+              going > 0 && <span className="trip-pill trip-pill-dark">{going === 1 ? '1 member on your dates' : `${going} members on your dates`}</span>
             )}
           </p>
         </div>
@@ -123,7 +124,6 @@ export function TripMatches() {
             onClick={() => setParams(t.key === 'people' ? {} : { tab: t.key }, { replace: true })}
           >
             {t.label}
-            {t.key === 'people' && companions.length > 0 && <span className="tab-count"> {companions.length}</span>}
           </button>
         ))}
       </div>
@@ -169,8 +169,8 @@ export function TripMatches() {
                 title="No connections here yet"
                 text={
                   going > 0
-                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name}. Meet them one at a time on Who’s going. Once you connect, they’ll show here.`
-                    : `Meet members going to ${trip.city.name} one at a time on Who’s going. Once you connect, they’ll show here.`
+                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name} on your dates. Meet them one at a time on Trips. Once you connect, they’ll show here.`
+                    : `Meet members going to ${trip.city.name} one at a time on Trips. Once you connect, they’ll show here.`
                 }
                 level={3}
                 compact
@@ -181,6 +181,7 @@ export function TripMatches() {
               </EmptyState>
             )}
             <OpenGroups cityId={trip.city_id} title={`Groups going to ${trip.city.name}`} />
+            <SafetyPromise compact />
           </>
         )}
       </div>

@@ -5,13 +5,11 @@ import { friendlyError } from './errors'
 import { supabase } from './supabase'
 import { rules } from './rules'
 
-export const FREE_WEEKLY_REQUESTS = rules.requests.perWeekFree
+const FREE_WEEKLY_REQUESTS = rules.requests.perWeekFree
 /** Sodalis+ requests are unlimited to members; this only stops spam. */
-export const PLUS_WEEKLY_REQUESTS = rules.requests.plusSafetyCap
+const PLUS_WEEKLY_REQUESTS = rules.requests.plusSafetyCap
 /** Sodalis+ members only see a count when this close to the spam guard. */
 export const PLUS_SHOW_LEFT_BELOW = rules.requests.plusShowLeftBelow
-export const FREE_GROUPS = rules.groups.maxOwnedFree
-export const PLUS_GROUPS = rules.groups.maxOwnedPlus
 
 /** False when the database doesn't know about plans yet. */
 export async function hasPlus(): Promise<boolean> {
@@ -44,9 +42,15 @@ export async function plusUntil(): Promise<string | null | undefined> {
 /** "£5.99": pence as pounds. */
 export const pounds = (pence: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(pence / 100)
 
-/** "£5.99": what Sodalis+ costs a month (rules.plus). */
+/** "£3.99": what Sodalis+ costs a month (rules.plus). */
 export function plusPrice(): string {
   return pounds(rules.plus.pricePencePerMonth)
+}
+
+/** "£29.00" a year, and how much less that is than 12 months (Lewis, 17 Nov: next to Rory's £10 a year). */
+export function plusYear(): { price: string; save: number } {
+  const { pricePencePerMonth: month, pricePencePerYear: year } = rules.plus
+  return { price: pounds(year).replace(/\.00$/, ''), save: Math.round((1 - year / (month * 12)) * 100) }
 }
 
 /** The Sodalis+ page, noting which screen sent the member there (for the pricing test). */

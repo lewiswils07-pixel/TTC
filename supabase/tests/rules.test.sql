@@ -60,8 +60,8 @@ select is(private.rule('founding.plusMonths'), 3, 'founding.plusMonths is 3, as 
 select is(private.rule('matching.maxSuggestions'), 100, 'matching.maxSuggestions is 100, as in rules.json');
 select is(private.rule('matching.sameTripBonus'), 12, 'matching.sameTripBonus is 12, as in rules.json');
 select is(private.rule('matching.flexiblePenalty'), 10, 'matching.flexiblePenalty is 10, as in rules.json');
-select is(private.rule('matching.flexibleAgeYears'), 5, 'matching.flexibleAgeYears is 5, as in rules.json');
-select is(private.rule('plus.pricePencePerMonth'), 599, 'plus.pricePencePerMonth is 599, as in rules.json');
+select is(private.rule('plus.pricePencePerMonth'), 399, 'plus.pricePencePerMonth is 399, as in rules.json');
+select is(private.rule('plus.pricePencePerYear'), 2900, 'plus.pricePencePerYear is 2900, as in rules.json');
 select is(private.rule('pricingTest.on'), 1, 'pricingTest.on is 1, as in rules.json');
 select is(private.rule('pricingTest.lowPence'), 399, 'pricingTest.lowPence is 399, as in rules.json');
 select is(private.rule('pricingTest.midPence'), 599, 'pricingTest.midPence is 599, as in rules.json');

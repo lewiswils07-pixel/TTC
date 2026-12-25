@@ -1,5 +1,5 @@
--- pgTAP: suggest_for_trip (spec §4.1, §4.2). Hard filters, the mutual age
--- and gender rule, and the ranking order on fixed fixtures.
+-- pgTAP: suggest_for_trip (spec §4.1, §4.2). Hard filters, the mutual
+-- gender rule (ages don't count since 25 Dec), and the ranking order on fixed fixtures.
 -- Run with: npx supabase test db
 begin;
 select plan(17);
@@ -45,7 +45,7 @@ insert into public.profile_interests (profile_id, interest_id) values
   (pg_temp.m(2), 1), (pg_temp.m(2), 2), (pg_temp.m(2), 3),
   (pg_temp.m(3), 1);
 
-update public.preferences set age_min = 40 where profile_id = pg_temp.m(1);            -- Ann: 40 and over
+update public.preferences set genders = '{man}' where profile_id = pg_temp.m(8);        -- Hal only wants men
 update public.preferences set genders = '{man}' where profile_id = pg_temp.m(7);        -- Gus only wants men
 
 -- Keep any demo trips from the local seed out of these fixtures.
@@ -102,12 +102,12 @@ select is((select count(*)::int from public.suggest_for_trip((select id from ann
   'the distance limit doesn''t hide people going on the same trip');
 reset role;
 
--- Mutual: if Bob only wants to see people under 60, Ann (66) doesn't see him either.
+-- No age matching (Lewis, 25 Dec): an old saved age range hides nobody.
 update public.preferences set max_distance_km = null where profile_id = pg_temp.m(1);
 update public.preferences set age_max = 60 where profile_id = pg_temp.m(2);
 select pg_temp.sign_in_as(pg_temp.m(1));
-select is_empty($$select 1 from public.suggest_for_trip((select id from ann_trip)) where display_name = 'Bob'$$,
-  'the age rule works both ways');
+select isnt_empty($$select 1 from public.suggest_for_trip((select id from ann_trip)) where display_name = 'Bob'$$,
+  'ages don''t hide anyone, either way');
 reset role;
 
 -- Signed out.

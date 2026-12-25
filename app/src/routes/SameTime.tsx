@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Avatar } from '../components/Avatar'
 import { Layout } from '../components/Layout'
-import { goingWhenYouAre } from '../components/SameTimeStrip'
 import { SkeletonRows } from '../components/Skeleton'
 import { addDays, daysBetween, shortDates } from '../lib/dates'
 import { count } from '../lib/rules'
 import { listMyTrips, type Trip } from '../lib/trips'
 import { messageOf } from '../lib/errors'
-import { loadFeed, sameTime, type FeedPerson } from '../lib/feed'
+import { goingWhenYouAre, loadFeed, sameTime, type FeedPerson } from '../lib/feed'
 import { ageLabel } from '../lib/options'
 import { BackIcon } from '../components/Icons'
 
@@ -73,7 +72,7 @@ export function SameTime() {
       <div className="same-page">
         <div className="same-head">
           <div className="same-top">
-            <Link className="icon-btn" to="/connections" aria-label="Back to Who’s going">
+            <Link className="icon-btn" to="/connections" aria-label="Back to Trips">
               <BackIcon />
             </Link>
           </div>
@@ -102,11 +101,24 @@ export function SameTime() {
             </p>
           )}
           {!people && !error && <SkeletonRows rows={3} label="Finding trips in common…" />}
-          {people && people.length === 0 && <p className="hint">No one yet. We’ll show members here as soon as someone books the same place and dates as you.</p>}
+          {people && people.length === 0 && (
+            <>
+              <p className="hint">
+                {myTrips.length
+                  ? 'No one yet. We’ll show members here as soon as someone adds a trip to the same place on your dates.'
+                  : 'Add a trip and we’ll show members going to the same place on your dates.'}
+              </p>
+              {!myTrips.length && (
+                <Link className="btn btn-primary btn-block" to="/trips/new">
+                  Add a trip
+                </Link>
+              )}
+            </>
+          )}
           {current && (
             <section aria-labelledby="same-count">
               <div className="same-count-row">
-                <h2 id="same-count">{current.people.length === 1 ? '1 member overlaps' : `${current.people.length} members overlap`}</h2>
+                <h2 id="same-count">{current.people.length === 1 ? '1 member on your dates' : `${current.people.length} members on your dates`}</h2>
                 {mine && (
                   <p className="same-legend" aria-hidden="true">
                     <span className="is-together" /> Together <span /> Apart

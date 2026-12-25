@@ -10,10 +10,12 @@ const BUSY_KEEP_MS = 24 * 3600 * 1000
 
 export type CityPhoto = { url: string; author: string; authorUrl: string; link: string; color: string | null; source?: 'unsplash' | 'wikipedia' }
 
-const regionNames = new Intl.DisplayNames(['en-GB'], { type: 'region' })
+// Made on first use: the iPhone app's JavaScript engine may not have Intl.DisplayNames.
+let regionNames: Intl.DisplayNames | undefined
 const countryName = (code?: string | null) => {
   if (!code) return null
   try {
+    regionNames ??= new Intl.DisplayNames(['en-GB'], { type: 'region' })
     return regionNames.of(code) ?? null
   } catch {
     return null
@@ -100,7 +102,7 @@ async function fromWikipedia(city: string, region: string | null, country: strin
 
 /** A landscape photo of a place: Unsplash first, then the place's Wikipedia photo. Null when there's neither (the branded art shows instead).
  *  `country` is the two-letter code; `region` the county or region, both to find the right place. */
-export function cityPhoto(city: string, country?: string | null, region?: string | null): Promise<CityPhoto | null> {
+function cityPhoto(city: string, country?: string | null, region?: string | null): Promise<CityPhoto | null> {
   const place = placeKey(city, country)
   const saved = cached(place)
   if (saved !== undefined) return Promise.resolve(saved)

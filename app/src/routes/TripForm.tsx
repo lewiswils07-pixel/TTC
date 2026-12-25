@@ -11,7 +11,7 @@ import type { City } from '../lib/cities'
 import { addDays, isoDate } from '../lib/dates'
 import { rules } from '../lib/rules'
 import { messageOf } from '../lib/errors'
-import { deleteTrip, getTrip, saveTrip, type Trip } from '../lib/trips'
+import { deleteTrip, getTrip, listMyTrips, sameTrip, saveTrip, type Trip } from '../lib/trips'
 import { useChecks } from '../lib/useChecks'
 import { MAX_NOTE, MAX_TRIP_DAYS, checkNote, checkTripDates } from '../lib/validation'
 
@@ -87,6 +87,12 @@ function TripEditor({ trip }: { trip: Trip | null }) {
     setBusy(true)
     setError(null)
     try {
+      const twin = sameTrip((await listMyTrips(today)) ?? [], { city_id: city!.id, start_date: start, end_date: end }, trip?.id)
+      if (twin) {
+        setError(`You already have a trip to ${city!.name} on these dates. Change the dates, or edit that trip instead.`)
+        setBusy(false)
+        return
+      }
       const savedId = await saveTrip(
         {
           city_id: city!.id,

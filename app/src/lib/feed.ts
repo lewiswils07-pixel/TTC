@@ -36,7 +36,7 @@ export type FeedPerson = {
 }
 
 /** Shared interests needed for the “Similar interests” callout (out of the ones each member picks). */
-export const SIMILAR_INTERESTS = 3
+const SIMILAR_INTERESTS = 3
 
 /** `trip` is a trip at the same time as one of yours; `trip-close` is on nearby dates.
  *  `hint` is read out after the text, since the two differ only by colour on screen. */
@@ -93,6 +93,9 @@ export function mergeFeed(byTrip: { tripId: number; people: TripSuggestion[] }[]
 /** The first trip where this person is there at the same time as the member, if any. */
 export const sameTime = (p: FeedPerson) => p.trips.find((t) => t.overlap)
 
+/** Members going to the same place as you, at the same time (with a trip to match one of yours). */
+export const goingWhenYouAre = (people: FeedPerson[]) => people.filter((p) => sameTime(p) && p.trip_id !== null)
+
 /** Everyone suggested for the member's next 5 trips and for their interests. */
 export async function loadFeed(): Promise<FeedPerson[]> {
   const trips = ((await listMyTrips().catch(() => null)) ?? []).slice(0, 5)
@@ -108,7 +111,7 @@ export async function loadFeed(): Promise<FeedPerson[]> {
 }
 
 /** Which of these people used the app recently. Empty if the database can't say yet. */
-export async function recentlyOnline(ids: string[]): Promise<Set<string>> {
+async function recentlyOnline(ids: string[]): Promise<Set<string>> {
   if (!ids.length) return new Set()
   const { data, error } = await supabase.rpc('recently_online', { p_ids: ids.slice(0, 100) })
   return new Set(error ? [] : ((data ?? []) as string[]))
