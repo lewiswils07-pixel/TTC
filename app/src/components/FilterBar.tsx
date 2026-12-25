@@ -4,7 +4,7 @@ import { FilterFields } from './FilterFields'
 import { CloseIcon } from './Icons'
 import { messageOf } from '../lib/errors'
 import { NO_PLUS_FILTERS, filterErrors, getFilters, saveFilters, type Filters } from '../lib/filters'
-import { MAX_PREF_AGE, MIN_AGE, SHOWN_GENDERS } from '../lib/options'
+import { SHOWN_GENDERS } from '../lib/options'
 import { hasPlus } from '../lib/plan'
 
 /** One Filters button at the top of Connect. It opens a sheet with every filter; "Show people" saves and refreshes who's shown. */
@@ -16,7 +16,7 @@ export function FilterButton({ userId, onChanged }: { userId: string; onChanged:
   useEffect(() => {
     Promise.all([getFilters(userId), hasPlus()]).then(
       ([f, p]) => {
-        setFilters({ ...f, age_max: Math.min(f.age_max, MAX_PREF_AGE) })
+        setFilters(f)
         setPlus(p)
       },
       () => setFilters(null),
@@ -74,7 +74,7 @@ function FilterSheet({ start, plus, userId, onClose }: { start: Filters; plus: b
   const errors = filterErrors(f)
 
   async function done() {
-    if (errors.genders || errors.ages) return
+    if (errors.genders) return
     setBusy(true)
     setError(null)
     try {
@@ -119,11 +119,8 @@ function FilterSheet({ start, plus, userId, onClose }: { start: Filters; plus: b
             onClick={() =>
               setF({
                 ...f,
-                age_min: MIN_AGE,
-                age_max: MAX_PREF_AGE,
                 max_distance_km: null,
                 genders: SHOWN_GENDERS.map((g) => g.value),
-                age_flexible: false,
                 distance_flexible: false,
                 ...NO_PLUS_FILTERS,
               })

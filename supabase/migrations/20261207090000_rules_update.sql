@@ -23,7 +23,6 @@ insert into private.rules (key, value) values
   ('wishlist.max', 10),
   ('age.min', 18),
   ('age.maxPreferred', 99),
-  ('age.suggestedSpread', 15),
   ('card.answers', 2),
   ('card.maxWords', 30),
   ('card.maxChars', 200),
@@ -59,7 +58,6 @@ insert into private.rules (key, value) values
   ('matching.maxSuggestions', 100),
   ('matching.sameTripBonus', 12),
   ('matching.flexiblePenalty', 10),
-  ('matching.flexibleAgeYears', 5),
   ('plus.pricePencePerMonth', 399),
   ('plus.pricePencePerYear', 2900),
   ('pricingTest.on', 1),
@@ -67,4 +65,4 @@ insert into private.rules (key, value) values
   ('pricingTest.midPence', 599),
   ('pricingTest.highPence', 899)
 on conflict (key) do update set value = excluded.value;
-delete from private.rules where key not in ('signIn.codeLength', 'signIn.passwordMin', 'signIn.passwordMax', 'interests.pick', 'interests.min', 'requests.perWeekFree', 'requests.plusSafetyCap', 'requests.plusShowLeftBelow', 'groups.suggestedFree', 'groups.maxOwnedFree', 'groups.maxOwnedPlus', 'groups.maxPeople', 'groups.nameMax', 'trips.maxNights', 'trips.maxDaysAhead', 'trips.maxUpcoming', 'trips.maxFlexDays', 'trips.noteMax', 'trips.popularMinMembers', 'trips.popularShown', 'wishlist.max', 'age.min', 'age.maxPreferred', 'age.suggestedSpread', 'card.answers', 'card.maxWords', 'card.maxChars', 'profile.nameMax', 'profile.headlineMax', 'profile.bioMax', 'profile.mobilityNoteMax', 'profile.travellingWithMax', 'profile.languagesMax', 'profile.photoBookMax', 'connections.noteMax', 'connections.notNowDays', 'connections.recentlyOnlineHours', 'chat.messageMax', 'planBoard.ideaMax', 'planBoard.linkMax', 'planBoard.maxIdeas', 'planBoard.maxDay', 'safety.reportDetailsMax', 'safety.adminNoteMax', 'meetups.placeMax', 'meetups.noteMax', 'meetups.maxOpen', 'meetups.maxDaysAhead', 'meetups.linkDays', 'reviews.textMax', 'tips.placeMax', 'tips.textMax', 'tips.perCityMax', 'survey.commentMax', 'survey.heardFromAfterMinutes', 'founding.plusMonths', 'matching.maxSuggestions', 'matching.sameTripBonus', 'matching.flexiblePenalty', 'matching.flexibleAgeYears', 'plus.pricePencePerMonth', 'plus.pricePencePerYear', 'pricingTest.on', 'pricingTest.lowPence', 'pricingTest.midPence', 'pricingTest.highPence');
+delete from private.rules where key not in ('signIn.codeLength', 'signIn.passwordMin', 'signIn.passwordMax', 'interests.pick', 'interests.min', 'requests.perWeekFree', 'requests.plusSafetyCap', 'requests.plusShowLeftBelow', 'groups.suggestedFree', 'groups.maxOwnedFree', 'groups.maxOwnedPlus', 'groups.maxPeople', 'groups.nameMax', 'trips.maxNights', 'trips.maxDaysAhead', 'trips.maxUpcoming', 'trips.maxFlexDays', 'trips.noteMax', 'trips.popularMinMembers', 'trips.popularShown', 'wishlist.max', 'age.min', 'age.maxPreferred', 'card.answers', 'card.maxWords', 'card.maxChars', 'profile.nameMax', 'profile.headlineMax', 'profile.bioMax', 'profile.mobilityNoteMax', 'profile.travellingWithMax', 'profile.languagesMax', 'profile.photoBookMax', 'connections.noteMax', 'connections.notNowDays', 'connections.recentlyOnlineHours', 'chat.messageMax', 'planBoard.ideaMax', 'planBoard.linkMax', 'planBoard.maxIdeas', 'planBoard.maxDay', 'safety.reportDetailsMax', 'safety.adminNoteMax', 'meetups.placeMax', 'meetups.noteMax', 'meetups.maxOpen', 'meetups.maxDaysAhead', 'meetups.linkDays', 'reviews.textMax', 'tips.placeMax', 'tips.textMax', 'tips.perCityMax', 'survey.commentMax', 'survey.heardFromAfterMinutes', 'founding.plusMonths', 'matching.maxSuggestions', 'matching.sameTripBonus', 'matching.flexiblePenalty', 'plus.pricePencePerMonth', 'plus.pricePencePerYear', 'pricingTest.on', 'pricingTest.lowPence', 'pricingTest.midPence', 'pricingTest.highPence');

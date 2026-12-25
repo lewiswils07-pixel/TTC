@@ -8,7 +8,7 @@ import { brand } from '@lib/brand'
 import { peek, remember } from '@lib/cache'
 import { interestedInText } from '@lib/filters'
 import { stepLink } from '@lib/onboarding'
-import { ageFromDate, ageLabel, BUDGETS, GROUP_SIZES, labelFor, MAX_PREF_AGE, MOVING, PACES, ROOM_SHARING, TRAVEL_OFTEN, TRAVEL_STYLES } from '@lib/options'
+import { ageFromDate, ageLabel, BUDGETS, GROUP_SIZES, labelFor, MOVING, PACES, ROOM_SHARING, TRAVEL_OFTEN, TRAVEL_STYLES } from '@lib/options'
 import { listInterests, type Interest, type MyProfile } from '@lib/profile'
 import { useSession } from '@lib/session-context'
 import { listMyTrips } from '@lib/trips'
@@ -208,9 +208,7 @@ function ProfileDetails({ data }: { data: MyProfile }) {
         </Section>
       )}
       <Section title="Travel companions" edit={() => router.push('/filters')}>
-        <P>
-          {who === 'Everyone' ? 'Anyone' : who}, aged {preferences.age_min} to {preferences.age_max >= MAX_PREF_AGE ? `${MAX_PREF_AGE}+` : preferences.age_max}
-        </P>
+        <P>{who === 'Everyone' ? 'Anyone' : who}, any age</P>
         <P muted>Who you see on Trips. Change it any time in Filters.</P>
       </Section>
     </>

@@ -1,17 +1,14 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Lock } from 'lucide-react'
-import { AgeRange } from './AgeRange'
 import { ChipChoice } from './ChipChoice'
 import { DistanceSlider } from './DistanceSlider'
-import { FieldError } from './Field'
 import { InterestedIn } from './InterestedIn'
 import { brand } from '../lib/brand'
 import { filterErrors, interestedInText, type Filters, type PlusFilter } from '../lib/filters'
-import { HOLIDAY_QUESTIONS, MAX_PREF_AGE, MIN_AGE, STYLE_QUESTIONS, distanceLabel } from '../lib/options'
+import { HOLIDAY_QUESTIONS, STYLE_QUESTIONS, distanceLabel } from '../lib/options'
 import { plusLink } from '../lib/plan'
 
-const ageText = (min: number, max: number) => `${min} to ${max >= MAX_PREF_AGE ? `${MAX_PREF_AGE}+` : max}`
 /** Every filter on one sheet (Claude Design, 16 Oct): the basics with their controls in view, how they travel as chips,
  *  then holiday preferences in a gold Sodalis+ card. */
 export function FilterFields({ value: f, onChange, plus }: { value: Filters; onChange: (next: Filters) => void; plus: boolean }) {
@@ -22,11 +19,6 @@ export function FilterFields({ value: f, onChange, plus }: { value: Filters; onC
   )
   return (
     <div className="filter-sheet">
-      <FilterSection label="Ages" summary={ageText(f.age_min, f.age_max)}>
-        <AgeRange legend="Ages" min={MIN_AGE} max={MAX_PREF_AGE} value={[f.age_min, f.age_max]} onChange={([age_min, age_max]) => set({ age_min, age_max })} />
-        <FieldError error={errors.ages} />
-        <Flexible label="Show people a little outside this range" checked={f.age_flexible} onChange={(age_flexible) => set({ age_flexible })} />
-      </FilterSection>
       <FilterSection label="Show me" summary={interestedInText(f.genders)}>
         <InterestedIn legend="I’d like to travel with" value={f.genders} onChange={(genders) => set({ genders })} error={errors.genders} />
       </FilterSection>

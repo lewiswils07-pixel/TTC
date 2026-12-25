@@ -44,12 +44,12 @@ select pg_temp.m(v.n), unnest(v.ids) from (values
   (3, array[1, 2, 9, 10]),      -- Cat: 2 shared, opposite style
   (4, array[1, 2, 11]),         -- Dan: 2 shared, plus a shared place
   (5, array[1, 2, 3, 4]),       -- Eve: lives in Paris
-  (6, array[1, 2, 3, 4]),       -- Fay: 36, under Ann's minimum age
+  (6, array[1, 2, 3, 4]),       -- Fay: would like to travel with men only
   (7, array[1, 12, 13]),        -- Gus: only 1 shared
   (8, array[1, 2, 3])           -- Hal: Ann blocked him
 ) as v(n, ids);
 
-update public.preferences set age_min = 40 where profile_id = pg_temp.m(1);
+update public.preferences set genders = '{man}' where profile_id = pg_temp.m(6);
 insert into public.wishlist (profile_id, city_id) values
   (pg_temp.m(1), 2988507), (pg_temp.m(4), 2988507), (pg_temp.m(4), 2267057);
 insert into public.blocks (blocker_id, blocked_id) values (pg_temp.m(1), pg_temp.m(8));
@@ -62,7 +62,7 @@ select is((select score from public.suggest_by_interests() where display_name = 
 select is((select shared_places from public.suggest_by_interests() where display_name = 'Dan'), array['Paris'], 'Dan''s card says you both want to visit Paris');
 select is((select distance_km from public.suggest_by_interests() where display_name = 'Bob') between 30 and 40, true, 'cards show how far away they live');
 select is_empty($$select 1 from public.suggest_by_interests() where display_name in ('Fay', 'Hal')$$,
-  'out-of-range and blocked members are left out');
+  'members who wouldn''t want to see you, and blocked members, are left out');
 
 reset role;
 update public.preferences set max_distance_km = 50 where profile_id = pg_temp.m(1);

@@ -1,4 +1,4 @@
-// Filters: who you see on Trips. Ages, who you'd like to travel with, distance and travel style are for everyone.
+// Filters: who you see on Trips. Who you'd like to travel with, distance and travel style are for everyone.
 // Holiday preference filters only show for Sodalis+ members on iPhone (no upgrade link, as Apple asks).
 // Same choices as the web app's FilterFields (../app/src/components/FilterFields.tsx).
 import Slider from '@react-native-community/slider'
@@ -10,15 +10,13 @@ import { brand } from '@lib/brand'
 import { peek } from '@lib/cache'
 import { messageOf } from '@lib/errors'
 import { filterErrors, getFilters, interestedInText, saveFilters, type Filters, type PlusFilter } from '@lib/filters'
-import { DISTANCE_MILES, HOLIDAY_QUESTIONS, INTERESTED_IN, MAX_PREF_AGE, MIN_AGE, STYLE_QUESTIONS, distanceLabel, distanceStop, milesToKm, type Gender } from '@lib/options'
+import { DISTANCE_MILES, HOLIDAY_QUESTIONS, INTERESTED_IN, STYLE_QUESTIONS, distanceLabel, distanceStop, milesToKm, type Gender } from '@lib/options'
 import { hasPlus } from '@lib/plan'
 import type { MyProfile } from '@lib/profile'
 import { useSession } from '@lib/session-context'
-import { ActionBar, AgeRange, ChipChoice, SwitchRow } from '../ui/forms'
+import { ActionBar, ChipChoice, SwitchRow } from '../ui/forms'
 import { Button, Card, Loading, Notice, Page, s as kit } from '../ui/kit'
 import { colors, fonts, radius, space } from '../theme'
-
-const ageText = (min: number, max: number) => `${min} to ${max >= MAX_PREF_AGE ? `${MAX_PREF_AGE}+` : max}`
 
 export default function FiltersScreen() {
   const { session } = useSession()
@@ -32,7 +30,7 @@ export default function FiltersScreen() {
   useEffect(() => {
     Promise.all([getFilters(userId), hasPlus()]).then(
       ([saved, p]) => {
-        setF({ ...saved, age_max: Math.min(saved.age_max, MAX_PREF_AGE) })
+        setF(saved)
         setPlus(p)
       },
       (e) => setError(messageOf(e)),
@@ -58,7 +56,7 @@ export default function FiltersScreen() {
 
   async function save() {
     setTried(true)
-    if (!f || errors.genders || errors.ages) return
+    if (!f || errors.genders) return
     setBusy(true)
     setError(null)
     try {
@@ -74,11 +72,6 @@ export default function FiltersScreen() {
   return (
     <Page>
       {header}
-      <Section label="Ages" summary={ageText(f.age_min, f.age_max)}>
-        <AgeRange legend="Ages" min={MIN_AGE} max={MAX_PREF_AGE} value={[f.age_min, f.age_max]} onChange={([age_min, age_max]) => set({ age_min, age_max })} />
-        {tried && errors.ages && <Text style={kit.fieldError}>{errors.ages}</Text>}
-        <SwitchRow title="Show people a little outside this range" value={f.age_flexible} onChange={(age_flexible) => set({ age_flexible })} />
-      </Section>
       <Section label="Show me" summary={interestedInText(f.genders)}>
         <InterestedIn value={f.genders} onChange={(genders) => set({ genders })} error={tried ? errors.genders : null} />
       </Section>

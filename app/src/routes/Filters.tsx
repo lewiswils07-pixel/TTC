@@ -5,7 +5,6 @@ import { SaveError } from '../components/Form'
 import { Layout, Loading } from '../components/Layout'
 import { messageOf } from '../lib/errors'
 import { filterErrors, getFilters, saveFilters, type Filters as FilterValues } from '../lib/filters'
-import { MAX_PREF_AGE } from '../lib/options'
 import { hasPlus } from '../lib/plan'
 import { useSession } from '../lib/session-context'
 import { CloseIcon } from '../components/Icons'
@@ -24,7 +23,7 @@ export function Filters() {
   useEffect(() => {
     Promise.all([getFilters(userId), hasPlus()]).then(
       ([f, p]) => {
-        setValues({ ...f, age_max: Math.min(f.age_max, MAX_PREF_AGE) })
+        setValues(f)
         setPlus(p)
       },
       (e) => setError(messageOf(e)),
@@ -54,7 +53,7 @@ export function Filters() {
   const errors = filterErrors(values)
 
   async function save() {
-    if (!values || errors.genders || errors.ages) return
+    if (!values || errors.genders) return
     setBusy(true)
     setError(null)
     try {
