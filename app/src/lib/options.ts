@@ -116,48 +116,6 @@ export const WALKING = [
   { value: 'lots', label: 'Lots', hint: 'Happy walking all day.' },
 ] as const satisfies readonly Option<string>[]
 
-// Codes are ISO 639-1; the database only checks they're 2 letters.
-export const LANGUAGES = [
-  { value: 'en', label: 'English' },
-  { value: 'fr', label: 'French' },
-  { value: 'es', label: 'Spanish' },
-  { value: 'de', label: 'German' },
-  { value: 'it', label: 'Italian' },
-  { value: 'pt', label: 'Portuguese' },
-  { value: 'nl', label: 'Dutch' },
-  { value: 'el', label: 'Greek' },
-  { value: 'pl', label: 'Polish' },
-  { value: 'cy', label: 'Welsh' },
-  { value: 'ga', label: 'Irish' },
-  { value: 'sv', label: 'Swedish' },
-  { value: 'ar', label: 'Arabic' },
-  { value: 'hi', label: 'Hindi' },
-  { value: 'ur', label: 'Urdu' },
-  { value: 'zh', label: 'Chinese' },
-  { value: 'ja', label: 'Japanese' },
-  // Added after testers (7 Oct): no Gujarati, among others.
-  { value: 'gu', label: 'Gujarati' },
-  { value: 'pa', label: 'Punjabi' },
-  { value: 'bn', label: 'Bengali' },
-  { value: 'ta', label: 'Tamil' },
-  { value: 'tr', label: 'Turkish' },
-  { value: 'ru', label: 'Russian' },
-  { value: 'uk', label: 'Ukrainian' },
-  { value: 'ro', label: 'Romanian' },
-  { value: 'cs', label: 'Czech' },
-  { value: 'hu', label: 'Hungarian' },
-  { value: 'da', label: 'Danish' },
-  { value: 'no', label: 'Norwegian' },
-  { value: 'fi', label: 'Finnish' },
-  { value: 'gd', label: 'Scottish Gaelic' },
-  { value: 'he', label: 'Hebrew' },
-  { value: 'fa', label: 'Persian' },
-  { value: 'ko', label: 'Korean' },
-  { value: 'th', label: 'Thai' },
-  { value: 'vi', label: 'Vietnamese' },
-  { value: 'tl', label: 'Tagalog' },
-  { value: 'sw', label: 'Swahili' },
-] as const satisfies readonly Option<string>[]
 
 /** Food preferences (rules.choices.diet), so nobody has to explain at dinner. */
 export const DIETS = [
@@ -169,7 +127,6 @@ export const DIETS = [
   { value: 'gluten-free', label: 'Gluten-free' },
   { value: 'dairy-free', label: 'Dairy-free' },
 ] as const satisfies readonly Option<string>[]
-export const MAX_LANGUAGES = rules.profile.languagesMax
 
 // No longer asked or shown (Lewis, 17 Nov: simpler, and friendship first). The lists stay only
 // because the database still checks old answers against them until those are cleared (Part 34).

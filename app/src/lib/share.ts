@@ -77,7 +77,7 @@ export async function viewShare(token: string): Promise<SharedMeetup | null> {
   return (data ?? null) as SharedMeetup | null
 }
 
-export function shareUrl(token: string): string {
+function shareUrl(token: string): string {
   return `${window.location.origin}/safe/${token}`
 }
 

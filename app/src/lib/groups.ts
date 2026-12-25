@@ -161,13 +161,6 @@ export async function groupSettings(groupId: number): Promise<GroupSettings | nu
   return ((data ?? []) as GroupSettings[])[0] ?? null
 }
 
-/** "Open to anyone · Women only · Ages 45 to 75", or null for a plain invite-only group. */
-export function settingsLabel(s: Pick<GroupSettings, 'women_only' | 'age_min' | 'age_max'> & { open?: boolean }): string | null {
-  const ages = s.age_min && s.age_max ? `Ages ${s.age_min} to ${s.age_max}` : s.age_min ? `Ages ${s.age_min} and over` : s.age_max ? `Ages up to ${s.age_max}` : null
-  const parts = [s.open ? 'Open to anyone who fits' : null, s.women_only ? 'Women only' : null, ages].filter(Boolean)
-  return parts.length ? parts.join(' · ') : null
-}
-
 /** Turn a general group into a trip group, or change its trip. */
 export async function setGroupTrip(groupId: number, cityId: number, start: string, end: string): Promise<void> {
   const { error } = await supabase.rpc('set_group_trip', { p_group: groupId, p_city_id: cityId, p_start: start, p_end: end })

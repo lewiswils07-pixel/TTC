@@ -75,7 +75,7 @@ export async function conversationSenders(conversationId: number): Promise<Map<s
  * that stops listening.
  */
 /** How often an open chat checks for messages the live connection missed. */
-export const POLL_MS = 10_000
+const POLL_MS = 10_000
 
 export function onNewMessage(conversationId: number, onReady: () => void, onMessage: (m: Message) => void): () => void {
   let channel: ReturnType<typeof supabase.channel> | null = null

@@ -125,7 +125,7 @@ export function loadExtras(profileId: string): Promise<MemberExtras | null> {
 export const forgetExtras = (profileId: string) => extrasCache.delete(profileId)
 
 /** Travel style answers two members can share, shown in a few words (Claude Design, 15 Oct). */
-export const SHARED_STYLE = [
+const SHARED_STYLE = [
   { key: 'moving', options: MOVING },
   { key: 'travel_often', options: TRAVEL_OFTEN },
   { key: 'booking', options: BOOKING },

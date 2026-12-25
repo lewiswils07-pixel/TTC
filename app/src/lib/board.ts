@@ -6,7 +6,7 @@ import { supabase } from './supabase'
 import { rules } from './rules'
 
 export const MAX_IDEA = rules.planBoard.ideaMax
-export const MAX_LINK = rules.planBoard.linkMax
+const MAX_LINK = rules.planBoard.linkMax
 
 export type Idea = {
   id: number
