@@ -19,6 +19,7 @@ export function SafetyBox({
   onCancel,
   startOpen,
   startMode,
+  onMode,
 }: {
   profileId: string
   name: string
@@ -29,6 +30,8 @@ export function SafetyBox({
   startOpen?: boolean
   /** Opened from a "Block" or "Report" row: starts on that step. */
   startMode?: 'block' | 'report'
+  /** Told which step is showing, so a sheet can title itself "Report Margaret". */
+  onMode?: (mode: Mode) => void
 }) {
   const [mode, setMode] = useState<Mode>(messageId ? 'report' : (startMode ?? (startOpen ? 'menu' : 'closed')))
   const [reason, setReason] = useState<ReportReason | null>(messageId ? 'asking_for_money' : null)
@@ -39,6 +42,7 @@ export function SafetyBox({
   const panel = useRef<HTMLDivElement>(null)
   const id = useId()
 
+  useEffect(() => onMode?.(mode), [mode, onMode])
   useEffect(() => {
     if (mode !== 'closed') panel.current?.querySelector<HTMLElement>('button, input')?.focus()
   }, [mode])
@@ -85,9 +89,16 @@ export function SafetyBox({
 
   if (mode === 'reported') {
     return (
-      <p className="notice notice-success" role="status">
-        Thanks for telling us. We’ll look into it. {name} isn’t told who reported them.
-      </p>
+      <div className="safety-box">
+        <p className="notice notice-success" role="status">
+          Thanks for telling us. We’ll look into it. {name} isn’t told who reported them.
+        </p>
+        {onCancel && (
+          <button type="button" className="btn btn-primary btn-block" onClick={onCancel}>
+            Done
+          </button>
+        )}
+      </div>
     )
   }
   if (mode === 'closed') {
@@ -180,6 +191,8 @@ export function SafetyBox({
 /** A quiet ⋯ button (placed by the card's CSS) that opens Block or report in a sheet from the bottom, so the card never jumps (testers, 13 Oct). */
 export function SafetyMenu({ profileId, name, onBlocked }: { profileId: string; name: string; onBlocked: (message: string) => void }) {
   const [open, setOpen] = useState(false)
+  const [step, setStep] = useState<Mode>('menu')
+  const title = step === 'report' ? `Report ${name}` : step === 'block' ? `Block ${name}` : name
   return (
     <>
       <button type="button" className="icon-btn safety-more" aria-haspopup="dialog" aria-label={`More: block or report ${name}`} title={`Block or report ${name}`} onClick={() => setOpen(true)}>
@@ -187,12 +200,13 @@ export function SafetyMenu({ profileId, name, onBlocked }: { profileId: string; 
       </button>
       {open && (
         <SafetySheet
-          name={name}
+          name={title}
           onClose={() => setOpen(false)}
           body={
             <SafetyBox
               profileId={profileId}
               name={name}
+              onMode={setStep}
               startOpen
               onCancel={() => setOpen(false)}
               onBlocked={(message) => {

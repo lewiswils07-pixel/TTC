@@ -53,7 +53,7 @@ export function SuggestedGroups({ joined }: { joined: number }) {
       <Notice text={error} />
       {shown.map((g) => {
         const key = `${g.kind}-${g.topic_id}`
-        const count = g.members > 0 ? `${g.members} ${g.members === 1 ? 'member' : 'members'}` : g.fans > 1 ? `${g.fans} members ${g.kind === 'place' ? 'going' : 'like this'}` : 'Be the first to join'
+        const count = g.members > 0 ? `${g.members} ${g.members === 1 ? 'member' : 'members'}` : g.fans > 1 ? `${g.fans} members ${g.kind === 'place' ? 'have trips here' : 'like this'} · be the first in the group` : 'Be the first to join'
         return (
           <Card key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
             {g.kind === 'place' ? (

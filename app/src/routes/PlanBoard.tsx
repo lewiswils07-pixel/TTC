@@ -190,9 +190,8 @@ export function PlanBoard() {
   return (
     <Layout>
       {confirmDialog}
-      <Link className="back-link" to={`/messages/${conversationId}`}>
+      <Link className="back-link" to={`/messages/${conversationId}`} aria-label="Back to the chat">
         <BackIcon />
-        Chat
       </Link>
       <p className="eyebrow">{who}</p>
       <h1 ref={heading} tabIndex={-1}>
