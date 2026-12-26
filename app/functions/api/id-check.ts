@@ -14,6 +14,7 @@ import rules from '../../rules.json'
 
 export interface Env {
   SUPABASE_URL?: string
+  SUPABASE_ANON_KEY?: string
   SUPABASE_SERVICE_ROLE_KEY?: string
   DIDIT_API_KEY?: string
   DIDIT_WORKFLOW_ID?: string
@@ -25,20 +26,32 @@ const DIDIT = 'https://verification.didit.me/v3'
 const MIN_AGE = rules.age.min
 // The live database's public address (also in app/.env); SUPABASE_URL overrides it for a test database.
 const LIVE_DB = 'https://uibywuqdbkubqqumwzuw.supabase.co'
+// The live database's public browser key (also in app/.env, safe to publish); SUPABASE_ANON_KEY overrides it.
+const LIVE_ANON =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpYnl3dXFkYmt1YnFxdW13enV3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0MDc4NDEsImV4cCI6MjEwNTk4Mzg0MX0.RaXfnoFr48-9CD0dvuQBLDlEb4un3a-Fyo5eVDa784k'
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } })
 
+// Keys pasted on a phone can pick up spaces or a line break.
+const clean = (value?: string) => value?.trim() || undefined
+
 function config(env: Env) {
-  const supabase = env.SUPABASE_URL || LIVE_DB
-  const { SUPABASE_SERVICE_ROLE_KEY: service, DIDIT_API_KEY: didit, DIDIT_WORKFLOW_ID: workflow } = env
-  return service && didit && workflow ? { supabase, service, didit, workflow } : null
+  const supabase = clean(env.SUPABASE_URL) || LIVE_DB
+  const anon = clean(env.SUPABASE_ANON_KEY) || LIVE_ANON
+  const [service, didit, workflow] = [clean(env.SUPABASE_SERVICE_ROLE_KEY), clean(env.DIDIT_API_KEY), clean(env.DIDIT_WORKFLOW_ID)]
+  return service && didit && workflow ? { supabase, anon, service, didit, workflow } : null
+}
+
+/** Supabase headers for a key: old keys are JWTs and go in authorization too; new sb_secret_ keys go in apikey only. */
+export function keyHeaders(key: string): Record<string, string> {
+  return key.startsWith('eyJ') ? { apikey: key, authorization: `Bearer ${key}` } : { apikey: key }
 }
 type Config = NonNullable<ReturnType<typeof config>>
 
 async function rpc<T>(c: Config, name: string, args: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${c.supabase}/rest/v1/rpc/${name}`, {
     method: 'POST',
-    headers: { apikey: c.service, authorization: `Bearer ${c.service}`, 'content-type': 'application/json' },
+    headers: { ...keyHeaders(c.service), 'content-type': 'application/json' },
     body: JSON.stringify(args),
   })
   if (!res.ok) throw new Error(`${name} ${res.status}`)
@@ -46,11 +59,11 @@ async function rpc<T>(c: Config, name: string, args: Record<string, unknown>): P
   return (text ? JSON.parse(text) : null) as T
 }
 
-/** The signed-in member, from the app's own sign-in token. */
+/** The signed-in member, from the app's own sign-in token (checked with the public key, so a server key problem shows as its own error). */
 async function member(c: Config, request: Request): Promise<string | null> {
   const token = request.headers.get('authorization')
   if (!token?.startsWith('Bearer ')) return null
-  const res = await fetch(`${c.supabase}/auth/v1/user`, { headers: { apikey: c.service, authorization: token } })
+  const res = await fetch(`${c.supabase}/auth/v1/user`, { headers: { apikey: c.anon, authorization: token } })
   if (!res.ok) return null
   const user = (await res.json()) as { id?: string }
   return user.id ?? null

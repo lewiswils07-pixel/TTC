@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ageOn, onRequest, outcome, type Env } from '../functions/api/id-check'
+import { ageOn, keyHeaders, onRequest, outcome, type Env } from '../functions/api/id-check'
 import { idCheckWords } from '../src/lib/idCheck'
 
 const env: Env = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'service', DIDIT_API_KEY: 'didit', DIDIT_WORKFLOW_ID: 'wf' }
@@ -78,5 +78,12 @@ describe('ID check words', () => {
     expect(idCheckWords({ verifiedAt: null, status: 'Declined', triesLeft: 1 }).title).toBe('Your ID check didn’t pass')
     expect(idCheckWords({ verifiedAt: null, status: 'Declined', triesLeft: 0 }).canStart).toBe(false)
     expect(idCheckWords(null).canStart).toBe(true)
+  })
+})
+
+describe('keyHeaders', () => {
+  it('sends old JWT keys in both headers and new secret keys in apikey only', () => {
+    expect(keyHeaders('eyJabc')).toEqual({ apikey: 'eyJabc', authorization: 'Bearer eyJabc' })
+    expect(keyHeaders('sb_secret_abc')).toEqual({ apikey: 'sb_secret_abc' })
   })
 })
