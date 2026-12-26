@@ -1,5 +1,6 @@
 import { AddIcon, BackIcon, CloseIcon, MoreIcon } from '../components/Icons'
-import { ArrowUp, Ban, BriefcaseBusiness, ClipboardList, Flag, MapPin, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
+import { EmptyNote } from '../components/EmptyState'
+import { ArrowUp, Ban, BriefcaseBusiness, CalendarDays, ClipboardList, Flag, MapPin, MessageCircle, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { Avatar } from '../components/Avatar'
@@ -213,7 +214,11 @@ export function Chat() {
               {arrived.message}
             </p>
           )}
-          {messages.length === 0 && !group && <p className="hint chat-empty">You’re connected. Say hello!</p>}
+          {messages.length === 0 && !group && (
+            <div className="chat-empty">
+              <EmptyNote icon={<MessageCircle size={18} strokeWidth={1.8} />}>You’re connected. Say hello!</EmptyNote>
+            </div>
+          )}
           <ol className="message-list" ref={list} aria-live="polite" aria-relevant="additions">
             {messages.map((m, i) => {
               const mine = m.sender_id === me
@@ -440,7 +445,7 @@ function GroupDatesView({ group, me }: { group: Group & { city: string; start_da
   return (
     <div className="chat-dates">
       <DateOverlap city={group.city} mine={mine ? { start: mine.start_date, end: mine.end_date } : { start: group.start_date, end: group.end_date }} others={others} />
-      {others.length === 0 && <p className="hint">No one else has added their dates for {group.city} yet.</p>}
+      {others.length === 0 && <EmptyNote icon={<CalendarDays size={18} strokeWidth={1.8} />}>No one else has added their dates for {group.city} yet.</EmptyNote>}
     </div>
   )
 }

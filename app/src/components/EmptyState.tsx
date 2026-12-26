@@ -42,6 +42,21 @@ export function EmptyState({
   )
 }
 
+/** A small empty section inside a page (a list with nothing in it yet): a dashed box with a quiet icon.
+ *  Whole empty screens use EmptyState; sections use this, so every empty place looks one of two ways (designers, 26 Dec). */
+export function EmptyNote({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="empty-note">
+      {icon && (
+        <span className="empty-note-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      <p>{children}</p>
+    </div>
+  )
+}
+
 /** A soft placeholder card with the monogram and what's happening, while a page loads. */
 export function LoadingState({ label }: { label: string }) {
   return (

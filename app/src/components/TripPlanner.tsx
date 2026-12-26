@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { EmptyNote } from './EmptyState'
+import { CalendarDays } from 'lucide-react'
 import type { CityPicks as Picks } from '../data/picks'
 import { checkIdea, dayLabel, MAX_IDEA } from '../lib/board'
 import { daysBetween } from '../lib/dates'
@@ -125,7 +127,7 @@ export function TripPlanner({ tripId, start, end, picks }: Props) {
       )}
 
       {items.length === 0 ? (
-        <p className="hint section-hint">Nothing planned yet. Add your own ideas above{picks ? ', or pick from ours below' : ''}.</p>
+        <EmptyNote icon={<CalendarDays size={18} strokeWidth={1.8} />}>Nothing planned yet. Add your own ideas above{picks ? ', or pick from ours below' : ''}.</EmptyNote>
       ) : (
         <>
           <p className="plan-progress">

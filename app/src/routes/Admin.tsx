@@ -1,4 +1,5 @@
 import { BackIcon } from '../components/Icons'
+import { EmptyNote } from '../components/EmptyState'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Layout, Loading } from '../components/Layout'
@@ -84,7 +85,7 @@ export function Admin() {
         <>
           <h2 className="section-title">To review{data.queue.length ? ` (${data.queue.length})` : ''}</h2>
           {data.queue.length === 0 ? (
-            <p className="hint section-hint">Nothing to review. 🎉</p>
+            <EmptyNote>Nothing to review.</EmptyNote>
           ) : (
             <ul className="person-list">
               {data.queue.map((item) => (
@@ -95,7 +96,7 @@ export function Admin() {
 
           <h2 className="section-title">Paused members</h2>
           {data.paused.length === 0 ? (
-            <p className="hint section-hint">No one is suspended or removed.</p>
+            <EmptyNote>No one is suspended or removed.</EmptyNote>
           ) : (
             <ul className="person-list">
               {data.paused.map((p) => (
@@ -106,7 +107,7 @@ export function Admin() {
 
           <h2 className="section-title">Recent actions</h2>
           {data.log.length === 0 ? (
-            <p className="hint section-hint">No actions yet.</p>
+            <EmptyNote>No actions yet.</EmptyNote>
           ) : (
             <ol className="admin-log">
               {data.log.map((entry) => (

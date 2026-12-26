@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { EmptyNote } from '../components/EmptyState'
+import { Lightbulb } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { Dropdown } from '../components/Dropdown'
 import { CityPicks } from '../components/CityPicks'
@@ -230,7 +232,7 @@ export function PlanBoard() {
       )}
 
       <h2 className="section-title">To do{todo.length ? ` (${todo.length})` : ''}</h2>
-      {todo.length === 0 ? <p className="hint section-hint">No ideas yet. Add the first one above.</p> : <ul className="idea-list">{todo.map(card)}</ul>}
+      {todo.length === 0 ? <EmptyNote icon={<Lightbulb size={18} strokeWidth={1.8} />}>No ideas yet. Add the first one above.</EmptyNote> : <ul className="idea-list">{todo.map(card)}</ul>}
 
       {done.length > 0 && (
         <>
