@@ -229,7 +229,7 @@ export default function GroupPage() {
               </View>
             )
           })}
-          {people.length <= 1 && <P muted>No one else is here yet.</P>}
+          {people.length <= 1 && <P muted>No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</P>}
         </Card>
 
         {group.i_own && people.length < MAX_GROUP && (

@@ -47,14 +47,12 @@ export function MemberProfile() {
   }, [member])
 
   const back = canGoBack ? (
-    <button type="button" className="back-link btn-plain" onClick={() => navigate(-1)}>
+    <button type="button" className="back-link btn-plain" onClick={() => navigate(-1)} aria-label="Back">
       <BackIcon />
-      Back
     </button>
   ) : (
-    <Link className="back-link" to="/messages">
+    <Link className="back-link" to="/messages" aria-label="Back to chats">
       <BackIcon />
-      Chats
     </Link>
   )
 

@@ -1156,7 +1156,7 @@ a.hub-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; text-align: center;
   justify-content: center;
 }
-.guide-card strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.3125rem; line-height: 1.2; }
+.guide-card strong { font-family: var(--serif); font-weight: 500; font-size: 1.3125rem; line-height: 1.2; }
 .guide-card span { color: var(--ink-soft); font-size: var(--text-sm); }
 .guide-card:hover { border-color: var(--ink-soft); }
 .guide-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -1381,7 +1381,6 @@ html { scroll-padding-bottom: 7rem; }
 }
 .sheet-body > .field + *, .sheet-body > * + .field { margin-top: var(--space-5); }
 .same-time-title { white-space: nowrap; }
-.plus-page .back-link { display: block; width: fit-content; margin-bottom: var(--space-3); }
 
 /* "Where members are heading" on Trips: a row of popular cities that scrolls sideways. */
 .popular { margin: var(--space-6) 0 var(--space-4); }
@@ -2618,3 +2617,16 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .safety-promise.is-compact h2 { font-size: 1rem; }
 .hello .safety-promise { width: 100%; margin: 0; text-align: left; }
 .plus-year { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--ink-soft); }
+
+/* Round 10 designer review (26 Dec): one back control, one gap between cards, clearer buttons */
+/* Every back control is the same 44px chevron, with no label beside it. */
+.back-link { display: grid; place-items: center; gap: 0; width: 44px; height: 44px; min-height: 44px; padding: 0; margin: calc(-1 * var(--space-2)) 0 var(--space-2) -10px; color: var(--ink); border-radius: 50%; }
+.back-link:hover, .page-back:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+/* Cards stacked one after another never touch. */
+:where(.card + .card, .card + .section-card, .section-card + .card) { margin-top: var(--space-3); }
+/* Secondary buttons get an edge you can see (3:1 against the page). */
+.btn-secondary { border-color: color-mix(in srgb, var(--ink) 45%, var(--line)); }
+/* Out of requests this week: a calm note in place of the Connect button, not a faded button. */
+.limit-box { flex: 1; display: grid; place-items: center; min-height: 52px; margin: 0; padding: var(--space-2) var(--space-3); border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, var(--line)); border-radius: 14px; color: var(--ink); font-size: var(--text-sm); font-weight: 600; text-align: center; }
+.limit-plus { display: block; width: fit-content; margin: var(--space-3) auto 0; color: var(--accent); font-weight: 600; }
+.safety-box .notice-success + .btn { margin-top: var(--space-4); }
