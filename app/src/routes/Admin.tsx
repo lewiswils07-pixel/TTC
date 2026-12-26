@@ -61,9 +61,8 @@ export function Admin() {
 
   return (
     <Layout>
-      <Link className="back-link" to="/profile">
+      <Link className="back-link" to="/profile" aria-label="Back to your profile">
         <BackIcon />
-        Profile
       </Link>
       <h1 ref={heading} tabIndex={-1}>
         Review

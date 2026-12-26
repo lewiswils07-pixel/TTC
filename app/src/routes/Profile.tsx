@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { VerifyCard } from '../components/Verified'
-import { Ban, Camera, Coffee, Eye, Flag, Gem, Lock, Pencil, Settings, Share, ShieldCheck, SlidersHorizontal, UserRound } from 'lucide-react'
+import { Ban, Camera, Coffee, Eye, Flag, Gem, Lock, Pencil, Phone, Settings, Share, ShieldCheck, SlidersHorizontal, UserRound } from 'lucide-react'
 import { peek, remember } from '../lib/cache'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { Layout, Loading, Monogram } from '../components/Layout'
@@ -23,19 +23,6 @@ import { PlusPanel } from './profile/PlusPanel'
 import { AdminLink, MeetPrompts, Notices, RecommendCard, Strength } from './profile/Prompts'
 
 type HubTab = 'me' | 'safety' | 'plus'
-
-const ICONS = {
-  people: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1v-1Zm17.5 1v-1c0-2-.9-3.8-2.4-5.1 3.6.2 6.9 2.2 6.9 5.1v1h-4.5Z',
-  filters: 'M3 6h11.2a3 3 0 0 1 5.6 0H21v2h-1.2a3 3 0 0 1-5.6 0H3V6Zm14 1a1 1 0 1 0 0 .01V7ZM3 16h1.2a3 3 0 0 1 5.6 0H21v2H9.8a3 3 0 0 1-5.6 0H3v-2Zm4 1a1 1 0 1 0 0 .01V17Z',
-  hand: 'M18 7a1.5 1.5 0 0 0-1.5 1.5V12h-1V4.5a1.5 1.5 0 0 0-3 0V12h-1V3.5a1.5 1.5 0 0 0-3 0V12h-1V6.5a1.5 1.5 0 0 0-3 0V15a7 7 0 0 0 7 7h.5a7 7 0 0 0 6.6-4.7l1.4-4.3V8.5A1.5 1.5 0 0 0 18 7Z',
-  share: 'M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z',
-  phone:
-    'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z',
-  shield: 'M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z',
-  report: 'M5 21V4h9l.4 2H20v10h-7l-.4-2H7v7H5Z',
-  tour: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.5 6.5-2 5-5 2 2-5 5-2Z',
-  star: 'M12 2.5 14.9 8.6l6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.3 1.3-6.5L2.5 9.4l6.6-.8L12 2.5Z',
-}
 
 /** The Profile tab as one page: you, what's left to add, how you travel, then account and safety (Claude Design, 15 Oct).
  *  Safety and Sodalis+ open as their own pages from here (?tab=safety, ?tab=plus). */
@@ -66,9 +53,8 @@ export function Profile() {
   if (tab !== 'me') {
     return (
       <Layout tab="profile">
-        <Link className="back-link" to="/profile">
+        <Link className="back-link" to="/profile" aria-label="Back to your profile">
           <BackIcon />
-          Your profile
         </Link>
         <h1>{tab === 'safety' ? 'Safety' : brand.plusName}</h1>
         {tab === 'safety' ? <SafetyPanel /> : <PlusPanel from={params.get('from')} />}
@@ -115,14 +101,6 @@ export function Profile() {
       </section>
       <MyProfilePanel data={data} />
     </Layout>
-  )
-}
-
-function Icon({ d, size = 24 }: { d: string; size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <path d={d} fill="currentColor" />
-    </svg>
   )
 }
 
@@ -285,18 +263,19 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
 
 /** Safety tools and guides in one place. */
 function SafetyPanel() {
+  const icon = { size: 22, strokeWidth: 1.8, 'aria-hidden': true } as const
   return (
     <>
       <ul className="hub-list">
         <li>
-          <HubRow to="/requests#blocked" icon={ICONS.hand} title="Blocked members" text="See or unblock anyone you’ve blocked." />
+          <HubRow to="/requests#blocked" icon={<Ban {...icon} />} title="Blocked members" text="See or unblock anyone you’ve blocked." />
         </li>
         <li>
-          <HubRow to="/meeting-safely" icon={ICONS.share} title="Tell someone you trust" text="Share where and when you’re meeting with a friend." />
+          <HubRow to="/meeting-safely" icon={<Share {...icon} />} title="Tell someone you trust" text="Share where and when you’re meeting with a friend." />
         </li>
         <li className="hub-row hub-row-static">
           <span className="hub-icon" aria-hidden="true">
-            <Icon d={ICONS.report} />
+            <Flag {...icon} />
           </span>
           <span className="hub-text">
             <strong>Report someone</strong>
@@ -304,7 +283,7 @@ function SafetyPanel() {
           </span>
         </li>
         <li>
-          <HubRow to="/settings/privacy" icon={ICONS.shield} title="Privacy choices" text="Choose which optional tools we use." />
+          <HubRow to="/settings/privacy" icon={<Lock {...icon} />} title="Privacy choices" text="Choose which optional tools we use." />
         </li>
       </ul>
 
@@ -322,7 +301,7 @@ function SafetyPanel() {
 
       <section className="card emergency-card" aria-labelledby="emergency-title">
         <span className="hub-icon" aria-hidden="true">
-          <Icon d={ICONS.phone} />
+          <Phone {...icon} />
         </span>
         <div>
           <h2 id="emergency-title">If you need help now</h2>

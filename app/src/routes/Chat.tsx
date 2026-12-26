@@ -297,7 +297,7 @@ function ChatSheet({
   const icon = { size: 22, strokeWidth: 1.8, 'aria-hidden': true } as const
   return (
     <SafetySheet
-      name={name}
+      name={step === 'report' ? `Report ${name}` : step === 'block' ? `Block ${name}` : name}
       onClose={onClose}
       body={
         step === 'menu' ? (

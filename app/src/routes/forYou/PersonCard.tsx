@@ -189,11 +189,20 @@ function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onS
         <button type="button" className="btn btn-secondary" onClick={onNotNow} aria-label={`Not now: ${person.display_name}`}>
           Not now
         </button>
-        <button type="button" className="btn btn-primary" disabled={requests.left <= 0} onClick={() => setConnecting(true)} aria-label={`Connect with ${person.display_name}`}>
-          {requests.left > 0 && <UserPlus size={20} strokeWidth={2} aria-hidden="true" />}
-          {requests.left > 0 ? 'Connect' : 'No requests left this week'}
-        </button>
+        {requests.left > 0 ? (
+          <button type="button" className="btn btn-primary" onClick={() => setConnecting(true)} aria-label={`Connect with ${person.display_name}`}>
+            <UserPlus size={20} strokeWidth={2} aria-hidden="true" />
+            Connect
+          </button>
+        ) : (
+          <p className="limit-box">More requests on Monday</p>
+        )}
       </div>
+      {requests.left <= 0 && !requests.plus && (
+        <Link className="limit-plus" to={plusLink('limit')}>
+          {brand.plusName} has no weekly limit
+        </Link>
+      )}
       {!page && (
         <p className="hint">
           {trip ? `Connect sends a hello, to plan ${myCity ?? trip.city} together.` : 'Connect sends a friendly hello.'} Not now hides {person.display_name} for {NOT_NOW_DAYS} days, and they’re never

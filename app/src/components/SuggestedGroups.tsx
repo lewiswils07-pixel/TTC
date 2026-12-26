@@ -61,7 +61,11 @@ export function SuggestedGroups({ joined, onJoined }: { joined: number; onJoined
           {shown.map((g) => {
             const key = `${g.kind}-${g.topic_id}`
             const count =
-              g.members > 0 ? `${g.members} ${g.members === 1 ? 'member' : 'members'}` : g.fans > 1 ? `${g.fans} members ${g.kind === 'place' ? 'going' : 'like this'}` : 'Be the first to join'
+              g.members > 0
+                ? `${g.members} ${g.members === 1 ? 'member' : 'members'}`
+                : g.fans > 1
+                  ? `${g.fans} members ${g.kind === 'place' ? 'have trips here' : 'like this'} · be the first in the group`
+                  : 'Be the first to join'
             return (
               <li key={key} className="card open-group suggested-group">
                 <div className="open-group-head">

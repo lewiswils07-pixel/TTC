@@ -93,10 +93,12 @@ export function ConnectBox({
     )
   }
   if (!open) {
-    return (
-      <button type="button" className="btn btn-primary btn-block" disabled={left <= 0} onClick={() => setOpen(true)}>
-        {left > 0 ? `Connect with ${person.display_name}` : 'No requests left this week'}
+    return left > 0 ? (
+      <button type="button" className="btn btn-primary btn-block" onClick={() => setOpen(true)}>
+        Connect with {person.display_name}
       </button>
+    ) : (
+      <p className="limit-box">More requests on Monday</p>
     )
   }
 

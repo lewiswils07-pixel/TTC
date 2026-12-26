@@ -241,8 +241,8 @@ export function GroupDetail() {
             </li>
           ))}
         </ul>
+        {others.length === 0 && <p className="hint">No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</p>}
       </section>
-      {others.length === 0 && <p className="hint section-hint">No one else is here yet.</p>}
 
       {group.i_own && people.length < MAX_GROUP && (
         <InviteMore groupId={group.id} inGroup={people.map((p) => p.profile_id)} room={MAX_GROUP - people.length} open={inviting} setOpen={setInviting} onDone={(m) => act(async () => undefined, m)} />

@@ -24,7 +24,7 @@ export function DateOverlap({ city, mine, others }: { city: string; mine: Stay; 
   const ticks = Array.from({ length: Math.ceil(total / step) }, (_, i) => addDays(from, i * step))
   const months = [...new Set([first, last].map((d) => monthName.format(new Date(`${d}T00:00:00Z`))))].join('–')
   const best = bestDays(mine, lanes)
-  const summary = best ? `Best days to meet: ${shortDates(best.start, best.end)}` : 'No one is there on your exact dates yet'
+  const summary = best ? `Best days to meet: ${shortDates(best.start, best.end)}` : 'Their dates don’t overlap yours yet'
 
   return (
     <figure className="overlap card" aria-label={`Who’s in ${city} when. ${summary}.`}>
