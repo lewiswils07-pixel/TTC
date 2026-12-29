@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { UsersRound } from 'lucide-react'
 import { Layout, Logo } from '../components/Layout'
 import { AddIcon } from '../components/Icons'
 import { brand } from '../lib/brand'
@@ -47,17 +46,7 @@ export function WelcomeScreen() {
         <h1 ref={heading} tabIndex={-1}>
           You’re in{name ? `, ${name}` : ''}
         </h1>
-        <p className="lede">Welcome to the Collective. Add your first trip to see who’s going your way.</p>
-        <div className="card welcome-rules">
-          <span className="welcome-rules-icon" aria-hidden="true">
-            <UsersRound size={22} strokeWidth={1.8} />
-          </span>
-          <div>
-            <strong>Here for friendship and travel</strong>
-            <p>Be kind, meet somewhere public first, and keep it friendly.</p>
-            <Link to="/community-rules">Read the community rules</Link>
-          </div>
-        </div>
+        <p className="lede">Add your first trip to see who’s going.</p>
         {/* Members in the pricing test start on the free plan, so only show the gift when they have it. */}
         {welcome?.plus_until && (
           <p className="welcome-gift">

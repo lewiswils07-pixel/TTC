@@ -30,7 +30,6 @@ export function FilterFields({ value: f, onChange, plus }: { value: Filters; onC
       <FilterSection label="Lives within" summary={distanceLabel(f.max_distance_km)}>
         <DistanceSlider km={f.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
         {f.max_distance_km !== null && <Flexible label="Show people a bit further away too" checked={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
-        <p className="hint">Members on your trips are shown wherever they live.</p>
       </FilterSection>
       {/* Travel style filters are free for everyone (round 8 testers, 23 Oct). */}
       <section className="filter-section" aria-labelledby="filter-style-title">

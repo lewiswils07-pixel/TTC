@@ -31,7 +31,6 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
           {done.length} of {parts.length} done
         </span>
       </div>
-      <p className="hint">A fuller profile helps members feel they already know you.</p>
       <div className="strength-bar" role="progressbar" aria-labelledby="strength-heading" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
         <div style={{ width: `${percent}%` }} />
       </div>

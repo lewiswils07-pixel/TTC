@@ -32,6 +32,8 @@ type CardProps = {
   /** Your own travel style, to show what you share. */
   mine: MyProfile['profile']
   requests: Requests
+  /** Not yet tapped Connect or Not now: explain them under the buttons, just this once. */
+  firstTime?: boolean
   onNotNow: () => void
   onSent: (connected: boolean) => void
   onBlocked: (message: string) => void
@@ -159,7 +161,7 @@ function PersonHead({ person, myHome, id, level = 3 }: { person: FeedPerson; myH
 }
 
 /** Not now and Connect, or the note to send with a request. */
-function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onSent, page = false }: CardProps & { page?: boolean }) {
+function PersonActions({ person, trip, myCity, requests, hasPhoto, firstTime, onNotNow, onSent, page = false }: CardProps & { page?: boolean }) {
   const [connecting, setConnecting] = useState(false)
   const month = trip && monthName(trip.days?.start ?? trip.start)
   const near = !!(trip && myCity && myCity !== trip.city)
@@ -203,7 +205,7 @@ function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onS
           {brand.plusName} has no weekly limit
         </Link>
       )}
-      {!page && (
+      {!page && firstTime && (
         <p className="hint">
           {trip ? `Connect sends a hello, to plan ${myCity ?? trip.city} together.` : 'Connect sends a friendly hello.'} Not now hides {person.display_name} for {NOT_NOW_DAYS} days, and they’re never
           told.

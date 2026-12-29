@@ -4,27 +4,17 @@ const STEPS: { icon: string; title: string; text: string }[] = [
   {
     icon: '✦',
     title: 'See who’s going',
-    text: 'Your trips are at the top, with who’s going. Below, people show one at a time with what you share. Tap Connect, or Not now to see the next person.',
-  },
-  {
-    icon: '↻',
-    title: 'Read more about someone',
-    text: 'Tap Read more to open someone’s card: their trips, how they holiday and two questions they chose to answer. Once you’re connected, you can see their full profile.',
-  },
-  {
-    icon: '✈',
-    title: 'Travel groups',
-    text: 'Start a travel group for a trip from Trips and invite your connections.',
+    text: 'Add a trip, then tap Connect on anyone you’d like to meet.',
   },
   {
     icon: '✓',
-    title: 'Plan together',
-    text: 'Once someone accepts your request, you can chat. Travel groups have a plan board for ideas, with our own picks for popular cities.',
+    title: 'Chat and plan',
+    text: 'Once they say yes, chat and plan the trip together.',
   },
   {
     icon: '♡',
     title: 'Meet up safely',
-    text: 'Before you meet, “Share where you’re meeting” in the chat menu sends a friend the details. You can block or report anyone from their card or the chat menu.',
+    text: 'Share where you’re meeting from the chat menu. Block or report anyone from ⋯.',
   },
 ]
 

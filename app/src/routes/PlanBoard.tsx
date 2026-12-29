@@ -199,7 +199,7 @@ export function PlanBoard() {
       <h1 ref={heading} tabIndex={-1}>
         Plan board
       </h1>
-      <p className="lede">Add ideas for things to do, vote for your favourites and tick them off as you go.</p>
+      <p className="lede">Add ideas, vote, and tick them off.</p>
       {chat.kind === 'group' && members.length > 0 && (
         <Link className="card link-card board-members" to={`/groups/${chat.group_id}`} aria-label={`Who’s in ${chat.display_name}`}>
           <span className="board-faces" aria-hidden="true">
@@ -297,7 +297,8 @@ function AddIdea({ conversationId, days, start, onAdded }: { conversationId: num
       <TextField
         name="idea"
         label="What’s the idea?"
-        hint={`For example, “Sunset at the Miradouro”. ${MAX_IDEA - title.length} characters left.`}
+        hint={`${MAX_IDEA - title.length} characters left.`}
+        placeholder="e.g. Sunset walk"
         maxLength={MAX_IDEA}
         value={title}
         error={shown('idea')}

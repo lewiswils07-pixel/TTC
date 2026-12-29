@@ -167,7 +167,11 @@ export function ForYou() {
       mine: data.profile,
       hasPhoto: !!data.profile.photo_path,
       requests: requests!,
-      onNotNow: () => notNow(p),
+      firstTime: !firstDay.sent && !firstDay.passed,
+      onNotNow: () => {
+        if (!firstDay.passed) tick({ passed: true })
+        notNow(p)
+      },
       onSent: (connected: boolean) => {
         tick({ sent: true })
         gone(
@@ -289,7 +293,6 @@ export function ForYou() {
             <div className="going-head going-head-deck">
               <div>
                 <h2 id="people-title">{only ? `Going to ${only}` : trips.length ? 'Going your way' : 'People like you'}</h2>
-                <p>{only ? 'Members there around your dates.' : trips.length ? 'Members on your trips, and others who travel like you.' : 'Members who travel the way you do.'}</p>
               </div>
               {deck.length > 0 && <span className="going-count">{deck.length === 1 ? 'Last one for now' : `${deck.length} people to meet`}</span>}
             </div>

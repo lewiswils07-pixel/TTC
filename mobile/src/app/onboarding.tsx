@@ -1,7 +1,7 @@
 // Setting up a profile after joining (2 short steps), and editing it later (3 steps, opened from Me).
 // Same steps, order and rules as the web app's /onboarding.
 import { router, useLocalSearchParams, type Href } from 'expo-router'
-import { ChevronLeft, UsersRound } from 'lucide-react-native'
+import { ChevronLeft } from 'lucide-react-native'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -113,25 +113,8 @@ function StepFrame({ step, signingUp, onBack, children }: { step: number; signin
         </View>
       )}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: space[4], paddingBottom: space[7] * 2, gap: space[4] }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-        {welcome && (
-          <View
-            style={{
-              flexDirection: 'row',
-              alignSelf: 'flex-start',
-              alignItems: 'center',
-              gap: 6,
-              paddingHorizontal: 12,
-              paddingVertical: 6,
-              borderRadius: radius.pill,
-              backgroundColor: colors.accentTint,
-            }}
-          >
-            <UsersRound size={16} color={colors.accentDeep} />
-            <Text style={{ fontFamily: fonts.semibold, fontSize: 14, color: colors.accentDeep }}>Friendship and travel · not dating</Text>
-          </View>
-        )}
         <H1>{welcome ? 'Welcome to the Collective' : heading}</H1>
-        <P muted>{welcome ? 'Meet people going where you’re going, and find good company for the trip. Let’s start with the basics.' : intro}</P>
+        <P muted>{welcome ? 'Let’s start with the basics.' : intro}</P>
         {children}
       </ScrollView>
     </SafeAreaView>

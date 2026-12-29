@@ -198,7 +198,7 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
             ))}
           </dl>
         ) : (
-          <p className="hint">Say how you like to travel, so the right people find you.</p>
+          <p className="hint">Not added yet.</p>
         )}
       </ProfileSection>
       {data.more && Object.keys(data.more.holiday_prefs).length > 0 && (
@@ -208,7 +208,6 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
       )}
       <ProfileSection id="me-companions" title="Travel companions" edit="/filters">
         <p className="me-companions">{interestedInText(preferences.genders) === 'Everyone' ? 'Anyone, any age' : `${interestedInText(preferences.genders)}, any age`}</p>
-        <p className="hint">Who you see on Trips. Change it any time in Filters.</p>
       </ProfileSection>
       <Link className="plus-row" to={plusLink('profile')}>
         <span className="plus-row-icon" aria-hidden="true">
@@ -268,10 +267,10 @@ function SafetyPanel() {
     <>
       <ul className="hub-list">
         <li>
-          <HubRow to="/requests#blocked" icon={<Ban {...icon} />} title="Blocked members" text="See or unblock anyone you’ve blocked." />
+          <HubRow to="/requests#blocked" icon={<Ban {...icon} />} title="Blocked members" text="See or unblock them." />
         </li>
         <li>
-          <HubRow to="/meeting-safely" icon={<Share {...icon} />} title="Tell someone you trust" text="Share where and when you’re meeting with a friend." />
+          <HubRow to="/meeting-safely" icon={<Share {...icon} />} title="Tell someone you trust" text="Share where you’re meeting." />
         </li>
         <li className="hub-row hub-row-static">
           <span className="hub-icon" aria-hidden="true">
@@ -279,11 +278,11 @@ function SafetyPanel() {
           </span>
           <span className="hub-text">
             <strong>Report someone</strong>
-            <span>Use “Block or report” on their card, or the ⋯ menu in a chat. We read every report.</span>
+            <span>Use ⋯ on their card or in a chat. We read every report.</span>
           </span>
         </li>
         <li>
-          <HubRow to="/settings/privacy" icon={<Lock {...icon} />} title="Privacy choices" text="Choose which optional tools we use." />
+          <HubRow to="/settings/privacy" icon={<Lock {...icon} />} title="Privacy choices" text="Choose what we use." />
         </li>
       </ul>
 

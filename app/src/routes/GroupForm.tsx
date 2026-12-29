@@ -164,7 +164,6 @@ function GroupEditor({ people }: { people: Connection[] }) {
         <h1 ref={heading} tabIndex={-1}>
           Start a group
         </h1>
-        <p className="lede">Plan a trip or just chat, with up to {rules.groups.maxPeople} people.</p>
 
         <div className="group-form">
           <Segmented
@@ -176,7 +175,7 @@ function GroupEditor({ people }: { people: Connection[] }) {
             ]}
             selected={[kind]}
             onChange={([k]) => setKind(k)}
-            hint={forTrip ? 'Plan together on a shared board and see everyone’s dates.' : 'Just a group chat. You can make it a trip later.'}
+            hint={forTrip ? 'A shared plan and everyone’s dates.' : 'You can make it a trip later.'}
           />
           {forTrip && trips.length > 0 && (
             <fieldset className="field">
@@ -200,7 +199,8 @@ function GroupEditor({ people }: { people: Connection[] }) {
           <TextField
             name="name"
             label="Group name"
-            hint={`For example, “Lisbon in May” or “Walking friends”. ${MAX_GROUP_NAME - name.length} characters left.`}
+            hint={`${MAX_GROUP_NAME - name.length} characters left.`}
+            placeholder="e.g. Lisbon in May"
             maxLength={MAX_GROUP_NAME}
             value={name}
             error={shown('name')}
@@ -215,7 +215,6 @@ function GroupEditor({ people }: { people: Connection[] }) {
               <div data-field="city">
                 <CityPicker
                   label="Destination"
-                  hint="Start typing a town or city, then pick it from the list."
                   value={city}
                   onChange={(c) => {
                     setCity(c)
