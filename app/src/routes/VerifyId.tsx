@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Layout } from '../components/Layout'
 import { PageTop } from '../components/PageBack'
-import { finishIdCheck, idCheckLive, idCheckWords, myIdCheck, startIdCheck, type IdCheck } from '../lib/idCheck'
+import { DIDIT_ORIGIN, finishIdCheck, idCheckLive, idCheckWords, myIdCheck, startIdCheck, type IdCheck } from '../lib/idCheck'
 
-/** "Check your ID": start a check, and the page Didit sends members back to. */
+/** "Check your ID": Didit's check opens over this page, so members stay in the app. Also the page Didit's
+ *  "open in a new page" fallback sends members back to. */
 export function VerifyId() {
   const heading = useRef<HTMLHeadingElement>(null)
   const [params] = useSearchParams()
@@ -12,6 +13,7 @@ export function VerifyId() {
   const [live, setLive] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [frame, setFrame] = useState<string | null>(null)
 
   useEffect(() => {
     heading.current?.focus()
@@ -30,11 +32,32 @@ export function VerifyId() {
     }
   }, [params])
 
+  // Didit tells the page when the check is finished or closed. Its answer is only a hint: our server asks Didit itself.
+  useEffect(() => {
+    if (!frame) return
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== DIDIT_ORIGIN) return
+      const { type, data } = (e.data ?? {}) as { type?: string; data?: { sessionId?: string } }
+      if (type === 'didit:completed') void closeFrame(data?.sessionId ?? null)
+      else if (type === 'didit:cancelled' || type === 'didit:close_request') void closeFrame(null)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [frame])
+
+  async function closeFrame(session: string | null) {
+    setFrame(null)
+    setBusy(false)
+    await finishIdCheck(session)
+    setCheck(await myIdCheck())
+    heading.current?.focus()
+  }
+
   async function start() {
     setBusy(true)
     setError('')
     try {
-      window.location.assign(await startIdCheck())
+      setFrame(await startIdCheck())
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong. Please try again in a minute.')
       setBusy(false)
@@ -70,6 +93,19 @@ export function VerifyId() {
           {check?.triesLeft === 1 && <p className="hint">This is your last try this month.</p>}
         </>
       ) : null}
+      {frame && (
+        <div className="id-frame" role="dialog" aria-modal="true" aria-label="Check your ID">
+          <div className="id-frame-top">
+            <button type="button" className="btn btn-outline btn-small" onClick={() => void closeFrame(null)}>
+              Close
+            </button>
+            <a className="hint" href={frame}>
+              Camera not working? Open in a new page
+            </a>
+          </div>
+          <iframe title="ID check by Didit" src={frame} allow="camera; microphone; fullscreen; autoplay; clipboard-write; encrypted-media" />
+        </div>
+      )}
     </Layout>
   )
 }

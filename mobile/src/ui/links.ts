@@ -28,6 +28,7 @@ const MAP: [RegExp, string][] = [
   [/^\/settings\b.*/, '/me/settings'],
   [/^\/account\b.*/, '/me/account'],
   [/^\/meeting-safely#.*/, '/meeting-safely'],
+  [/^\/verify-id\b.*/, '/me/verify'],
 ]
 
 /** The iPhone screen for a web app address. Addresses that are the same in both apps pass straight through. */
