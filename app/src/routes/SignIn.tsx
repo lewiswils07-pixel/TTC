@@ -256,7 +256,7 @@ export function SignIn() {
             )}
             {mode === 'join' && (
               <p className="friend-promise">
-                <strong>{brand.name} is for travel friendships.</strong> No romantic approaches, ever. Joining means you agree to keep it that way.
+                <strong>{brand.name} is for travel friendships.</strong> Joining means you agree to keep it that way.
               </p>
             )}
             <div className="auth-foot">

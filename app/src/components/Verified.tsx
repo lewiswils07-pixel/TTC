@@ -45,11 +45,7 @@ export function VerifyCard({ userId }: { userId: string }) {
         <h2 id="verify-title" className="card-title">
           {verified ? 'You’re verified' : 'Get verified'}
         </h2>
-        <span className="hint">
-          {verified
-            ? 'Members see the Verified badge on your card.'
-            : 'Check your ID with a passport or driving licence and a quick selfie. Members are more likely to say yes when they see the Verified badge.'}
-        </span>
+        <span className="hint">{verified ? 'Members see the Verified badge on your card.' : 'Add a Verified badge with your passport or driving licence.'}</span>
       </span>
       {!verified && (
         <Link className="btn btn-primary btn-small" to="/verify-id">

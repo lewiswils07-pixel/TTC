@@ -6,7 +6,7 @@ import { useSession } from '../lib/session-context'
 
 const STEPS = [
   { title: 'Add your trips', text: 'Where you’re going, and when.' },
-  { title: 'See who’s going', text: 'Members heading to the same places at the same time.' },
+  { title: 'See who’s going', text: 'Members there at the same time.' },
   { title: 'Connect and plan', text: 'Say hello, chat, and plan days out together.' },
 ]
 
@@ -22,7 +22,7 @@ export function Home() {
           <Logo height={112} label />
         </p>
         <h1>{brand.tagline}</h1>
-        <p className="lede">A members’ club for solo travellers. Good company for the trip: friendship, never dating.</p>
+        <p className="lede">A members’ club for travellers, solo or together.</p>
         <section className="card hello-how" aria-labelledby="how-heading">
           <h2 id="how-heading">How it works</h2>
           <ol>
@@ -40,7 +40,7 @@ export function Home() {
           </ol>
         </section>
         <SafetyPromise />
-        <p className="hint center">Free to join. Once you’re in, you stay signed in.</p>
+        <p className="hint center">Free to join.</p>
         <Link className="btn btn-primary btn-block btn-lg" to="/sign-in?join">
           Join
         </Link>

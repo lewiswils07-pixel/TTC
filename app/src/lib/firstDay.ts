@@ -2,7 +2,8 @@
 // happens (testers, 13 Oct: a guide that does, not tells). Kept on this phone.
 const key = (me: string) => `sodalis.firstDay.${me}`
 
-export type FirstDay = { read?: boolean; sent?: boolean; hidden?: boolean }
+/** `passed`: they've tapped Not now once, so the Connect / Not now hint can go (round 11: say it once). */
+export type FirstDay = { read?: boolean; sent?: boolean; hidden?: boolean; passed?: boolean }
 
 /** Shown for a member's first fortnight, unless they hide it. */
 const FIRST_DAY_DAYS = 14

@@ -197,7 +197,7 @@ export default function SignIn() {
             )}
             {mode === 'join' && (
               <P muted>
-                <Text style={kit.strong}>{brand.name} is for travel friendships.</Text> No romantic approaches, ever. Joining means you agree to keep it that way.
+                <Text style={kit.strong}>{brand.name} is for travel friendships.</Text> Joining means you agree to keep it that way.
               </P>
             )}
             <Button title={busy ? (mode === 'join' ? 'Sending…' : 'Signing in…') : mode === 'join' ? 'Send my code' : 'Sign in'} busy={busy} onPress={submitStart} />

@@ -118,7 +118,7 @@ export function ShareMeetup() {
       <h1 ref={heading} tabIndex={-1}>
         Share where you’re meeting
       </h1>
-      <p className="lede">Keep the details in one place, and let someone you trust see them too. They get a private link, and you can tell them when you’re back safe.</p>
+      <p className="lede">Tell someone you trust where you’ll be, then let them know when you’re back safe.</p>
       <p className={status ? 'notice notice-success' : 'visually-hidden'} role="status">
         {status}
       </p>
@@ -189,7 +189,7 @@ export function ShareMeetup() {
         <TextField
           name="place"
           label="Where"
-          hint="A busy café or public place is best for a first meet."
+          hint="A busy public place is best."
           placeholder="e.g. Café by Leeds station"
           maxLength={MAX_PLACE}
           value={place}
@@ -207,7 +207,6 @@ export function ShareMeetup() {
           min={earliest}
           value={when}
           error={shown('when')}
-          hint={`Any day up to ${roughly(rules.meetups.maxDaysAhead)} ahead, in your own time.`}
           onChange={(e) => {
             setWhen(e.target.value)
             touch('when')
@@ -227,8 +226,8 @@ export function ShareMeetup() {
             <strong>Someone you trust</strong>
           </p>
           <p className="hint">
-            Next, you can send the link by email or text. It shows {chat.kind === 'group' ? `your group, ${chat.display_name}` : chat.display_name}’s first name, age, home town and member number,
-            never their photo or contact details. It stops working two days after you meet.
+            The link shows {chat.kind === 'group' ? `your group, ${chat.display_name}` : chat.display_name}’s first name, age, home town and member number, never their photo or contact details. It
+            stops working two days after you meet.
           </p>
         </div>
         <div className="action-bar">

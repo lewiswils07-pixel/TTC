@@ -197,8 +197,8 @@ export function ConnectionsSections({
                     </span>
                   </Link>
                   {chat ? (
-                    <Link className="btn btn-primary btn-small" to={`/messages/${chat.id}`} aria-label={`Say hello to ${c.display_name}`}>
-                      Say hello
+                    <Link className="btn btn-primary btn-small" to={`/messages/${chat.id}`} aria-label={`Message ${c.display_name}`}>
+                      Message
                     </Link>
                   ) : (
                     <span className="hint">Setting up…</span>

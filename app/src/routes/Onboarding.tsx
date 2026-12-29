@@ -1,5 +1,4 @@
 import { BackIcon } from '../components/Icons'
-import { UsersRound } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Layout, Loading, Monogram } from '../components/Layout'
@@ -105,16 +104,10 @@ function StepFrame({ step, signingUp, onBack, children }: { step: number; signin
           ))}
         </div>
       )}
-      {welcome && (
-        <p className="friend-pill">
-          <UsersRound size={16} strokeWidth={2} aria-hidden="true" />
-          Friendship and travel · not dating
-        </p>
-      )}
       <h1 ref={heading} tabIndex={-1}>
         {welcome ? 'Welcome to the Collective' : h1}
       </h1>
-      <p className="lede">{welcome ? 'Meet people going where you’re going, and find good company for the trip. Let’s start with the basics.' : intro}</p>
+      <p className="lede">{welcome ? 'Let’s start with the basics.' : intro}</p>
       {children}
     </div>
   )

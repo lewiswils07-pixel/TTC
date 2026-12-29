@@ -86,12 +86,12 @@ test('a new member joins, connects, chats, plans with a group, and reports', asy
       .click()
     // Until they talk, Lewis waits under Other connections on Chats.
     await b.getByRole('navigation', { name: 'Chat' }).getByRole('link', { name: 'Connections' }).click()
-    await b.getByRole('link', { name: 'Say hello to Lewis' }).click()
+    await b.getByRole('link', { name: 'Message Lewis' }).click()
     await expect(b.getByRole('heading', { level: 1, name: 'Lewis' })).toBeVisible()
     await closeGuide(b)
 
     await a.goto('/messages')
-    await a.getByRole('link', { name: `Say hello to ${other}` }).click()
+    await a.getByRole('link', { name: `Message ${other}` }).click()
     await closeGuide(a)
     await b.getByLabel('Message Lewis').fill('Hello Lewis! Yes, I’d love that.')
     await b.keyboard.press('Enter')

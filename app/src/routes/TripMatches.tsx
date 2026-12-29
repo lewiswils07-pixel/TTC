@@ -166,18 +166,16 @@ export function TripMatches() {
             {companions.length === 0 && (
               <EmptyState
                 icon={<UsersRound size={18} strokeWidth={2} />}
-                title="No connections here yet"
-                text={
-                  going > 0
-                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name} on your dates. Meet them one at a time on Trips. Once you connect, they’ll show here.`
-                    : `Meet members going to ${trip.city.name} one at a time on Trips. Once you connect, they’ll show here.`
-                }
+                title={going > 0 ? `${going === 1 ? '1 member' : `${going} members`} on your dates` : 'No one on your dates yet'}
+                text={going > 0 ? 'Say hello, and the people you connect with show here.' : 'We’ll show members here as soon as someone adds a trip to the same place.'}
                 level={3}
                 compact
               >
-                <Link className="btn btn-primary btn-block" to={`/connections?trip=${encodeURIComponent(trip.city.name)}`}>
-                  See who’s going to {trip.city.name}
-                </Link>
+                {going > 0 && (
+                  <Link className="btn btn-primary btn-block" to={`/connections?trip=${encodeURIComponent(trip.city.name)}`}>
+                    Meet them
+                  </Link>
+                )}
               </EmptyState>
             )}
             <OpenGroups cityId={trip.city_id} title={`Groups going to ${trip.city.name}`} />

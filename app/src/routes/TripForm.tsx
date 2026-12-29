@@ -175,7 +175,7 @@ function TripEditor({ trip }: { trip: Trip | null }) {
               id="trip-note"
               className="textarea textarea-short"
               maxLength={MAX_NOTE}
-              placeholder="For example, first time in Portugal. Keen on a fado night and a day out to Sintra."
+              placeholder="e.g. First time in Portugal, keen on a fado night"
               aria-describedby="trip-note-count"
               aria-invalid={shown('note') ? true : undefined}
               value={note}

@@ -1,11 +1,10 @@
-import { BadgeCheck, EyeOff, Flag, HeartHandshake } from 'lucide-react'
+import { BadgeCheck, EyeOff, Flag } from 'lucide-react'
 import { MIN_AGE } from '../lib/options'
 
 const POINTS = [
-  { Icon: BadgeCheck, text: `Adults only: every member is ${MIN_AGE} or over` },
-  { Icon: EyeOff, text: 'Your phone number and email stay private' },
-  { Icon: Flag, text: 'Block or report anyone in two taps' },
-  { Icon: HeartHandshake, text: 'Here for friendship and travel, never dating' },
+  { Icon: BadgeCheck, text: `Members are ${MIN_AGE} or over` },
+  { Icon: EyeOff, text: 'Your email stays private' },
+  { Icon: Flag, text: 'Block or report in two taps' },
 ] as const
 
 /** What keeps members safe, said plainly (Lewis, 17 Nov). On the first screen, and in short on trip pages. */

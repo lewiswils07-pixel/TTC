@@ -116,7 +116,6 @@ export const WALKING = [
   { value: 'lots', label: 'Lots', hint: 'Happy walking all day.' },
 ] as const satisfies readonly Option<string>[]
 
-
 /** Food preferences (rules.choices.diet), so nobody has to explain at dinner. */
 export const DIETS = [
   { value: 'vegetarian', label: 'Vegetarian' },
@@ -215,7 +214,7 @@ export type HolidayPrefs = Partial<Record<(typeof HOLIDAY_QUESTIONS)[number]['ke
 export const INTERESTED_IN = [
   { value: 'man', label: 'Men' },
   { value: 'woman', label: 'Women' },
-  { value: 'nonbinary', label: 'Non-binary people' },
+  { value: 'nonbinary', label: 'Non-binary' },
 ] as const satisfies readonly Option<Gender>[]
 export const PHOTO_BOOK_MAX = rules.profile.photoBookMax
 

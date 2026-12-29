@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
-import { CalendarDays, UsersRound } from 'lucide-react'
+import { UsersRound } from 'lucide-react'
 import { Layout } from '../components/Layout'
 import { AddIcon, BackIcon, NextIcon } from '../components/Icons'
 import { MyTrips, Wishlist } from '../components/MyTrips'
@@ -33,17 +33,7 @@ export function Trips() {
         </span>
         <span className="trips-row-text">
           <strong>Travel as a group</strong>
-          <span>Join or start a small group for one of your trips</span>
-        </span>
-        <NextIcon />
-      </Link>
-      <Link className="card trips-row" to="/connections/same-time">
-        <span className="trips-row-icon" aria-hidden="true">
-          <CalendarDays size={22} strokeWidth={1.8} />
-        </span>
-        <span className="trips-row-text">
-          <strong>Going when you are</strong>
-          <span>See the exact days you overlap</span>
+          <span>Join or start a group for a trip</span>
         </span>
         <NextIcon />
       </Link>

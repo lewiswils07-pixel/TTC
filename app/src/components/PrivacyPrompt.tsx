@@ -72,8 +72,7 @@ function PrivacyDialog({ onChoose, onManage }: { onChoose: (c: PrivacyChoices) =
           We value your privacy
         </h2>
         <p id={text} className="confirm-text">
-          With your OK, we use tools to see how many people use {brand.name} and which parts they use, and to send you our own news and
-          offers. We never show you adverts or sell your details, and these tools don’t track you across other apps and websites.
+          With your OK, we measure how {brand.name} is used and send you our own news. We never sell your details or show you adverts.
         </p>
         <div className="privacy-actions">
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={() => onChoose({ measuring: true, marketing: true })}>
