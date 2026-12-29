@@ -1,6 +1,6 @@
 // Suggestions of other members. The database picks and ranks them and
 // returns only public fields (name, age, home town, photo, shared interests).
-import { cityLabel } from './cities'
+import { shortCityLabel } from './cities'
 import { tripDates } from './dates'
 import { friendlyError } from './errors'
 import { supabase } from './supabase'
@@ -81,7 +81,7 @@ export function reasons(s: TripSuggestion, myCityName: string): string[] {
 }
 
 export function homeLabel(s: Pick<TripSuggestion, 'home_city' | 'home_country'>): string | null {
-  return s.home_city && s.home_country ? cityLabel({ name: s.home_city, country_code: s.home_country }) : null
+  return s.home_city && s.home_country ? shortCityLabel({ name: s.home_city, country_code: s.home_country }) : null
 }
 
 export type InterestSuggestion = {

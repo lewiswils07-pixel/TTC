@@ -96,7 +96,8 @@ export default function SameTime() {
                         {p.display_name}
                         {p.birth_year ? `, ${ageLabel(p.birth_year)}` : ''}
                       </Text>
-                      <Text style={kit.hint}>{[p.home_city, theirs?.exact ? `there ${shortDates(theirs.start, theirs.end)}` : null].filter(Boolean).join(' · ')}</Text>
+                      {p.home_city ? <Text style={kit.hint}>{p.home_city}</Text> : null}
+                      {theirs?.exact ? <Text style={kit.hint}>There {shortDates(theirs.start, theirs.end)}</Text> : null}
                     </View>
                     <Button title="View" accessibilityLabel={`See ${p.display_name}’s card`} style={{ minHeight: 40 }} onPress={() => router.push(`/trips/person/${p.profile_id}` as Href)} />
                   </View>

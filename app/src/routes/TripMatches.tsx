@@ -10,7 +10,7 @@ import { CityPhoto } from '../components/CityPhoto'
 import { ShareTrip } from '../components/ShareTrip'
 import { TripPlanner } from '../components/TripPlanner'
 import { picksFor } from '../data/picks'
-import { cityLabel } from '../lib/cities'
+import { shortCityLabel } from '../lib/cities'
 import { isoDate, shortDates, tripDates } from '../lib/dates'
 import { messageOf } from '../lib/errors'
 import { homeLabel, tripCompanions, type TripCompanion } from '../lib/matching'
@@ -95,7 +95,7 @@ export function TripMatches() {
         <div className="trip-hero-text">
           <p className="eyebrow">Your trip</p>
           <h1 ref={heading} tabIndex={-1}>
-            {cityLabel(trip.city)}
+            {shortCityLabel(trip.city)}
           </h1>
           <p className="trip-hero-pills">
             <span className="trip-pill">{tripDates(trip.start_date, trip.end_date)}</span>

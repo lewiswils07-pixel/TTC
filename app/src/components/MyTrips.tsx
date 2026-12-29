@@ -3,7 +3,7 @@ import { peek, remember } from '../lib/cache'
 import { SkeletonRows } from './Skeleton'
 import { EmptyState } from './EmptyState'
 import { Link } from 'react-router'
-import { cityLabel, searchPlaces, type City } from '../lib/cities'
+import { cityLabel, searchPlaces, shortCityLabel, type City } from '../lib/cities'
 import { startsIn, tripDates } from '../lib/dates'
 import { loadFeed, type FeedPerson } from '../lib/feed'
 import { BriefcaseBusiness, Lock } from 'lucide-react'
@@ -56,7 +56,7 @@ export function MyTrips() {
                     <span className="trip-card-when">{startsIn(trip.start_date, trip.end_date)}</span>
                   </span>
                   <span className="trip-card-body">
-                    <strong className="trip-card-city">{cityLabel(trip.city)}</strong>
+                    <strong className="trip-card-city">{shortCityLabel(trip.city)}</strong>
                     <span className="trip-card-dates">{tripDates(trip.start_date, trip.end_date)}</span>
                     <span className="trip-card-foot">
                       {trip.visibility === 'hidden' ? (

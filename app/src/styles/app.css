@@ -1358,28 +1358,6 @@ html { scroll-padding-bottom: 7rem; }
 .feed-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: calc(100dvh - 330px); min-height: 280px; }
 .person-feed-card.is-connecting .feed-photo { aspect-ratio: auto; min-height: 0; }
 
-/* ------------------------------------------------ frosted glass tab bar (phone) */
-@media (max-width: 899px) {
-  .tabbar {
-    left: var(--space-3); right: var(--space-3); bottom: calc(var(--safe-bottom) + var(--space-2));
-    padding: 6px; border-radius: 999px;
-    background: color-mix(in srgb, var(--card) 80%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.8);
-    backdrop-filter: blur(22px) saturate(1.8);
-    border: 1px solid color-mix(in srgb, #fff 55%, transparent);
-    box-shadow: 0 10px 30px rgb(20 12 14 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  }
-  .tabbar ul { gap: 2px; }
-  .tab { color: var(--ink-soft); min-height: 54px; padding: 6px 4px; border-radius: 999px; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
-  .tab.is-current { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--card)); }
-  .tab.is-current .tab-icon::after { display: none; }
-  .tab:active { transform: scale(0.95); }
-  .tab:focus-visible { border-radius: 999px; }
-  .has-tabs .main { padding-bottom: calc(var(--safe-bottom) + 104px); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tabbar { background: color-mix(in srgb, var(--card) 96%, transparent); }
-}
 .sheet-body > .field + *, .sheet-body > * + .field { margin-top: var(--space-5); }
 .same-time-title { white-space: nowrap; }
 
@@ -1753,33 +1731,51 @@ h2, .section-title { font-size: 1.625rem; line-height: 1.15; }
 .hint { color: var(--ink-soft); }
 .eyebrow, .filter-group, .list-label { letter-spacing: 0.08em; }
 
-/* The tab bar: outline icons with a soft pill behind the current one. */
-.tabbar { background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: none; }
-.tab { gap: 3px; min-height: 64px; padding: 8px 4px 8px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
+/* The tab bar. On a laptop it sits in the top bar; on a phone it floats above the page as frosted glass (Lewis, 29 Dec). */
+.tab { gap: 3px; min-height: 64px; padding: 8px 4px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
 .tab.is-current { font-weight: 700; }
 .tab.is-current .tab-icon::after { content: none; }
 .tab-icon { width: 60px; height: 30px; border-radius: 15px; transition: background-color 0.2s var(--ease-out); }
 .tab.is-current .tab-icon { background: var(--accent-tint); }
 .tab-badge { top: -4px; right: 8px; min-width: 20px; height: 20px; font-size: 0.8125rem; }
 .tabbar-top .tab-icon { width: 44px; }
-
-@media (max-width: 899px) {
-  .tabbar { left: 0; right: 0; bottom: 0; padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); border-radius: 0; border: 0; border-top: 1px solid var(--line); box-shadow: none; }
-  .tabbar ul { gap: 0; padding: 4px 6px; }
-  .tab { min-height: 64px; padding: 6px 2px; border-radius: 12px; color: var(--muted); }
-  .tab.is-current { background: none; color: var(--accent); }
-  .has-tabs .main { padding-bottom: calc(var(--safe-bottom) + 96px); }
-}
 .tab-label { white-space: nowrap; }
 
-/* The bottom bar sits on its own layer above everything on the page, so iPhones always pass taps to it. */
-.tabbar:not(.tabbar-top) { z-index: 30; transform: translateZ(0); -webkit-transform: translateZ(0); }
+/* Its own layer above everything on the page, so iPhones always pass taps to it. */
+.tabbar:not(.tabbar-top) {
+  left: 50%; right: auto; bottom: max(var(--space-3), calc(var(--safe-bottom) - 6px)); z-index: 30;
+  width: min(calc(100% - var(--space-6) - var(--safe-left) - var(--safe-right)), 420px);
+  padding: 0; border-radius: 999px;
+  transform: translateX(-50%) translateZ(0); -webkit-transform: translateX(-50%) translateZ(0);
+  background: linear-gradient(180deg, rgb(255 255 255 / 62%), rgb(255 255 255 / 34%)), color-mix(in srgb, var(--card) 40%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgb(255 255 255 / 72%);
+  box-shadow: 0 16px 36px -12px rgb(36 31 30 / 32%), 0 2px 8px rgb(36 31 30 / 7%), inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 -1px 0 rgb(36 31 30 / 5%);
+}
+.tabbar:not(.tabbar-top) ul { position: relative; gap: 0; padding: 5px; max-width: none; }
 .tabbar .tab { position: relative; z-index: 1; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-/* A soft pill that slides between the tabs. */
-.tabbar ul { position: relative; }
-.tab-slider { position: absolute; top: 10px; left: 6px; width: calc((100% - 12px) / 3); height: 30px; pointer-events: none; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.32s cubic-bezier(0.3, 1.25, 0.5, 1); }
-.tab-slider::before { content: ''; position: absolute; left: 50%; top: 0; width: 60px; height: 30px; margin-left: -30px; border-radius: 15px; background: var(--accent-tint); }
+.tabbar:not(.tabbar-top) .tab {
+  min-height: 54px; padding: 5px 2px 4px; gap: 1px; border-radius: 999px; color: var(--ink-soft); font-size: 0.8125rem;
+  transition: color 0.2s ease, transform 0.16s var(--ease-out);
+}
+.tabbar:not(.tabbar-top) .tab.is-current { color: var(--accent); }
 .tabbar:not(.tabbar-top) .tab.is-current .tab-icon { background: none; }
+.tabbar:not(.tabbar-top) .tab:active { transform: scale(0.94); }
+.tabbar:not(.tabbar-top) .tab:focus-visible { outline-offset: -2px; border-radius: 999px; }
+.tabbar:not(.tabbar-top) .tab-icon { height: 26px; }
+.tabbar:not(.tabbar-top) .tab-badge { right: 10px; box-shadow: 0 0 0 2px rgb(255 255 255 / 92%); }
+/* A glass lens that slides between the tabs. */
+.tab-slider { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); pointer-events: none; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.tab-slider::before {
+  content: ''; position: absolute; inset: 0; border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, rgb(255 255 255 / 80%)), color-mix(in srgb, var(--accent) 14%, rgb(255 255 255 / 45%)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 0 0 1px rgb(255 255 255 / 55%), 0 6px 14px -6px rgb(108 19 32 / 30%);
+}
+.has-tabs .main { padding-bottom: calc(var(--safe-bottom) + 104px); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tabbar:not(.tabbar-top) { background: color-mix(in srgb, var(--card) 97%, transparent); }
+}
 @media (prefers-reduced-motion: reduce) {
   .tab-slider { transition: none; }
 }
@@ -2631,3 +2627,9 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .empty-note p { margin: 0; color: var(--ink-soft); }
 .empty-note-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--paper-tint); color: var(--ink-soft); }
 .chat-empty .empty-note { justify-content: center; }
+
+/* Publishable polish (29 Dec). Tab tracks read clearly: a deeper track with the chosen item lifted out of it. */
+.hub-tabs, .segmented, .subnav { background: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
+.hub-tab.is-current, .subnav-item.is-current, .segment input:checked + span { background: var(--card); box-shadow: 0 1px 2px rgb(36 31 30 / 10%), 0 3px 10px -3px rgb(36 31 30 / 16%); }
+/* Going when you are: a smaller photo so the name, home and dates sit beside View without squeezing. */
+.same-person-head .avatar-lg { width: 72px; height: 72px; font-size: 1.5rem; }

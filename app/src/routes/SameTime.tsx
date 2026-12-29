@@ -143,7 +143,8 @@ export function SameTime() {
                             {p.display_name}
                             {p.birth_year ? `, ${ageLabel(p.birth_year)}` : ''}
                           </strong>
-                          <span>{[p.home_city, theirs?.exact ? `there ${shortDates(theirs.start, theirs.end)}` : null].filter(Boolean).join(' · ')}</span>
+                          {p.home_city && <span>{p.home_city}</span>}
+                          {theirs?.exact && <span>There {shortDates(theirs.start, theirs.end)}</span>}
                         </span>
                         <Link className="btn btn-primary btn-small" to={`/connections?person=${p.profile_id}`} aria-label={`See ${p.display_name}’s card`}>
                           View
