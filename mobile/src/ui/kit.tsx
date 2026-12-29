@@ -188,6 +188,27 @@ export function Empty({ title, text, children }: { title: string; text: string; 
   )
 }
 
+/** A small empty section inside a screen: a dashed box with a quiet icon. Whole empty screens use Empty (designers, 26 Dec). */
+export function EmptyNote({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: space[3],
+        padding: space[4],
+        borderRadius: 16,
+        borderWidth: 1.5,
+        borderStyle: 'dashed',
+        borderColor: colors.brandGold,
+      }}
+    >
+      {icon && <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.paperTint, alignItems: 'center', justifyContent: 'center' }}>{icon}</View>}
+      <Text style={[s.p, s.muted, { flex: 1 }]}>{children}</Text>
+    </View>
+  )
+}
+
 export const s = StyleSheet.create({
   h1: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 34, color: colors.ink, letterSpacing: -0.3 },
   h2: { fontFamily: fonts.serif, fontSize: 24, lineHeight: 28, color: colors.ink },
@@ -198,7 +219,7 @@ export const s = StyleSheet.create({
   hint: { fontFamily: fonts.body, fontSize: 15, lineHeight: 20, color: colors.muted },
   btn: { minHeight: 52, borderRadius: radius.md, paddingHorizontal: space[5], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[2], borderWidth: 1 },
   primary: { backgroundColor: colors.accent, borderColor: colors.accent, shadowColor: colors.accentDeep, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } },
-  secondary: { backgroundColor: 'transparent', borderColor: colors.line },
+  secondary: { backgroundColor: 'transparent', borderColor: colors.edge },
   danger: { backgroundColor: 'transparent', borderColor: colors.danger },
   btnText: { fontFamily: fonts.semibold, fontSize: 17 },
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[2] },

@@ -1,7 +1,7 @@
 // The shared plan board for one chat: add ideas, vote, tick them off (as the web app's /messages/:id/plan).
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
-import { Check, ChevronRight } from 'lucide-react-native'
+import { Check, ChevronRight, Lightbulb } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Alert, Pressable, Text, View } from 'react-native'
 import { addIdea, checkIdea, dayLabel, deleteIdea, editIdea, MAX_IDEA, planBoard, setDone, toggleVote, type Idea } from '@lib/board'
@@ -14,7 +14,7 @@ import { PICKS, picksFor } from '@web/data/picks'
 import { CityPicks, dayOptions, IdeaEditor } from '../../../../screens/trips/planner'
 import { colors, fonts, radius, space } from '../../../../theme'
 import { chooseFrom, SelectField } from '../../../../ui/forms'
-import { Avatar, Button, Card, Empty, Field, H1, H2, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
+import { Avatar, Button, Card, Empty, EmptyNote, Field, H1, H2, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
 
 type Trip = { start: string; days: number } | null
 
@@ -179,7 +179,7 @@ export default function PlanBoard() {
       <Page>
         <Text style={{ fontFamily: fonts.semibold, fontSize: 13, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.6 }}>{who}</Text>
         <H1>Plan board</H1>
-        <P muted>Add ideas for things to do, vote for your favourites and tick them off as you go.</P>
+        <P muted>Add ideas, vote, and tick them off.</P>
         {chat.kind === 'group' && members.length > 0 && (
           <Pressable accessibilityRole="button" accessibilityLabel={`Who’s in ${chat.display_name}`} onPress={() => router.push(`/chats/groups/${chat.group_id}` as Href)}>
             <Card style={{ flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
@@ -207,7 +207,7 @@ export default function PlanBoard() {
           <Notice kind="info" text="This conversation has ended, so the plan can’t be changed. You can still read it." />
         )}
         <H2>To do{todo.length ? ` (${todo.length})` : ''}</H2>
-        {todo.length === 0 ? <P muted>No ideas yet. Add the first one above.</P> : todo.map(card)}
+        {todo.length === 0 ? <EmptyNote icon={<Lightbulb size={18} color={colors.inkSoft} />}>No ideas yet. Add the first one above.</EmptyNote> : todo.map(card)}
         {done.length > 0 && (
           <>
             <H2>Done ({done.length})</H2>
@@ -266,7 +266,7 @@ function AddIdea({ conversationId, days, start, onAdded }: { conversationId: num
       <H2>Add an idea</H2>
       <Field
         label="What’s the idea?"
-        hint={`For example, “Sunset at the Miradouro”. ${MAX_IDEA - title.length} characters left.`}
+        hint={`${MAX_IDEA - title.length} characters left.`}
         maxLength={MAX_IDEA}
         value={title}
         onChangeText={(v) => {

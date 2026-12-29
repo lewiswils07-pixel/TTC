@@ -16,16 +16,16 @@ export default function Safety() {
       <Stack.Screen options={{ title: 'Safety' }} />
       <Page>
         <Card style={{ padding: 0, overflow: 'hidden' }}>
-          <Row title="Blocked members" detail="See or unblock anyone you’ve blocked." icon={<Hand {...icon} />} onPress={() => router.push('/me/blocked')} />
-          <Row title="Tell someone you trust" detail="Share where and when you’re meeting with a friend." icon={<Share2 {...icon} />} onPress={() => go('/meeting-safely')} />
+          <Row title="Blocked members" detail="See or unblock them." icon={<Hand {...icon} />} onPress={() => router.push('/me/blocked')} />
+          <Row title="Tell someone you trust" detail="Share where you’re meeting." icon={<Share2 {...icon} />} onPress={() => go('/meeting-safely')} />
           <View style={[kit.row, kit.rowLine]}>
             <Flag {...icon} />
             <View style={{ flex: 1 }}>
               <Text style={kit.rowTitle}>Report someone</Text>
-              <Text style={kit.hint}>Use “Block or report” on their card, or the ⋯ menu in a chat. We read every report.</Text>
+              <Text style={kit.hint}>Use ⋯ on their card or in a chat. We read every report.</Text>
             </View>
           </View>
-          <Row title="Privacy choices" detail="Choose which optional tools we use." icon={<Lock {...icon} />} onPress={() => router.push('/me/privacy')} last />
+          <Row title="Privacy choices" detail="Choose what we use." icon={<Lock {...icon} />} onPress={() => router.push('/me/privacy')} last />
         </Card>
         <Label>Safety guides</Label>
         <Card style={{ padding: 0, overflow: 'hidden' }}>

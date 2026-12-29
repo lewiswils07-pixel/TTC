@@ -10,6 +10,7 @@ import { monthName, shortDates } from '@lib/dates'
 import { messageOf } from '@lib/errors'
 import { clearNotNow, forgetNotNow, loadFeed, NOT_NOW_DAYS, notNowIds, saveNotNow, sameTime, skipMember, skippedCount, unskipAll, unskipMember, type FeedPerson } from '@lib/feed'
 import { fitWords } from '@lib/matching'
+import { loadFirstDay, saveFirstDay } from '@lib/firstDay'
 import { loadExtras, type MemberExtras } from '@lib/member'
 import { stepLink } from '@lib/onboarding'
 import { ageBand } from '@lib/options'
@@ -96,7 +97,11 @@ export default function WhosGoing() {
     setPeople((list) => list && list.filter((x) => x.profile_id !== p.profile_id))
     setStatus({ text, undo })
   }
+  // Explain Connect and Not now under the buttons only until the member has used one (round 11: say it once).
+  const [firstDay, setFirstDay] = useState(() => loadFirstDay(me))
+  const firstTime = !firstDay.sent && !firstDay.passed
   function notNow(p: FeedPerson) {
+    if (!firstDay.passed) setFirstDay(saveFirstDay(me, { passed: true }))
     saveNotNow(me, p.profile_id)
     void skipMember(p.profile_id)
     setSkipped((n) => n + 1)
@@ -218,7 +223,6 @@ export default function WhosGoing() {
 
             <View style={{ gap: 2, marginTop: space[2] }}>
               <H2>{only ? `Going to ${only}` : trips.length ? 'Going your way' : 'People like you'}</H2>
-              <P muted>{only ? 'Members there around your dates.' : trips.length ? 'Members on your trips, and others who travel like you.' : 'Members who travel the way you do.'}</P>
               {deck.length > 0 && <Text style={[kit.hint, { fontFamily: fonts.semibold }]}>{deck.length === 1 ? 'Last one for now' : `${deck.length} people to meet`}</Text>}
             </View>
 
@@ -232,13 +236,15 @@ export default function WhosGoing() {
                 mine={data.profile}
                 hasPhoto={!!data.profile.photo_path}
                 requests={requests}
+                firstTime={firstTime}
                 onNotNow={() => notNow(person)}
                 onSent={(connected) => {
+                  if (!firstDay.sent) setFirstDay(saveFirstDay(me, { sent: true }))
                   if (!connected) setRequests((r) => r && { ...r, left: Math.max(0, r.left - 1) })
                   gone(
                     person,
                     connected
-                      ? `${person.display_name} had already asked to connect with you, so you’re now connected. Say hello in Chats.`
+                      ? `${person.display_name} had already asked to connect with you, so you’re now connected. Message them in Chats.`
                       : `Request sent to ${person.display_name}. We’ll let you know when they reply.`,
                   )
                 }}
@@ -271,6 +277,8 @@ type CardProps = {
   mine: NonNullable<ReturnType<typeof useMyProfile>['data']>['profile']
   hasPhoto: boolean
   requests: Requests
+  /** Not yet tapped Connect or Not now: explain them under the buttons, just this once. */
+  firstTime?: boolean
   onNotNow: () => void
   onSent: (connected: boolean) => void
 }
@@ -330,7 +338,7 @@ function PersonCard(props: CardProps) {
 }
 
 /** Not now and Connect, or the note to send with a request. */
-function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onSent, month, near }: CardProps & { month?: string; near: boolean }) {
+function PersonActions({ person, trip, myCity, requests, hasPhoto, firstTime, onNotNow, onSent, month, near }: CardProps & { month?: string; near: boolean }) {
   const suggested = !trip
     ? `Hi ${person.display_name}, it looks like we enjoy the same kind of travel. Where are you off to next?`
     : near
@@ -389,18 +397,33 @@ function PersonActions({ person, trip, myCity, requests, hasPhoto, onNotNow, onS
     <View style={{ gap: space[2] }}>
       <View style={{ flexDirection: 'row', gap: space[3] }}>
         <Button flex kind="secondary" title="Not now" accessibilityLabel={`Not now: ${person.display_name}`} onPress={onNotNow} />
-        <Button
-          flex
-          title={requests.left > 0 ? 'Connect' : 'No requests left'}
-          disabled={requests.left <= 0}
-          accessibilityLabel={`Connect with ${person.display_name}`}
-          onPress={() => setConnecting(true)}
-        />
+        {requests.left > 0 ? (
+          <Button flex title="Connect" accessibilityLabel={`Connect with ${person.display_name}`} onPress={() => setConnecting(true)} />
+        ) : (
+          // Out of requests this week: a calm note in place of a faded button (designers, 26 Dec). No Sodalis+ link on iPhone (Apple rule).
+          <View
+            style={{
+              flex: 1,
+              minHeight: 52,
+              borderRadius: 14,
+              borderWidth: 1.5,
+              borderStyle: 'dashed',
+              borderColor: colors.inkSoft,
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingHorizontal: space[3],
+            }}
+          >
+            <Text style={[kit.p, kit.strong, { fontSize: 15, textAlign: 'center' }]}>More requests on Monday</Text>
+          </View>
+        )}
       </View>
-      <Text style={[kit.hint, { textAlign: 'center' }]}>
-        {trip ? `Connect sends a hello, to plan ${myCity ?? trip.city} together.` : 'Connect sends a friendly hello.'} Not now hides {person.display_name} for {NOT_NOW_DAYS} days, and they’re never
-        told.
-      </Text>
+      {firstTime && (
+        <Text style={[kit.hint, { textAlign: 'center' }]}>
+          {trip ? `Connect sends a hello, to plan ${myCity ?? trip.city} together.` : 'Connect sends a friendly hello.'} Not now hides {person.display_name} for {NOT_NOW_DAYS} days, and they’re never
+          told.
+        </Text>
+      )}
     </View>
   )
 }

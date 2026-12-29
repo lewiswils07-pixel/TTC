@@ -147,7 +147,6 @@ export default function PlanTogether() {
               <>
                 <CityPicker
                   label="Destination"
-                  hint="Start typing a town or city, then pick it from the list."
                   value={city}
                   onChange={(c) => {
                     setCity(c)

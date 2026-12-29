@@ -78,7 +78,6 @@ export default function FiltersScreen() {
       <Section label="Lives within" summary={distanceLabel(f.max_distance_km)}>
         <Distance km={f.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
         {f.max_distance_km !== null && <SwitchRow title="Show people a bit further away too" value={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
-        <Text style={kit.hint}>Members on your trips are shown wherever they live.</Text>
       </Section>
       <Section label="Travel style">{STYLE_QUESTIONS.map((q) => chips(q.filter, q.label, q.options))}</Section>
       {plus && (

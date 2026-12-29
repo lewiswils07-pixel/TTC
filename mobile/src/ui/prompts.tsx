@@ -31,7 +31,6 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
           {done.length} of {parts.length} done
         </Text>
       </View>
-      <P muted>A fuller profile helps members feel they already know you.</P>
       <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.paperTint, overflow: 'hidden' }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
         <View style={{ width: `${percent}%`, height: '100%', backgroundColor: colors.accent }} />
       </View>

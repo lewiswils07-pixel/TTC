@@ -1,5 +1,5 @@
 // Nice to know: tips members share from their trips (as the web app's CityTips). Sodalis+ members can search and pick a kind.
-import { Ellipsis } from 'lucide-react-native'
+import { Ellipsis, Lightbulb } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Alert, Pressable, Text, TextInput, View } from 'react-native'
 import { longDate } from '@lib/dates'
@@ -9,7 +9,7 @@ import { rules } from '@lib/rules'
 import { addTip, checkTip, cityTips, deleteTip, TIP_CATEGORIES, tipLabel, type NewTip, type Tip } from '@lib/tips'
 import { colors, fonts, space } from '../../theme'
 import { Chip, ChipChoice, TextArea } from '../../ui/forms'
-import { Badge, Button, Card, Field, Loading, Notice, P, s as kit, tap } from '../../ui/kit'
+import { Badge, Button, Card, EmptyNote, Field, Loading, Notice, P, s as kit, tap } from '../../ui/kit'
 import { onBlocked, safetyMenu } from '../../ui/safety'
 
 function Stars({ rating }: { rating: number }) {
@@ -105,7 +105,9 @@ export function CityTips({ cityId, city, opensOn }: { cityId: number; city: stri
       {!tips ? (
         !error && <Loading label="Loading tips…" />
       ) : tips.length === 0 ? (
-        <P muted>{filtering ? 'No tips match that yet.' : `No tips about ${city} yet.${opensOn ? '' : ' Yours could be the first.'}`}</P>
+        <EmptyNote icon={<Lightbulb size={18} color={colors.inkSoft} />}>
+          {filtering ? 'No tips match that yet.' : `No tips about ${city} yet.${opensOn ? '' : ' Yours could be the first.'}`}
+        </EmptyNote>
       ) : (
         tips.map((t) => (
           <Card key={t.id} style={[{ gap: space[2] }, t.mine && { borderColor: colors.gold, borderWidth: 1 }]}>

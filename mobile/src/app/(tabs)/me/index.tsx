@@ -194,7 +194,7 @@ function ProfileDetails({ data }: { data: MyProfile }) {
             </View>
           ))
         ) : (
-          <P muted>Say how you like to travel, so the right people find you.</P>
+          <P muted>Not added yet.</P>
         )}
       </Section>
       {data.more && Object.keys(data.more.holiday_prefs).length > 0 && (
@@ -209,7 +209,6 @@ function ProfileDetails({ data }: { data: MyProfile }) {
       )}
       <Section title="Travel companions" edit={() => router.push('/filters')}>
         <P>{who === 'Everyone' ? 'Anyone' : who}, any age</P>
-        <P muted>Who you see on Trips. Change it any time in Filters.</P>
       </Section>
     </>
   )

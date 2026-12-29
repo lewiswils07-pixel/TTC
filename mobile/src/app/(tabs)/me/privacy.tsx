@@ -40,7 +40,7 @@ export default function PrivacyChoicesScreen() {
     <>
       <Stack.Screen options={{ title: 'Privacy choices' }} />
       <Page>
-        <P muted>Choose which optional tools we use when you use the app. You can change your mind here at any time.</P>
+        <P muted>Choose which optional tools we use. Change your mind any time.</P>
         <Card style={{ paddingVertical: space[2] }}>
           <SwitchRow title="Allow all" text={all ? 'All tools are on.' : 'Only the tools the app needs are on.'} value={all} onChange={(on) => setChoices({ measuring: on, marketing: on })} />
         </Card>

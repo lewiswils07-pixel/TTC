@@ -1,7 +1,7 @@
 // One group: where and when (for a trip group), the chat, who's in it, inviting, removing and leaving
 // (as the web app's /groups/:id).
 import { router, Stack, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router'
-import { Ellipsis, UserPlus } from 'lucide-react-native'
+import { Ellipsis, UserPlus, UsersRound } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Alert, Pressable, Text, View } from 'react-native'
 import type { City } from '@lib/cities'
@@ -17,7 +17,7 @@ import { DateRangePicker } from '../../../../screens/trips/range'
 import { colors, fonts, radius, space } from '../../../../theme'
 import { CityPhoto } from '../../../../ui/cityphoto'
 import { CityPicker, PeoplePicker } from '../../../../ui/forms'
-import { Avatar, Badge, Button, Card, Empty, H2, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
+import { Avatar, Badge, Button, Card, Empty, EmptyNote, H2, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
 import { onBlocked, safetyMenu } from '../../../../ui/safety'
 
 export default function GroupPage() {
@@ -229,7 +229,9 @@ export default function GroupPage() {
               </View>
             )
           })}
-          {people.length <= 1 && <P muted>No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</P>}
+          {people.length <= 1 && (
+            <EmptyNote icon={<UsersRound size={18} color={colors.inkSoft} />}>No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</EmptyNote>
+          )}
         </Card>
 
         {group.i_own && people.length < MAX_GROUP && (
@@ -360,12 +362,7 @@ function GroupTripForm({ group, onCancel, onSaved }: { group: Group; onCancel: (
     <Card style={{ gap: space[4] }}>
       <H2>{isTripGroup(group) ? 'Change the trip' : 'Make it a trip group'}</H2>
       <P muted>Everyone in the group gets the trip added to their trips, and the chat gets a plan board.</P>
-      <CityPicker
-        label="Destination"
-        hint={group.city ? `Now ${group.city}. Pick a new place, or leave it.` : 'Start typing a town or city, then pick it from the list.'}
-        value={city}
-        onChange={setCity}
-      />
+      <CityPicker label="Destination" hint={group.city ? `Now ${group.city}. Pick a new place, or leave it.` : undefined} value={city} onChange={setCity} />
       <DateRangePicker
         start={start}
         end={end}
