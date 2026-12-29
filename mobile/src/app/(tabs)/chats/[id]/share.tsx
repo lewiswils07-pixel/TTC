@@ -85,7 +85,7 @@ export default function ShareMeetup() {
       <Stack.Screen options={{ title: `Meeting ${chat.display_name}` }} />
       <Page>
         <H1>Share where you’re meeting</H1>
-        <P muted>Keep the details in one place, and let someone you trust see them too. They get a private link, and you can tell them when you’re back safe.</P>
+        <P muted>Tell someone you trust where you’ll be, then let them know when you’re back safe.</P>
         <Notice kind="success" text={status} />
         <Notice text={error} />
         {shares.length > 0 && (
@@ -149,7 +149,6 @@ export default function ShareMeetup() {
           />
           <View style={{ gap: space[2] }}>
             <Text style={kit.fieldLabel}>When</Text>
-            <Text style={kit.hint}>Any day up to {roughly(rules.meetups.maxDaysAhead)} ahead, in your own time.</Text>
             <View style={{ alignItems: 'flex-start' }}>
               {!when ? (
                 <Button

@@ -1,6 +1,6 @@
 // Shown once, straight after a member finishes sign-up: their member card and a first step (as the web app's /welcome).
 import { router, type Href } from 'expo-router'
-import { Plus, UsersRound } from 'lucide-react-native'
+import { Plus } from 'lucide-react-native'
 import { useEffect, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -11,8 +11,7 @@ import { useSession } from '@lib/session-context'
 import { supabase } from '@lib/supabase'
 import { useMyProfile } from '@lib/useMyProfile'
 import { colors, fonts, radius, shadow, space } from '../theme'
-import { Button, Card, H1, P, s as kit } from '../ui/kit'
-import { go } from '../ui/links'
+import { Button, H1, P, s as kit } from '../ui/kit'
 import { Logo } from '../ui/logo'
 
 export default function Welcome() {
@@ -45,15 +44,7 @@ export default function Welcome() {
           </View>
         </View>
         <H1>You’re in{name ? `, ${name}` : ''}</H1>
-        <P muted>Welcome to the Collective. Add your first trip to see who’s going your way.</P>
-        <Card style={{ flexDirection: 'row', gap: space[3] }}>
-          <UsersRound size={22} color={colors.accent} />
-          <View style={{ flex: 1, gap: space[1] }}>
-            <Text style={[kit.p, kit.strong]}>Here for friendship and travel</Text>
-            <P muted>Be kind, meet somewhere public first, and keep it friendly.</P>
-            <Button kind="link" title="Read the community rules" style={{ alignItems: 'flex-start', paddingHorizontal: 0 }} onPress={() => go('/community-rules')} />
-          </View>
-        </Card>
+        <P muted>Add your first trip to see who’s going.</P>
         {plusUntil && (
           <Text style={[kit.p, { color: colors.goldInk, fontFamily: fonts.semibold, textAlign: 'center' }]}>
             {brand.plusName} is on us for {count(rules.founding.plusMonths, 'month')}, until {longDate(plusUntil.slice(0, 10))}. No card needed.

@@ -296,9 +296,6 @@ export default function SignIn() {
                 error={shown ? checkCode(reauth) : null}
               />
             )}
-            <P muted style={{ textAlign: 'center' }}>
-              Once you’re in, you stay signed in.
-            </P>
             <Button title={busy ? 'Saving…' : reason === 'forgot' ? 'Save password' : 'Create my account'} busy={busy} onPress={savePassword} />
             <Button kind="link" title="Not now, I’ll use emailed codes" disabled={busy} onPress={notNow} />
           </>

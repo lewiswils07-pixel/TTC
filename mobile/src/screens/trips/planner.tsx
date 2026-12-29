@@ -1,6 +1,6 @@
 // Your own day-by-day plan for a trip, with our picks to add from (as the web app's TripPlanner and CityPicks).
 import * as WebBrowser from 'expo-web-browser'
-import { Check, X } from 'lucide-react-native'
+import { CalendarDays, Check, X } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Pressable, Text, TextInput, View } from 'react-native'
 import { checkIdea, dayLabel, MAX_IDEA } from '@lib/board'
@@ -10,7 +10,7 @@ import { addTripIdea, deleteTripIdea, editTripIdea, tripPlan, updateTripIdea, ty
 import { mapLink, type CityPicks as Picks, type PickKind } from '@web/data/picks'
 import { colors, fonts, radius, space } from '../../theme'
 import { chooseFrom, SelectField } from '../../ui/forms'
-import { Button, Card, H2, Loading, Notice, P, s as kit, tap } from '../../ui/kit'
+import { Button, Card, EmptyNote, H2, Loading, Notice, P, s as kit, tap } from '../../ui/kit'
 
 const open = (url: string) => void WebBrowser.openBrowserAsync(url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET })
 
@@ -116,7 +116,7 @@ export function TripPlanner({ tripId, start, end, picks }: { tripId: number; sta
       </Card>
       <Notice text={error} />
       {items.length === 0 ? (
-        <P muted>Nothing planned yet. Add your own ideas above{picks ? ', or pick from ours below' : ''}.</P>
+        <EmptyNote icon={<CalendarDays size={18} color={colors.inkSoft} />}>Nothing planned yet. Add your own ideas above{picks ? ', or pick from ours below' : ''}.</EmptyNote>
       ) : (
         <>
           <Text style={[kit.hint, { fontFamily: fonts.semibold }]}>

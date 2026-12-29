@@ -107,14 +107,10 @@ export default function TripPage() {
             )}
             {companions.length === 0 && (
               <Empty
-                title="No connections here yet"
-                text={
-                  going > 0
-                    ? `${going === 1 ? '1 member is' : `${going} members are`} going to ${trip.city.name} on your dates. Meet them one at a time on Trips. Once you connect, they’ll show here.`
-                    : `Meet members going to ${trip.city.name} one at a time on Trips. Once you connect, they’ll show here.`
-                }
+                title={going > 0 ? `${going === 1 ? '1 member' : `${going} members`} on your dates` : 'No one on your dates yet'}
+                text={going > 0 ? 'Say hello, and the people you connect with show here.' : 'We’ll show members here as soon as someone adds a trip to the same place.'}
               >
-                <Button title={`See who’s going to ${trip.city.name}`} onPress={() => router.navigate(`/trips?trip=${encodeURIComponent(trip.city.name)}` as Href)} style={{ alignSelf: 'stretch' }} />
+                {going > 0 && <Button title="Meet them" onPress={() => router.navigate(`/trips?trip=${encodeURIComponent(trip.city.name)}` as Href)} style={{ alignSelf: 'stretch' }} />}
               </Empty>
             )}
             <OpenGroups cityId={trip.city_id} title={`Groups going to ${trip.city.name}`} />
@@ -137,9 +133,9 @@ function Pill({ text }: { text: string }) {
 /** What keeps members safe, said plainly (the short version from the web app's SafetyPromise). */
 function SafetyPromise() {
   const points = [
-    { Icon: BadgeCheck, text: `Adults only: every member is ${MIN_AGE} or over` },
-    { Icon: EyeOff, text: 'Your phone number and email stay private' },
-    { Icon: Flag, text: 'Block or report anyone in two taps' },
+    { Icon: BadgeCheck, text: `Members are ${MIN_AGE} or over` },
+    { Icon: EyeOff, text: 'Your email stays private' },
+    { Icon: Flag, text: 'Block or report in two taps' },
   ]
   return (
     <Card style={{ gap: space[3] }}>

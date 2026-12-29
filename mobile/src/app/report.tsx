@@ -1,5 +1,5 @@
 // Report a member (or one of their messages), with the choice to block them too.
-import { router, useLocalSearchParams } from 'expo-router'
+import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { messageOf } from '@lib/errors'
@@ -47,6 +47,7 @@ export default function Report() {
 
   return (
     <Page>
+      <Stack.Screen options={{ title: name ? `Report ${name}` : 'Report' }} />
       <Text style={kit.fieldLabel}>What’s happened?</Text>
       <View style={{ gap: space[2] }}>
         {REPORT_REASONS.map((r) => (
