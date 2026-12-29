@@ -1,7 +1,7 @@
 // Me: you at the top, what's left to add, how you travel, then your account and the safety guides.
 // The iPhone version of the web app's /profile.
 import { router, Stack, useFocusEffect } from 'expo-router'
-import { Ban, BookOpen, Camera, Coffee, Eye, FileText, Flag, LifeBuoy, Lock, Pencil, Settings, Share2, ShieldCheck, SlidersHorizontal } from 'lucide-react-native'
+import { BadgeCheck, Ban, BookOpen, Camera, Coffee, Eye, FileText, Flag, LifeBuoy, Lock, Pencil, Settings, Share2, ShieldCheck, SlidersHorizontal } from 'lucide-react-native'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { brand } from '@lib/brand'
@@ -13,6 +13,7 @@ import { listInterests, type Interest, type MyProfile } from '@lib/profile'
 import { useSession } from '@lib/session-context'
 import { listMyTrips } from '@lib/trips'
 import { useMyProfile } from '@lib/useMyProfile'
+import { verifiedIds } from '@lib/verify'
 import { CardBack, HolidayChips } from '../../../ui/extras'
 import { Avatar, Button, Card, H2, Label, Loading, Notice, P, Page, Row, s as kit, tap } from '../../../ui/kit'
 import { go } from '../../../ui/links'
@@ -82,6 +83,8 @@ export default function Me() {
         </Card>
         <ProfileDetails data={data} />
 
+        <VerifyRow userId={profile.id} />
+
         <Card style={{ padding: 0 }}>
           <Row title={brand.plusName} detail="What it adds, and your plan" icon={<Monogram size={26} />} onPress={() => router.push('/me/plus')} last />
         </Card>
@@ -112,6 +115,31 @@ export default function Me() {
         </Card>
       </Page>
     </>
+  )
+}
+
+/** Get verified: the same card as the web app's profile, as a row. */
+function VerifyRow({ userId }: { userId: string }) {
+  const [verified, setVerified] = useState<boolean | null>(null)
+  useFocusEffect(
+    useCallback(() => {
+      verifiedIds([userId]).then(
+        (s) => setVerified(s.has(userId)),
+        () => setVerified(null),
+      )
+    }, [userId]),
+  )
+  if (verified === null) return null
+  return (
+    <Card style={{ padding: 0 }}>
+      <Row
+        title={verified ? 'You’re verified' : 'Get verified'}
+        detail={verified ? 'Members see the Verified badge on your card.' : 'Add a Verified badge with your passport or driving licence.'}
+        icon={<BadgeCheck size={22} color={verified ? colors.goldInk : colors.accent} />}
+        onPress={() => go('/verify-id')}
+        last
+      />
+    </Card>
   )
 }
 
