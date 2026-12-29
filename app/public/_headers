@@ -1,11 +1,11 @@
 # Security and caching headers for every page of the members app. Cloudflare
 # Pages reads this file from the built site. This is the one place these live.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://uibywuqdbkubqqumwzuw.supabase.co https://images.unsplash.com https://upload.wikimedia.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://uibywuqdbkubqqumwzuw.supabase.co https://api.unsplash.com https://en.wikipedia.org wss://uibywuqdbkubqqumwzuw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://uibywuqdbkubqqumwzuw.supabase.co https://images.unsplash.com https://upload.wikimedia.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://uibywuqdbkubqqumwzuw.supabase.co https://api.unsplash.com https://en.wikipedia.org wss://uibywuqdbkubqqumwzuw.supabase.co; frame-src https://verify.didit.me; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: camera=(self "https://verify.didit.me"), microphone=(self "https://verify.didit.me"), geolocation=(self), payment=(), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Robots-Tag: noindex
   Cross-Origin-Opener-Policy: same-origin

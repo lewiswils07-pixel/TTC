@@ -9,6 +9,8 @@ export type IdCheck = { verifiedAt: string | null; status: string | null; triesL
 // Same address on the web; the phone app talks to the live site.
 const API = `${typeof location !== 'undefined' && location.protocol.startsWith('http') ? '' : brand.appUrl}/api/id-check`
 const LAST = 'sodalis.idCheck.session'
+/** Where Didit's check page lives (it opens inside our page, and sends us messages from here). */
+export const DIDIT_ORIGIN = 'https://verify.didit.me'
 
 /** False until Lewis adds the Didit keys, so the screen can say "coming soon". */
 export async function idCheckLive(): Promise<boolean> {
