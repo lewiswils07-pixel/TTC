@@ -436,7 +436,7 @@ legend { padding: 0; }
 .chat-head h1 { margin: 0; font-size: var(--text-xl); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-body { flex: 1; display: flex; flex-direction: column; padding: var(--space-4) 0; }
 .chat-earlier { align-self: center; margin-bottom: var(--space-3); }
-.chat-empty { text-align: center; margin: var(--space-6) var(--space-4); }
+.chat-empty { margin: var(--space-6) var(--space-4); }
 .chat-hello { display: grid; gap: var(--space-2); justify-items: start; margin: var(--space-4) 0; padding: var(--space-4); }
 .chat-hello p { margin: 0; color: var(--ink-soft); }
 .message-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
@@ -2630,3 +2630,8 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .limit-box { flex: 1; display: grid; place-items: center; min-height: 52px; margin: 0; padding: var(--space-2) var(--space-3); border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, var(--line)); border-radius: 14px; color: var(--ink); font-size: var(--text-sm); font-weight: 600; text-align: center; }
 .limit-plus { display: block; width: fit-content; margin: var(--space-3) auto 0; color: var(--accent); font-weight: 600; }
 .safety-box .notice-success + .btn { margin-top: var(--space-4); }
+/* An empty section inside a page: one look everywhere (EmptyNote). Whole empty screens use .empty-state. */
+.empty-note { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; padding: var(--space-4); border: 1.5px dashed color-mix(in srgb, var(--brand-gold) 60%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--card) 60%, transparent); }
+.empty-note p { margin: 0; color: var(--ink-soft); }
+.empty-note-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--paper-tint); color: var(--ink-soft); }
+.chat-empty .empty-note { justify-content: center; }

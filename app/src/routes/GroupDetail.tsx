@@ -1,4 +1,5 @@
 import { BackIcon } from '../components/Icons'
+import { EmptyNote } from '../components/EmptyState'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Avatar } from '../components/Avatar'
@@ -6,7 +7,7 @@ import { useConfirm } from '../lib/useConfirm'
 import { Layout, Loading } from '../components/Layout'
 import { SafetyMenu } from '../components/SafetyBox'
 import { CityPhoto } from '../components/CityPhoto'
-import { UserPlus } from 'lucide-react'
+import { UserPlus, UsersRound } from 'lucide-react'
 import { myConnections, type Connection } from '../lib/connections'
 import { addDays, isoDate, tripDates } from '../lib/dates'
 import { CityPicker } from '../components/CityPicker'
@@ -241,7 +242,7 @@ export function GroupDetail() {
             </li>
           ))}
         </ul>
-        {others.length === 0 && <p className="hint">No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</p>}
+        {others.length === 0 && <EmptyNote icon={<UsersRound size={18} strokeWidth={1.8} />}>No one else has joined yet. Say hello in the group chat, so the next person to join sees it.</EmptyNote>}
       </section>
 
       {group.i_own && people.length < MAX_GROUP && (

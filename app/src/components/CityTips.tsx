@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { EmptyNote } from './EmptyState'
+import { Lightbulb } from 'lucide-react'
 import { Link } from 'react-router'
 import { brand } from '../lib/brand'
 import { longDate } from '../lib/dates'
@@ -105,7 +107,7 @@ export function CityTips({ cityId, city, opensOn }: { cityId: number; city: stri
       {!tips ? (
         !error && <div className="skeleton-block" aria-hidden="true" />
       ) : tips.length === 0 ? (
-        <p className="hint section-hint">{filtering ? 'No tips match that yet.' : `No tips about ${city} yet.${opensOn ? '' : ' Yours could be the first.'}`}</p>
+        <EmptyNote icon={<Lightbulb size={18} strokeWidth={1.8} />}>{filtering ? 'No tips match that yet.' : `No tips about ${city} yet.${opensOn ? '' : ' Yours could be the first.'}`}</EmptyNote>
       ) : (
         <ul className="review-list">
           {tips.map((t) => (

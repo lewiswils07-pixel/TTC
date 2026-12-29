@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { EmptyState } from '../components/EmptyState'
+import { CalendarDays } from 'lucide-react'
 import { Link } from 'react-router'
 import { Avatar } from '../components/Avatar'
 import { Layout } from '../components/Layout'
@@ -102,18 +104,22 @@ export function SameTime() {
           )}
           {!people && !error && <SkeletonRows rows={3} label="Finding trips in common…" />}
           {people && people.length === 0 && (
-            <>
-              <p className="hint">
-                {myTrips.length
-                  ? 'No one yet. We’ll show members here as soon as someone adds a trip to the same place on your dates.'
-                  : 'Add a trip and we’ll show members going to the same place on your dates.'}
-              </p>
+            <EmptyState
+              compact
+              icon={<CalendarDays size={18} strokeWidth={2} />}
+              title={myTrips.length ? 'No one on your dates yet' : 'Add a trip first'}
+              text={
+                myTrips.length
+                  ? 'We’ll show members here as soon as someone adds a trip to the same place on your dates.'
+                  : 'Add where you’re going and when, and we’ll show members going to the same place on your dates.'
+              }
+            >
               {!myTrips.length && (
                 <Link className="btn btn-primary btn-block" to="/trips/new">
                   Add a trip
                 </Link>
               )}
-            </>
+            </EmptyState>
           )}
           {current && (
             <section aria-labelledby="same-count">
