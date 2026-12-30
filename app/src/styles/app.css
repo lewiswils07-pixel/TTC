@@ -2660,13 +2660,13 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .verify-icon { width: 40px; height: 40px; }
 .verify-card > .btn { flex: none; margin-left: 0; white-space: nowrap; }
 
-/* Filters: each question named, its choices in even rows across the sheet. */
+/* Filters: each question named, its choices in tight rows across the sheet. */
 .filter-section legend, .filter-plus legend { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-bottom: 6px; color: var(--ink-soft); font-size: 0.875rem; font-weight: 700; }
 .filter-plus legend { color: var(--gold-ink); }
 .filter-section .chip-choice + .chip-choice, .filter-plus .chip-choice + .chip-choice { margin-top: var(--space-2); }
-.chips-fill { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px; }
-.chips-fill .chip { display: flex; }
-.chips-fill .chip span { flex: 1; justify-content: center; min-height: 42px; padding: 6px 8px; border-radius: 12px; text-align: center; line-height: 1.2; font-size: 0.875rem; }
+/* Tight chips at their own size, as many to a row as fit (Lewis, 30 Dec: never stretched to fill). */
+.chips-fill { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips-fill .chip span { min-height: 36px; padding: 0 10px; white-space: nowrap; font-size: 0.84375rem; }
 .filter-section .check-row + .check-row { margin-top: 0; }
 
 /* Groups for you and Popular right now: picture tiles, two to a row. */
@@ -2680,3 +2680,6 @@ a.chat-row:hover { background: color-mix(in srgb, var(--paper-tint) 45%, var(--c
 .group-tile-text strong { font-size: 0.9375rem; line-height: 1.25; overflow-wrap: anywhere; }
 .group-tile-text span { color: var(--ink-soft); font-size: 0.8125rem; }
 .group-tile-card .btn { margin-top: auto; min-height: 38px; }
+.group-art-fill { position: relative; }
+.group-art-fill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s ease; }
+.group-art-fill img.is-loaded { opacity: 1; }

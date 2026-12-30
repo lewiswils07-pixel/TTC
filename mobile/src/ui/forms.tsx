@@ -9,7 +9,7 @@ import { CARD_QUESTIONS, questionText } from '@lib/card'
 import { pickerLabel, searchCities, type City } from '@lib/cities'
 import { messageOf } from '@lib/errors'
 import { fold, matchesInterest } from '@lib/interests'
-import { fillColumns, type Option } from '@lib/options'
+import type { Option } from '@lib/options'
 import type { Interest } from '@lib/profile'
 import { colors, fonts, radius, space } from '../theme'
 import { Avatar, Button, Notice, s as kit, tap } from './kit'
@@ -28,9 +28,8 @@ export function Chip({ label, on, onPress, locked, icon, fill }: { label: string
         alignItems: 'center',
         justifyContent: 'center',
         gap: 6,
-        minHeight: 40,
-        paddingHorizontal: fill ? 8 : 14,
-        paddingVertical: fill ? 6 : 0,
+        minHeight: fill ? 36 : 40,
+        paddingHorizontal: fill ? 10 : 14,
         borderRadius: radius.pill,
         borderWidth: 1.5,
         borderColor: on ? colors.accent : colors.line,
@@ -39,7 +38,7 @@ export function Chip({ label, on, onPress, locked, icon, fill }: { label: string
       }}
     >
       {icon === 'plus' && (on ? <Check size={15} color={colors.accent} /> : <Plus size={15} color={colors.muted} />)}
-      <Text style={{ fontFamily: on ? fonts.semibold : fonts.medium, fontSize: fill ? 14 : 15, color: on ? colors.accentDeep : colors.ink, textAlign: 'center' }}>{label}</Text>
+      <Text style={{ fontFamily: on ? fonts.semibold : fonts.medium, fontSize: fill ? 13.5 : 15, color: on ? colors.accentDeep : colors.ink, textAlign: 'center' }}>{label}</Text>
     </Pressable>
   )
 }
@@ -60,25 +59,17 @@ export function ChipChoice<T extends string>({
   selected: readonly T[]
   onChange: (next: T[]) => void
   multiple?: boolean
-  /** Even chips that fill the row, a few to a row, for filters (as the web app's ChipChoice fill). */
+  /** Tight chips at their own size, as many to a row as fit (as the web app's ChipChoice fill). */
   fill?: boolean
 }) {
-  const cols = fillColumns(options.length)
   return (
     <View style={{ gap: space[2] }} accessibilityRole="radiogroup" accessibilityLabel={legend}>
       <Text style={kit.fieldLabel}>{legend}</Text>
       {hint && <Text style={kit.hint}>{hint}</Text>}
-      <View style={fill ? { flexDirection: 'row', flexWrap: 'wrap', margin: -4 } : { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: fill ? 6 : space[2] }}>
         {options.map((o) => {
           const on = selected.includes(o.value)
-          const chip = <Chip key={o.value} label={o.label} on={on} fill={fill} onPress={() => onChange(on ? selected.filter((v) => v !== o.value) : multiple ? [...selected, o.value] : [o.value])} />
-          return fill ? (
-            <View key={o.value} style={{ width: `${100 / cols}%`, padding: 4 }}>
-              {chip}
-            </View>
-          ) : (
-            chip
-          )
+          return <Chip key={o.value} label={o.label} on={on} fill={fill} onPress={() => onChange(on ? selected.filter((v) => v !== o.value) : multiple ? [...selected, o.value] : [o.value])} />
         })}
       </View>
     </View>

@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { fillColumns, type Option } from '../lib/options'
+import type { Option } from '../lib/options'
 
 type Props<T extends string> = {
   name: string
@@ -12,7 +11,7 @@ type Props<T extends string> = {
   hint?: string
   /** Even boxes in rows of up to 3 (Claude Design, 15 Oct), for short answer lists. */
   grid?: boolean
-  /** Even chips that fill the row, a few to a row, for filters (Lewis, 30 Dec: no ragged rows stacked to the left). */
+  /** Tight chips at their own size, as many to a row as fit (Lewis, 30 Dec), for filters. */
   fill?: boolean
 }
 
@@ -23,10 +22,7 @@ export function ChipChoice<T extends string>({ name, legend, options, selected, 
     <fieldset className="field chip-choice" data-field={name}>
       <legend>{legend}</legend>
       {hint && <p className="hint">{hint}</p>}
-      <div
-        className={grid ? `chips chips-grid chips-grid-${options.length === 4 ? 2 : 3}` : fill ? 'chips chips-light chips-fill' : 'chips chips-compact chips-light'}
-        style={fill ? ({ '--cols': fillColumns(options.length) } as CSSProperties) : undefined}
-      >
+      <div className={grid ? `chips chips-grid chips-grid-${options.length === 4 ? 2 : 3}` : fill ? 'chips chips-light chips-fill' : 'chips chips-compact chips-light'}>
         {options.map((o) => {
           const checked = selected.includes(o.value)
           return (

@@ -295,6 +295,3 @@ export function ageFromDate(date: string, now = new Date()): number {
 }
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-/** Filter chips to a row when they fill it (Lewis, 30 Dec): 2 for 2 or 4 answers, otherwise up to 3. */
-export const fillColumns = (n: number) => (n === 2 || n === 4 ? 2 : Math.min(n, 3))
