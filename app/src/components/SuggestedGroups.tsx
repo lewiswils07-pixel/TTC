@@ -52,7 +52,7 @@ export function SuggestedGroups({ joined, onJoined }: { joined: number; onJoined
       <h2 className="list-label" id="suggested-groups-title">
         Groups for you
       </h2>
-      <p className="hint list-hint">From your trips and interests.</p>
+      <p className="hint list-hint">For your trips and interests, plus popular places.</p>
       {error && (
         <p className="notice notice-error" role="alert">
           {error}

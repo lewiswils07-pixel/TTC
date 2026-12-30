@@ -50,7 +50,7 @@ export function SuggestedGroups({ joined }: { joined: number }) {
   return (
     <View style={{ gap: space[3] }}>
       <Label>Groups for you</Label>
-      <P muted>From your trips and interests.</P>
+      <P muted>For your trips and interests, plus popular places.</P>
       <Notice text={error} />
       <View style={tiles}>
         {shown.map((g) => {
