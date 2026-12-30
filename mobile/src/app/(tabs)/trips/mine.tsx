@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { brand } from '@lib/brand'
 import { peek, remember } from '@lib/cache'
-import { cityLabel } from '@lib/cities'
+import { shortCityLabel } from '@lib/cities'
 import { monthName, startsIn, tripDates } from '@lib/dates'
 import { messageOf } from '@lib/errors'
 import { loadFeed, type FeedPerson } from '@lib/feed'
@@ -56,7 +56,7 @@ export default function MyTripsPage() {
                   </View>
                 </View>
                 <View style={{ padding: space[4], gap: space[1] }}>
-                  <Text style={{ fontFamily: fonts.serif, fontSize: 22, color: colors.ink }}>{cityLabel(trip.city)}</Text>
+                  <Text style={{ fontFamily: fonts.serif, fontSize: 22, color: colors.ink }}>{shortCityLabel(trip.city)}</Text>
                   <Text style={kit.hint}>{tripDates(trip.start_date, trip.end_date)}</Text>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2], marginTop: space[2] }}>
                     {trip.visibility === 'hidden' ? (

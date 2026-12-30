@@ -22,6 +22,11 @@ export function cityLabel(city: Pick<City, 'name' | 'country_code' | 'region' | 
   return `${city.name}, ${country}`
 }
 
+/** For big headings and tight rows: "Edinburgh" or "St Ives, Cornwall" for UK places, since most members live here; "Lisbon, Portugal" elsewhere. */
+export function shortCityLabel(city: Pick<City, 'name' | 'country_code' | 'region' | 'kind'>): string {
+  return city.country_code === 'GB' && city.kind !== 'country' && !(city.region && city.region !== city.name) ? city.name : cityLabel(city)
+}
+
 /** In the town search: "Positano, Campania, Italy", so towns with the same name can be told apart (Lewis, 24 Oct). */
 export function pickerLabel(city: Pick<City, 'name' | 'country_code' | 'region' | 'kind'>): string {
   const label = cityLabel(city)

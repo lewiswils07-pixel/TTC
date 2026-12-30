@@ -5,7 +5,7 @@ import { BadgeCheck, EyeOff, Flag, Pencil, Share as ShareIcon } from 'lucide-rea
 import { useCallback, useState } from 'react'
 import { Share, Text, View } from 'react-native'
 import { remember } from '@lib/cache'
-import { cityLabel } from '@lib/cities'
+import { shortCityLabel } from '@lib/cities'
 import { isoDate, shortDates, tripDates } from '@lib/dates'
 import { messageOf } from '@lib/errors'
 import { loadFeed } from '@lib/feed'
@@ -75,7 +75,7 @@ export default function TripPage() {
           <CityPhoto city={trip.city.name} country={trip.city.country_code} region={trip.city.region} width={720} code style={{ height: 200 }} />
           <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: space[4], backgroundColor: 'rgba(36,31,30,0.55)', gap: space[1] }}>
             <Text style={{ fontFamily: fonts.semibold, fontSize: 13, color: '#fff', opacity: 0.85, textTransform: 'uppercase', letterSpacing: 0.6 }}>Your trip</Text>
-            <Text style={{ fontFamily: fonts.serif, fontSize: 26, color: '#fff' }}>{cityLabel(trip.city)}</Text>
+            <Text style={{ fontFamily: fonts.serif, fontSize: 26, color: '#fff' }}>{shortCityLabel(trip.city)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }}>
               <Pill text={tripDates(trip.start_date, trip.end_date)} />
               {trip.visibility === 'hidden' ? <Pill text="Only you can see this trip" /> : going > 0 && <Pill text={going === 1 ? '1 member on your dates' : `${going} members on your dates`} />}

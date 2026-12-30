@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityLabel } from '../src/lib/cities'
+import { cityLabel, shortCityLabel } from '../src/lib/cities'
 import { DISTANCE_MILES, GENDERS, ageBand, ageFromDate, ageLabel, distanceLabel, distanceStop, labelFor, latestBirthYear, milesToKm } from '../src/lib/options'
 import { firstUnfinishedStep } from '../src/lib/onboarding'
 import type { MyProfile, Profile } from '../src/lib/profile'
@@ -63,6 +63,11 @@ describe('profile helpers', () => {
   it('shows city with country name', () => {
     expect(cityLabel({ name: 'Lisbon', country_code: 'PT' })).toBe('Lisbon, Portugal')
     expect(cityLabel({ name: 'Leeds', country_code: 'GB' })).toBe('Leeds, United Kingdom')
+  })
+  it('drops the country from UK places in headings', () => {
+    expect(shortCityLabel({ name: 'Leeds', country_code: 'GB' })).toBe('Leeds')
+    expect(shortCityLabel({ name: 'St Ives', country_code: 'GB', region: 'Cornwall' })).toBe('St Ives, Cornwall')
+    expect(shortCityLabel({ name: 'Lisbon', country_code: 'PT' })).toBe('Lisbon, Portugal')
   })
   it('resumes onboarding at the first unfinished step', () => {
     expect(firstUnfinishedStep(make({}))).toBe(1)

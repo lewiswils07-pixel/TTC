@@ -36,7 +36,8 @@ export default function TabsLayout() {
 
   return (
     <TabBarContext.Provider value={setHidden}>
-      <NativeTabs tintColor={colors.accent} labelStyle={{ fontFamily: fonts.medium }} hidden={hidden}>
+      {/* iOS 26 draws the bar as Liquid Glass itself; older iPhones get frosted glass to match. */}
+      <NativeTabs tintColor={colors.accent} labelStyle={{ fontFamily: fonts.medium }} hidden={hidden} blurEffect="systemChromeMaterialLight">
         <NativeTabs.Trigger name="trips">
           <NativeTabs.Trigger.Icon sf="airplane" />
           <NativeTabs.Trigger.Label>Trips</NativeTabs.Trigger.Label>
