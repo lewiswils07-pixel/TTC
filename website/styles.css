@@ -122,7 +122,16 @@ p { margin: 0 0 1em; }
 @keyframes lit { to { background: var(--accent); color: #fff; } }
 .aim { background: var(--paper-tint); }
 .aim p { font-size: 1.125rem; }
-.aim p:last-child { color: var(--muted); margin: 0; }
+.next-title { margin-top: 40px; font-size: 1.5rem; }
+.roadmap { list-style: none; margin: 16px 0 0; padding: 0; }
+.roadmap li { position: relative; padding: 0 0 22px 32px; color: var(--muted); }
+.roadmap li:last-child { padding-bottom: 0; }
+.roadmap li::before { content: ''; position: absolute; left: 4px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper-tint); border: 2px solid var(--gold); }
+.roadmap li:first-child::before { background: var(--accent); border-color: var(--accent); }
+.roadmap li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 25px; bottom: 2px; border-left: 2px dashed var(--gold); }
+.roadmap .when { display: block; font-size: 0.875rem; font-weight: 700; color: var(--gold-ink); }
+.roadmap strong { display: block; color: var(--ink); font-weight: 600; font-size: 1.0625rem; }
+.aim p:last-of-type { color: var(--muted); margin: 0; }
 
 /* Join form */
 .join-form { display: grid; gap: 16px; margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
