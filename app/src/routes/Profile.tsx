@@ -167,6 +167,8 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
     { label: 'Group size', value: labelFor(GROUP_SIZES, profile.group_size) },
     { label: 'Room sharing', value: labelFor(ROOM_SHARING, profile.room_sharing) },
   ].filter((r) => r.value !== 'Not set')
+  // Who they'd like to travel with sits in the same list, so it isn't a card of its own (Lewis, 30 Dec).
+  const who = interestedInText(preferences.genders)
   const icon = { size: 20, strokeWidth: 1.8, 'aria-hidden': true } as const
 
   return (
@@ -188,27 +190,27 @@ function MyProfilePanel({ data }: { data: MyProfile }) {
         )}
       </ProfileSection>
       <ProfileSection id="me-travel" title="How I travel" edit={stepLink('travel')}>
-        {style.length ? (
-          <dl className="style-rows">
-            {style.map((r) => (
-              <div key={r.label}>
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p className="hint">Not added yet.</p>
-        )}
+        {!style.length && <p className="hint">Add your budget, pace and planning style.</p>}
+        <dl className="style-rows">
+          {style.map((r) => (
+            <div key={r.label}>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Travelling with</dt>
+            <dd>
+              <Link to="/filters">{who === 'Everyone' ? 'Anyone' : who}</Link>
+            </dd>
+          </div>
+        </dl>
       </ProfileSection>
       {data.more && Object.keys(data.more.holiday_prefs).length > 0 && (
         <ProfileSection id="me-holiday" title="Holiday preferences" edit={stepLink('travel')}>
           <HolidayChips prefs={data.more.holiday_prefs} />
         </ProfileSection>
       )}
-      <ProfileSection id="me-companions" title="Travel companions" edit="/filters">
-        <p className="me-companions">{interestedInText(preferences.genders) === 'Everyone' ? 'Anyone, any age' : `${interestedInText(preferences.genders)}, any age`}</p>
-      </ProfileSection>
       <Link className="plus-row" to={plusLink('profile')}>
         <span className="plus-row-icon" aria-hidden="true">
           <Gem size={20} strokeWidth={1.8} />

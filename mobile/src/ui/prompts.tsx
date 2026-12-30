@@ -12,7 +12,7 @@ import { answerNps, npsDue } from '@lib/kpis'
 import { answerMeet, meetPrompts, type MeetPrompt } from '@lib/meet'
 import type { Profile } from '@lib/profile'
 import { rules } from '@lib/rules'
-import { profileStrength } from '@lib/strength'
+import { doneText, profileStrength } from '@lib/strength'
 import { colors, fonts, radius, space } from '../theme'
 import { Avatar, Button, Card, H2, Notice, P, s as kit, tap } from './kit'
 import { go } from './links'
@@ -50,7 +50,7 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
           <ChevronRight size={20} color={colors.muted} />
         </Pressable>
       ))}
-      {done.length > 0 && <Text style={kit.hint}>Done: {done.map((p) => p.label).join(', ')}</Text>}
+      {done.length > 0 && <Text style={kit.hint}>{doneText(done.map((p) => p.label))}</Text>}
     </Card>
   )
 }

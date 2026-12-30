@@ -20,23 +20,23 @@ export function FilterFields({ value: f, onChange, plus }: { value: Filters; onC
     idCheckLive().then(setIdLive)
   }, [])
   const plusChips = (key: PlusFilter, label: string, options: readonly { value: string; label: string }[]) => (
-    <ChipChoice key={key} name={key} legend={label} options={options} selected={f[key]} onChange={(chosen) => set({ [key]: chosen })} multiple />
+    <ChipChoice key={key} name={key} legend={label} options={options} selected={f[key]} onChange={(chosen) => set({ [key]: chosen })} multiple fill />
   )
   return (
     <div className="filter-sheet">
       <FilterSection label="Show me" summary={interestedInText(f.genders)}>
         <InterestedIn legend="I’d like to travel with" value={f.genders} onChange={(genders) => set({ genders })} error={errors.genders} />
+        {idLive && <Flexible label="Only members whose ID is checked" checked={f.verified_only} onChange={(verified_only) => set({ verified_only })} />}
       </FilterSection>
       <FilterSection label="Lives within" summary={distanceLabel(f.max_distance_km)}>
         <DistanceSlider km={f.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
-        {f.max_distance_km !== null && <Flexible label="Show people a bit further away too" checked={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
+        {f.max_distance_km !== null && <Flexible label="Include people just outside this" checked={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
       </FilterSection>
       {/* Travel style filters are free for everyone (round 8 testers, 23 Oct). */}
       <section className="filter-section" aria-labelledby="filter-style-title">
         <div className="filter-section-head">
           <h3 id="filter-style-title">Travel style</h3>
         </div>
-        {idLive && <Flexible label="Only members whose ID is checked" checked={f.verified_only} onChange={(verified_only) => set({ verified_only })} />}
         {STYLE_QUESTIONS.map((q) => plusChips(q.filter, q.label, q.options))}
       </section>
       <section className={plus ? 'filter-plus' : 'filter-plus is-locked'} aria-label={`Holiday preferences, with ${brand.plusName}`}>

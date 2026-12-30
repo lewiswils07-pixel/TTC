@@ -51,7 +51,7 @@ export default function FiltersScreen() {
   const set = (change: Partial<Filters>) => setF({ ...f, ...change })
   const errors = filterErrors(f)
   const chips = (key: PlusFilter, label: string, options: readonly { value: string; label: string }[]) => (
-    <ChipChoice key={key} legend={label} options={options} selected={f[key]} onChange={(chosen) => set({ [key]: chosen })} multiple />
+    <ChipChoice key={key} legend={label} options={options} selected={f[key]} onChange={(chosen) => set({ [key]: chosen })} multiple fill />
   )
 
   async function save() {
@@ -77,7 +77,7 @@ export default function FiltersScreen() {
       </Section>
       <Section label="Lives within" summary={distanceLabel(f.max_distance_km)}>
         <Distance km={f.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
-        {f.max_distance_km !== null && <SwitchRow title="Show people a bit further away too" value={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
+        {f.max_distance_km !== null && <SwitchRow title="Include people just outside this" value={f.distance_flexible} onChange={(distance_flexible) => set({ distance_flexible })} />}
         <Text style={kit.hint}>Members on your trips are shown wherever they live.</Text>
       </Section>
       <Section label="Travel style">{STYLE_QUESTIONS.map((q) => chips(q.filter, q.label, q.options))}</Section>
@@ -157,10 +157,11 @@ function InterestedIn({ value, onChange, error }: { value: readonly Gender[]; on
   )
 }
 
-/** How far away people can be: 1 to 150 miles, or any distance with the switch on. */
+/** How far away people can be: 1 to 150 miles, then "Any distance" at the far end (as the web app's DistanceSlider). */
 function Distance({ km, onChange }: { km: number | null; onChange: (km: number | null) => void }) {
-  const stop = distanceStop(km)
   const last = DISTANCE_MILES.length - 1
+  const any = last + 1
+  const stop = km === null ? any : distanceStop(km)
   return (
     <View style={{ gap: space[1] }}>
       <Text style={kit.fieldLabel}>Maximum distance</Text>
@@ -168,10 +169,10 @@ function Distance({ km, onChange }: { km: number | null; onChange: (km: number |
       <Slider
         style={{ height: 40 }}
         minimumValue={0}
-        maximumValue={last}
+        maximumValue={any}
         step={1}
         value={stop}
-        onValueChange={(i) => onChange(milesToKm(DISTANCE_MILES[i]))}
+        onValueChange={(i) => onChange(i === any ? null : milesToKm(DISTANCE_MILES[i]))}
         minimumTrackTintColor={colors.accent}
         maximumTrackTintColor={colors.line}
         accessibilityLabel="Maximum distance"
@@ -179,9 +180,8 @@ function Distance({ km, onChange }: { km: number | null; onChange: (km: number |
       />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <Text style={kit.hint}>1 mile</Text>
-        <Text style={kit.hint}>{DISTANCE_MILES[last]} miles</Text>
+        <Text style={kit.hint}>Any distance</Text>
       </View>
-      <SwitchRow title="Show people further away too" value={km === null} onChange={(on) => onChange(on ? null : milesToKm(DISTANCE_MILES[stop]))} />
     </View>
   )
 }

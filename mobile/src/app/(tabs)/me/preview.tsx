@@ -34,10 +34,7 @@ export default function CardPreview() {
       <Stack.Screen options={{ title: 'Your card' }} />
       <Page>
         <H1>How others see you</H1>
-        <P muted>
-          This is your card in other members’ suggestions. They also see why we suggest you, such as interests you share or a trip at the same time. Your date of birth, email and exact location are
-          never shown.
-        </P>
+        <P muted>Your card, as other members see it.</P>
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           <View style={{ aspectRatio: 3 / 4, backgroundColor: colors.photoA, alignItems: 'center', justifyContent: 'center' }}>
             {photo ? (
@@ -76,7 +73,7 @@ export default function CardPreview() {
             <CardBack name={name} answers={card.card_answers} />
           </Card>
         )}
-        <P muted>Once you’re connected, they can also see your bio and how you like to travel.</P>
+        <P muted>Connections also see your bio and travel style.</P>
         <Button kind="secondary" title="Edit my profile" onPress={() => go('/onboarding?step=1')} />
       </Page>
     </>
