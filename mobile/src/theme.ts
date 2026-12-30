@@ -10,6 +10,8 @@ export const colors = {
   goldTint: '#F7EBC8',
   photoA: '#EADCC5',
   photoB: '#D6BF9C',
+  /** Secondary button edge you can see (about 3:1 on the page), as on the web app (designers, 26 Dec). */
+  edge: '#9C9186',
 }
 
 /** Font names loaded in src/app/_layout.tsx. On iPhone each weight is its own font. */

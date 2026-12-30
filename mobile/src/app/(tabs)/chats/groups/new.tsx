@@ -18,7 +18,7 @@ import { DateRangePicker } from '../../../../screens/trips/range'
 import { colors, fonts, radius, space } from '../../../../theme'
 import { CityPhoto } from '../../../../ui/cityphoto'
 import { ActionBar, AgeRange, CityPicker, PeoplePicker, Segmented, SwitchRow } from '../../../../ui/forms'
-import { Button, Card, Empty, Field, H1, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
+import { Button, Card, Empty, Field, H1, Loading, Notice, Page, s as kit, tap } from '../../../../ui/kit'
 
 export default function NewGroup() {
   const [people, setPeople] = useState<Connection[] | null>(null)
@@ -113,7 +113,6 @@ function GroupEditor({ people }: { people: Connection[] }) {
       <Stack.Screen options={{ title: 'New group' }} />
       <Page>
         <H1>Start a group</H1>
-        <P muted>Plan a trip or just chat, with up to {rules.groups.maxPeople} people.</P>
         <View style={{ gap: space[2] }}>
           <Text style={kit.fieldLabel}>What’s it for?</Text>
           <Segmented
@@ -124,7 +123,7 @@ function GroupEditor({ people }: { people: Connection[] }) {
             value={kind}
             onChange={setKind}
           />
-          <Text style={kit.hint}>{forTrip ? 'Plan together on a shared board and see everyone’s dates.' : 'Just a group chat. You can make it a trip later.'}</Text>
+          <Text style={kit.hint}>{forTrip ? 'A shared plan and everyone’s dates.' : 'You can make it a trip later.'}</Text>
         </View>
         {forTrip && trips.length > 0 && (
           <View style={{ gap: space[2] }}>
@@ -166,7 +165,7 @@ function GroupEditor({ people }: { people: Connection[] }) {
         <Card style={{ gap: space[5] }}>
           <Field
             label="Group name"
-            hint={`For example, “Lisbon in May” or “Walking friends”. ${MAX_GROUP_NAME - name.length} characters left.`}
+            hint={`${MAX_GROUP_NAME - name.length} characters left.`}
             maxLength={MAX_GROUP_NAME}
             value={name}
             onChangeText={(v) => {
@@ -179,7 +178,6 @@ function GroupEditor({ people }: { people: Connection[] }) {
             <>
               <CityPicker
                 label="Destination"
-                hint="Start typing a town or city, then pick it from the list."
                 value={city}
                 onChange={(c) => {
                   setCity(c)

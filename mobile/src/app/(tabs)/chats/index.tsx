@@ -135,8 +135,8 @@ export default function Chats() {
                     </View>
                     {chat ? (
                       <Button
-                        title="Say hello"
-                        accessibilityLabel={`Say hello to ${c.display_name}`}
+                        title="Message"
+                        accessibilityLabel={`Message ${c.display_name}`}
                         style={{ minHeight: 40, paddingHorizontal: space[4] }}
                         onPress={() => router.push({ pathname: '/chats/[id]', params: { id: String(chat.id) } })}
                       />
