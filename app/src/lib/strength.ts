@@ -21,3 +21,10 @@ export function profileStrength(p: Profile, interestCount: number, hasTrip: bool
   const percent = Math.round((parts.filter((x) => x.done).length / parts.length) * 100)
   return { percent, parts }
 }
+
+/** "Done: add a photo, pick 5 interests and add a trip" for the finished steps, as one easy sentence. */
+export function doneText(labels: string[]): string {
+  const lower = labels.map((l) => l.charAt(0).toLowerCase() + l.slice(1))
+  const list = lower.length > 1 ? `${lower.slice(0, -1).join(', ')} and ${lower[lower.length - 1]}` : (lower[0] ?? '')
+  return `Done: ${list}`
+}

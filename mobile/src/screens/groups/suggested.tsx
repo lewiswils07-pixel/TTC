@@ -1,18 +1,19 @@
 // "Groups for you" (club-run groups for your trips and interests) and, for Sodalis+ members, "Popular right now"
 // (as the web app's SuggestedGroups and PopularGroups). On iPhone there's no upgrade link.
 import { router, type Href } from 'expo-router'
-import { Sparkles } from 'lucide-react-native'
-import { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Pressable, Text, View, type ViewStyle } from 'react-native'
 import { brand } from '@lib/brand'
 import { peek, remember } from '@lib/cache'
 import { messageOf } from '@lib/errors'
+import { groupCount } from '@lib/groupLook'
 import { afterJoining, joinSuggestedGroup, suggestedGroups, SUGGESTED_FREE, type SuggestedGroup } from '@lib/groups'
 import { hasPlus } from '@lib/plan'
 import { popularDestinations, type PopularPlace } from '@lib/trips'
-import { colors, radius, space } from '../../theme'
+import { colors, fonts, radius, space } from '../../theme'
 import { CityPhoto } from '../../ui/cityphoto'
-import { Badge, Button, Card, Label, Notice, P, s as kit } from '../../ui/kit'
+import { GroupArt } from '../../ui/groupart'
+import { Badge, Button, Label, Notice, P, s as kit } from '../../ui/kit'
 import { href } from '../../ui/links'
 
 const PLUS_SHOWN = 6
@@ -49,42 +50,32 @@ export function SuggestedGroups({ joined }: { joined: number }) {
   return (
     <View style={{ gap: space[3] }}>
       <Label>Groups for you</Label>
-      <P muted>Based on your trips and interests. Join in one tap and say hello in the group chat.</P>
+      <P muted>From your trips and interests.</P>
       <Notice text={error} />
-      {shown.map((g) => {
-        const key = `${g.kind}-${g.topic_id}`
-        const count = g.members > 0 ? `${g.members} ${g.members === 1 ? 'member' : 'members'}` : g.fans > 1 ? `${g.fans} members ${g.kind === 'place' ? 'have trips here' : 'like this'} · be the first in the group` : 'Be the first to join'
-        return (
-          <Card key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
-            {g.kind === 'place' ? (
-              <CityPhoto city={g.name.replace(/ travellers$/, '')} country={g.country_code} width={120} code style={{ width: 56, height: 56, borderRadius: radius.md }} />
-            ) : (
-              <View style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.goldTint, alignItems: 'center', justifyContent: 'center' }}>
-                <Sparkles size={22} color={colors.goldInk} />
-              </View>
-            )}
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[kit.p, kit.strong]}>{g.name}</Text>
-              <Text style={kit.hint}>{count}</Text>
-              <Text style={kit.hint}>{g.reason}</Text>
-            </View>
-            <Button
-              kind="secondary"
-              title={busy === key ? 'Joining…' : 'Join'}
+      <View style={tiles}>
+        {shown.map((g) => {
+          const key = `${g.kind}-${g.topic_id}`
+          const place = g.name.replace(/ travellers$/, '')
+          return (
+            <Tile
+              key={key}
+              art={g.kind === 'place' ? <CityPhoto city={place} country={g.country_code} width={400} code style={artStyle} /> : <GroupArt name={g.name} style={artStyle} />}
+              title={g.kind === 'place' ? place : g.name}
+              detail={groupCount(g)}
+              action={busy === key ? 'Joining…' : 'Join'}
+              actionLabel={`Join ${g.name}`}
               disabled={busy === key}
-              accessibilityLabel={`Join ${g.name}`}
-              style={{ minHeight: 40, borderColor: colors.accent }}
               onPress={() => void join(g)}
             />
-          </Card>
-        )
-      })}
+          )
+        })}
+      </View>
       {plus && groups.length > PLUS_SHOWN && <Button kind="link" title={all ? 'Show fewer' : `Show all ${groups.length}`} onPress={() => setAll((a) => !a)} />}
     </View>
   )
 }
 
-const SHOWN = 3
+const SHOWN = 4
 
 /** Sodalis+ members: places members are heading now, each a tap away from starting a trip group there. */
 export function PopularGroups({ canStart }: { canStart: boolean }) {
@@ -102,27 +93,76 @@ export function PopularGroups({ canStart }: { canStart: boolean }) {
         <Label>Popular right now</Label>
         <Badge text={brand.plusName} gold />
       </View>
-      <P muted>Where members are heading now, so you can start a group for one.</P>
-      <Card style={{ padding: 0 }}>
-        {(all ? places : places.slice(0, SHOWN)).map((p, i) => (
-          <View key={p.city_id} style={[{ flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[3] }, i > 0 && { borderTopWidth: 1, borderTopColor: colors.line }]}>
-            <CityPhoto city={p.city} country={p.country_code} width={120} code style={{ width: 48, height: 48, borderRadius: radius.sm }} />
-            <View style={{ flex: 1 }}>
-              <Text style={[kit.p, kit.strong]}>{p.city}</Text>
-              <Text style={kit.hint}>{p.members === 1 ? '1 member has a trip here' : `${p.members} members have trips here`}</Text>
-            </View>
-            {canStart && (
-              <Button
-                kind="secondary"
-                title="Start a group"
-                style={{ minHeight: 40 }}
-                onPress={() => router.push(`/chats/groups/new?city=${encodeURIComponent(JSON.stringify({ id: p.city_id, name: p.city, country_code: p.country_code }))}` as Href)}
-              />
-            )}
-          </View>
+      <P muted>Where members are heading now.</P>
+      <View style={tiles}>
+        {(all ? places : places.slice(0, SHOWN)).map((p) => (
+          <Tile
+            key={p.city_id}
+            art={<CityPhoto city={p.city} country={p.country_code} width={400} code style={artStyle} />}
+            title={p.city}
+            detail={`${p.members} going`}
+            action={canStart ? 'Start a group' : undefined}
+            actionLabel={`Start a group for ${p.city}`}
+            onPress={() => router.push(`/chats/groups/new?city=${encodeURIComponent(JSON.stringify({ id: p.city_id, name: p.city, country_code: p.country_code }))}` as Href)}
+          />
         ))}
-      </Card>
+      </View>
       {places.length > SHOWN && <Button kind="link" title={all ? 'Show fewer' : `Show all ${places.length}`} onPress={() => setAll((a) => !a)} />}
+    </View>
+  )
+}
+
+/** Picture tiles, two to a row (Lewis, 30 Dec: more imagery, even alignment), as the web app's .group-tiles. */
+const tiles: ViewStyle = { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space[3] }
+const artStyle: ViewStyle = { width: '100%', aspectRatio: 4 / 3, borderRadius: 12 }
+
+function Tile({
+  art,
+  title,
+  detail,
+  action,
+  actionLabel,
+  disabled,
+  onPress,
+}: {
+  art: ReactNode
+  title: string
+  detail: string
+  action?: string
+  actionLabel: string
+  disabled?: boolean
+  onPress: () => void
+}) {
+  return (
+    <View style={{ width: '48.5%', gap: 10, padding: 8, paddingBottom: 10, borderRadius: 18, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card }}>
+      {art}
+      <View style={{ gap: 2, minHeight: 40, paddingHorizontal: 4 }}>
+        <Text style={[kit.p, kit.strong, { fontSize: 15 }]} numberOfLines={2}>
+          {title}
+        </Text>
+        <Text style={[kit.hint, { fontSize: 13 }]}>{detail}</Text>
+      </View>
+      {action && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={actionLabel}
+          disabled={disabled}
+          onPress={onPress}
+          style={({ pressed }) => ({
+            minHeight: 38,
+            marginTop: 'auto',
+            borderRadius: radius.pill,
+            borderWidth: 1.5,
+            borderColor: colors.accent,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: pressed ? colors.accentTint : 'transparent',
+            opacity: disabled ? 0.5 : 1,
+          })}
+        >
+          <Text style={{ fontFamily: fonts.bold, fontSize: 15, color: colors.accent }}>{action}</Text>
+        </Pressable>
+      )}
     </View>
   )
 }

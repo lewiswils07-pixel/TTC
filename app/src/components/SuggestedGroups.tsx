@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { Gem, Sparkles } from 'lucide-react'
+import { Gem } from 'lucide-react'
 import { brand } from '../lib/brand'
 import { CityPhoto } from './CityPhoto'
+import { GroupArt } from './GroupArt'
 import { NextIcon } from './Icons'
 import { messageOf } from '../lib/errors'
 import { afterJoining, joinSuggestedGroup, suggestedGroups, SUGGESTED_FREE, type SuggestedGroup } from '../lib/groups'
+import { groupCount } from '../lib/groupLook'
 import { hasPlus, plusLink } from '../lib/plan'
 
 const PLUS_SHOWN = 6
@@ -50,41 +52,27 @@ export function SuggestedGroups({ joined, onJoined }: { joined: number; onJoined
       <h2 className="list-label" id="suggested-groups-title">
         Groups for you
       </h2>
-      <p className="hint list-hint">Based on your trips and interests. Join in one tap and say hello in the group chat.</p>
+      <p className="hint list-hint">From your trips and interests.</p>
       {error && (
         <p className="notice notice-error" role="alert">
           {error}
         </p>
       )}
       {shown.length > 0 && (
-        <ul className="open-group-list">
+        <ul className="group-tiles">
           {shown.map((g) => {
             const key = `${g.kind}-${g.topic_id}`
-            const count =
-              g.members > 0
-                ? `${g.members} ${g.members === 1 ? 'member' : 'members'}`
-                : g.fans > 1
-                  ? `${g.fans} members ${g.kind === 'place' ? 'have trips here' : 'like this'} · be the first in the group`
-                  : 'Be the first to join'
+            const place = g.name.replace(/ travellers$/, '')
             return (
-              <li key={key} className="card open-group suggested-group">
-                <div className="open-group-head">
-                  {g.kind === 'place' ? (
-                    <CityPhoto city={g.name.replace(/ travellers$/, '')} country={g.country_code} width={120} code className="group-tile" />
-                  ) : (
-                    <span className="avatar avatar-md avatar-square avatar-group group-tile" aria-hidden="true">
-                      <Sparkles size={22} strokeWidth={1.8} />
-                    </span>
-                  )}
-                  <span className="open-group-text">
-                    <strong>{g.name}</strong>
-                    <span>{count}</span>
-                    <span className="hint">{g.reason}</span>
-                  </span>
-                  <button type="button" className="btn btn-outline btn-small" disabled={busy === key} onClick={() => join(g)} aria-label={`Join ${g.name}`}>
-                    {busy === key ? 'Joining…' : 'Join'}
-                  </button>
-                </div>
+              <li key={key} className="group-tile-card">
+                {g.kind === 'place' ? <CityPhoto city={place} country={g.country_code} width={400} code className="group-art" /> : <GroupArt name={g.name} className="group-art" />}
+                <span className="group-tile-text">
+                  <strong>{g.kind === 'place' ? place : g.name}</strong>
+                  <span>{groupCount(g)}</span>
+                </span>
+                <button type="button" className="btn btn-outline btn-small btn-block" disabled={busy === key} onClick={() => join(g)} aria-label={`Join ${g.name}`}>
+                  {busy === key ? 'Joining…' : 'Join'}
+                </button>
               </li>
             )
           })}

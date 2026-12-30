@@ -39,10 +39,7 @@ export function CardPreview() {
       <h1 ref={heading} tabIndex={-1}>
         How others see you
       </h1>
-      <p className="lede">
-        This is your card in other members’ suggestions. They also see why we suggest you, such as interests you share or a trip at the same time. Your date of birth, email and exact location are
-        never shown.
-      </p>
+      <p className="lede">Your card, as other members see it.</p>
       <article className="card person-feed-card preview-card" aria-label="Your card">
         <div className="feed-photo">
           {photo ? (
@@ -97,7 +94,7 @@ export function CardPreview() {
           <CardBack name={name} answers={card.card_answers} />
         </section>
       )}
-      <p className="hint">Once you’re connected, they can also see your bio and how you like to travel.</p>
+      <p className="hint">Connections also see your bio and travel style.</p>
       <Link className="btn btn-secondary btn-block" to="/onboarding?step=1">
         Edit my profile
       </Link>

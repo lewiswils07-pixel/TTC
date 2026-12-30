@@ -232,7 +232,7 @@ export type Walking = (typeof WALKING)[number]['value']
 
 // The distance slider (Lewis, 11 Oct, like Hinge): a mile at a time up to 50,
 // then 5 at a time up to 100, then 10 at a time up to 150. Further than that
-// is the "Show people further away too" box, saved as no limit.
+// is "Any distance" at the far end of the slider, saved as no limit.
 const steps = (from: number, to: number, by: number) => Array.from({ length: (to - from) / by + 1 }, (_, i) => from + i * by)
 export const DISTANCE_MILES: readonly number[] = [...steps(1, 50, 1), ...steps(55, 100, 5), ...steps(110, 150, 10)]
 const KM_PER_MILE = 1.609344
@@ -295,3 +295,6 @@ export function ageFromDate(date: string, now = new Date()): number {
 }
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** Filter chips to a row when they fill it (Lewis, 30 Dec): 2 for 2 or 4 answers, otherwise up to 3. */
+export const fillColumns = (n: number) => (n === 2 || n === 4 ? 2 : Math.min(n, 3))

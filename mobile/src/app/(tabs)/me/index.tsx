@@ -134,7 +134,7 @@ function VerifyRow({ userId }: { userId: string }) {
     <Card style={{ padding: 0 }}>
       <Row
         title={verified ? 'You’re verified' : 'Get verified'}
-        detail={verified ? 'Members see the Verified badge on your card.' : 'Add a Verified badge with your passport or driving licence.'}
+        detail={verified ? 'Members see the badge on your card.' : 'Passport or driving licence.'}
         icon={<BadgeCheck size={22} color={verified ? colors.goldInk : colors.accent} />}
         onPress={() => go('/verify-id')}
         last
@@ -214,16 +214,18 @@ function ProfileDetails({ data }: { data: MyProfile }) {
         )}
       </Section>
       <Section title="How I travel" edit={() => go(stepLink('travel'))}>
-        {style.length ? (
-          style.map((r) => (
-            <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[3] }}>
-              <Text style={kit.hint}>{r.label}</Text>
-              <Text style={[kit.p, { flexShrink: 1, textAlign: 'right' }]}>{r.value}</Text>
-            </View>
-          ))
-        ) : (
-          <P muted>Say how you like to travel, so the right people find you.</P>
-        )}
+        {!style.length && <P muted>Add your budget, pace and planning style.</P>}
+        {style.map((r) => (
+          <View key={r.label} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[3] }}>
+            <Text style={kit.hint}>{r.label}</Text>
+            <Text style={[kit.p, { flexShrink: 1, textAlign: 'right' }]}>{r.value}</Text>
+          </View>
+        ))}
+        {/* Who they'd like to travel with sits in the same list, so it isn't a card of its own (Lewis, 30 Dec). */}
+        <Pressable accessibilityRole="link" onPress={() => router.push('/filters')} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[3] }}>
+          <Text style={kit.hint}>Travelling with</Text>
+          <Text style={[kit.p, { flexShrink: 1, textAlign: 'right', color: colors.accent }]}>{who === 'Everyone' ? 'Anyone' : who}</Text>
+        </Pressable>
       </Section>
       {data.more && Object.keys(data.more.holiday_prefs).length > 0 && (
         <Section title="Holiday preferences" edit={() => go(stepLink('travel'))}>
@@ -235,10 +237,6 @@ function ProfileDetails({ data }: { data: MyProfile }) {
           <CardBack name={profile.display_name ?? ''} answers={data.card.card_answers} mine />
         </Section>
       )}
-      <Section title="Travel companions" edit={() => router.push('/filters')}>
-        <P>{who === 'Everyone' ? 'Anyone' : who}, any age</P>
-        <P muted>Who you see on Trips. Change it any time in Filters.</P>
-      </Section>
     </>
   )
 }

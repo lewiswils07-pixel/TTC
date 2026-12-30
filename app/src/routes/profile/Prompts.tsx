@@ -6,7 +6,7 @@ import { dismissNotice, iAmAdmin, myNotices, type Notice } from '../../lib/admin
 import { answerMeet, meetPrompts, type MeetPrompt } from '../../lib/meet'
 import { Avatar } from '../../components/Avatar'
 import type { Card } from '../../lib/card'
-import { profileStrength } from '../../lib/strength'
+import { doneText, profileStrength } from '../../lib/strength'
 import { answerNps, npsDue } from '../../lib/kpis'
 import { messageOf } from '../../lib/errors'
 import { brand } from '../../lib/brand'
@@ -49,10 +49,7 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
             <span className="strength-tick" aria-hidden="true">
               <Check size={16} strokeWidth={3} />
             </span>
-            <span>
-              <span className="visually-hidden">Done: </span>
-              {done.map((p) => p.label).join(', ')}
-            </span>
+            <span>{doneText(done.map((p) => p.label))}</span>
           </li>
         )}
       </ul>

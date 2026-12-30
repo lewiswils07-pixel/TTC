@@ -97,7 +97,7 @@ export default function Groups() {
         )}
         <Label>Your groups</Label>
         {joined.length === 0 ? (
-          <Empty title="No groups yet" text="Join one of the groups for you below, or start your own and invite people you’re connected with." />
+          <Empty title="No groups yet" text="Join one below, or start your own." />
         ) : (
           <Card style={{ padding: 0 }}>
             {joined.map((g, i) => {

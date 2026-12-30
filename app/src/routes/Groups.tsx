@@ -119,12 +119,7 @@ export function Groups() {
 
       <h2 className="list-label">Your groups</h2>
       {joined.length === 0 ? (
-        <EmptyState
-          icon={<UsersRound size={18} strokeWidth={2} />}
-          compact
-          title="No groups yet"
-          text="Join one of the groups for you below, or start your own and invite people you’re connected with."
-        />
+        <EmptyState icon={<UsersRound size={18} strokeWidth={2} />} compact title="No groups yet" text="Join one below, or start your own." />
       ) : (
         <ul className="chat-list">
           {joined.map((g) => {

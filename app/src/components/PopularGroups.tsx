@@ -6,7 +6,7 @@ import { peek, remember } from '../lib/cache'
 import { hasPlus, plusLink } from '../lib/plan'
 import { popularDestinations, type PopularPlace } from '../lib/trips'
 
-const SHOWN = 3
+const SHOWN = 4
 
 /** Sodalis+ on Groups: places members are heading right now, each a tap away from starting a trip group there (Lewis, 11 Oct). */
 export function PopularGroups({ canStart }: { canStart: boolean }) {
@@ -29,18 +29,23 @@ export function PopularGroups({ canStart }: { canStart: boolean }) {
         </h2>
         <span className="tag tag-plus-dark">{brand.plusName}</span>
       </div>
-      <p className="hint list-hint">Where members are heading now, so you can start a group for one. {!plus && <Link to={plusLink('groups')}>Comes with {brand.plusName}</Link>}</p>
+      <p className="hint list-hint">Where members are heading now. {!plus && <Link to={plusLink('groups')}>Comes with {brand.plusName}</Link>}</p>
       {plus && (
-        <ul className="chat-list">
+        <ul className="group-tiles">
           {(all ? places : places.slice(0, SHOWN)).map((p) => (
-            <li key={p.city_id} className="chat-row popular-group">
-              <CityPhoto city={p.city} country={p.country_code} width={120} code className="group-tile" />
-              <span className="chat-row-text">
+            <li key={p.city_id} className="group-tile-card">
+              <CityPhoto city={p.city} country={p.country_code} width={400} code className="group-art" />
+              <span className="group-tile-text">
                 <strong>{p.city}</strong>
-                <span className="hint">{p.members === 1 ? '1 member has a trip here' : `${p.members} members have trips here`}</span>
+                <span>{p.members} going</span>
               </span>
               {canStart && (
-                <Link className="btn btn-secondary btn-small" to="/groups/new" state={{ city: { id: p.city_id, name: p.city, country_code: p.country_code } }}>
+                <Link
+                  className="btn btn-outline btn-small btn-block"
+                  to="/groups/new"
+                  state={{ city: { id: p.city_id, name: p.city, country_code: p.country_code } }}
+                  aria-label={`Start a group for ${p.city}`}
+                >
                   Start a group
                 </Link>
               )}
