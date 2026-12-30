@@ -121,10 +121,10 @@ p { margin: 0 0 1em; }
 .going { background: var(--accent); color: #fff; }
 .going h2 { color: var(--brand-gold); }
 .going-lead { color: rgb(255 255 255 / 88%); font-size: 1.125rem; max-width: 36em; }
-.dests { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.dests li { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--accent-deep); }
+.dests { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.dests li { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--accent-deep); }
 .dests img { width: 100%; height: 100%; object-fit: cover; }
-.dests span { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 14px; background: linear-gradient(transparent, rgb(0 0 0 / 60%)); font: 500 1.375rem/1.2 var(--serif); color: #fff; }
+.dests span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 10px; background: linear-gradient(transparent, rgb(0 0 0 / 60%)); font: 500 1.25rem/1.2 var(--serif); color: #fff; }
 
 /* How it works: the steps sit on a curved flight path drawn by route.js. */
 .route-wrap { position: relative; margin-top: 16px; padding-top: 56px; --gap: 32px; }
@@ -189,6 +189,7 @@ p { margin: 0 0 1em; }
   .hero { padding-top: 32px; }
   .hero-art { max-width: 460px; }
   .dests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dests li:last-child { grid-column: span 2; aspect-ratio: 2 / 1; }
   .route-wrap { padding-top: 0; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; text-align: left; }
   .steps li { padding-left: 72px; min-height: 44px; }
