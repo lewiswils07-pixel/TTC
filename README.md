@@ -5,6 +5,7 @@ Travelling friend discovery: find ID-checked adults going where and when you are
 | Folder | What it is |
 |---|---|
 | `app/` | The members web app (React + Supabase). Deploys to Cloudflare Pages from `main`. See `app/README.md`. |
+| `website/` | The public website (one page + waiting list) for sodaliscollective.com. See `website/README.md`. |
 | `supabase/` | Database changes, tests and seed data. |
 | `docs/` | Product spec and notes. |
 
