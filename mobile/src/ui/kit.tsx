@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native'
 import { usePhotoUrl } from '@lib/photo'
 import { colors, fonts, radius, shadow, space } from '../theme'
+import { Monogram } from './logo'
 
 /** A light tap the member can feel. */
 export const tap = () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined)
@@ -15,6 +16,49 @@ export function H1({ children, style }: { children: ReactNode; style?: StyleProp
     <Text accessibilityRole="header" style={[s.h1, style]}>
       {children}
     </Text>
+  )
+}
+
+/** The page's own title, as on the web app ("Chats", "Your profile"), for tab screens without a top bar. */
+export function PageTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[3], marginTop: space[2] }}>
+      <H1>{children}</H1>
+      {right}
+    </View>
+  )
+}
+
+/** Two or three page-level tabs at the top of a screen, like the web app's SubNav ("Connections", "Groups", "Requests"). */
+export function SubNav<T extends string>({ items, current, onPick }: { items: { key: T; label: string; count?: number }[]; current: T; onPick: (key: T) => void }) {
+  return (
+    <View accessibilityRole="tablist" style={s.subnav}>
+      {items.map((item) => {
+        const on = item.key === current
+        return (
+          <Pressable
+            key={item.key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            onPress={() => {
+              if (on) return
+              tap()
+              onPick(item.key)
+            }}
+            style={[s.subnavItem, on && s.subnavOn]}
+          >
+            <Text style={[s.subnavText, on && { color: colors.accent }]} numberOfLines={1}>
+              {item.label}
+            </Text>
+            {!!item.count && (
+              <View style={s.subnavCount}>
+                <Text style={{ fontFamily: fonts.bold, fontSize: 12, color: colors.onAccent }}>{item.count > 9 ? '9+' : item.count}</Text>
+              </View>
+            )}
+          </Pressable>
+        )
+      })}
+    </View>
   )
 }
 
@@ -49,7 +93,8 @@ export function Strong({ children, style }: { children: ReactNode; style?: Style
 
 type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   title: string
-  kind?: 'primary' | 'secondary' | 'link' | 'danger'
+  /** link is underlined, as in a sentence; plain is a bold burgundy action with no line, like "See all" or "+ Add a trip". */
+  kind?: 'primary' | 'secondary' | 'link' | 'plain' | 'danger'
   busy?: boolean
   icon?: ReactNode
   style?: StyleProp<ViewStyle>
@@ -69,7 +114,7 @@ export function Button({ title, kind = 'primary', busy, disabled, icon, style, f
         onPress?.(e)
       }}
       style={({ pressed }) => [
-        kind === 'link' ? s.link : [s.btn, kind === 'primary' ? s.primary : kind === 'danger' ? s.danger : s.secondary],
+        kind === 'link' || kind === 'plain' ? s.link : [s.btn, kind === 'primary' ? s.primary : kind === 'danger' ? s.danger : s.secondary],
         flex && { flex: 1 },
         pressed && { opacity: 0.75 },
         off && { opacity: 0.5 },
@@ -77,8 +122,14 @@ export function Button({ title, kind = 'primary', busy, disabled, icon, style, f
       ]}
       {...rest}
     >
-      {busy && kind !== 'link' ? <ActivityIndicator color={kind === 'primary' ? colors.onAccent : colors.ink} /> : icon}
-      <Text style={kind === 'link' ? s.linkText : [s.btnText, { color: kind === 'primary' ? colors.onAccent : kind === 'danger' ? colors.danger : colors.ink }]}>{title}</Text>
+      {busy && kind !== 'link' && kind !== 'plain' ? <ActivityIndicator color={kind === 'primary' ? colors.onAccent : colors.ink} /> : icon}
+      <Text
+        style={
+          kind === 'link' ? s.linkText : kind === 'plain' ? [s.linkText, s.plainText] : [s.btnText, { color: kind === 'primary' ? colors.onAccent : kind === 'danger' ? colors.danger : colors.ink }]
+        }
+      >
+        {title}
+      </Text>
     </Pressable>
   )
 }
@@ -176,33 +227,41 @@ export function Row({ title, detail, icon, onPress, danger, last }: { title: str
   )
 }
 
-export function Empty({ title, text, children }: { title: string; text: string; children?: ReactNode }) {
+/** Nothing here yet: the SC monogram in a circle, a title, one line and what to do next, as the web app's EmptyState. */
+export function Empty({ title, text, icon, children }: { title: string; text: string; icon?: ReactNode; children?: ReactNode }) {
   return (
-    <Card style={{ alignItems: 'center', gap: space[3], paddingVertical: space[6] }}>
-      <H2 style={{ textAlign: 'center', fontSize: 22 }}>{title}</H2>
+    <View style={{ alignItems: 'center', gap: space[3], paddingVertical: space[4] }}>
+      <View style={s.emptyArt}>
+        <Monogram size={64} />
+        {icon && <View style={s.emptyBadge}>{icon}</View>}
+      </View>
+      <H2 style={{ textAlign: 'center', fontSize: 26, lineHeight: 30 }}>{title}</H2>
       <P muted style={{ textAlign: 'center' }}>
         {text}
       </P>
-      {children}
-    </Card>
+      {children && <View style={{ alignSelf: 'stretch', gap: space[3], marginTop: space[1] }}>{children}</View>}
+    </View>
   )
 }
 
 export const s = StyleSheet.create({
   h1: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 34, color: colors.ink, letterSpacing: -0.3 },
   h2: { fontFamily: fonts.serif, fontSize: 24, lineHeight: 28, color: colors.ink },
-  label: { fontFamily: fonts.bold, fontSize: 14, color: colors.muted, marginTop: space[4], marginBottom: -space[1], marginLeft: space[1] },
-  p: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.ink },
+  // Small capitals over a list, like the web app's .list-label ("YOUR ACCOUNT").
+  label: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase', color: colors.inkSoft, marginTop: space[4], marginBottom: -space[1], marginLeft: space[1] },
+  p: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.ink },
   strong: { fontFamily: fonts.bold, color: colors.ink },
   muted: { color: colors.muted },
-  hint: { fontFamily: fonts.body, fontSize: 15, lineHeight: 20, color: colors.muted },
+  hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.muted },
   btn: { minHeight: 52, borderRadius: radius.md, paddingHorizontal: space[5], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[2], borderWidth: 1 },
   primary: { backgroundColor: colors.accent, borderColor: colors.accent, shadowColor: colors.accentDeep, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } },
   secondary: { backgroundColor: 'transparent', borderColor: colors.line },
   danger: { backgroundColor: 'transparent', borderColor: colors.danger },
-  btnText: { fontFamily: fonts.semibold, fontSize: 17 },
-  link: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[2] },
-  linkText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.accent, textDecorationLine: 'underline' },
+  btnText: { fontFamily: fonts.semibold, fontSize: 16 },
+  // A link with an icon keeps the icon beside the words ("+ Add a trip"), not above them.
+  link: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingHorizontal: space[2] },
+  linkText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.accent, textDecorationLine: 'underline' },
+  plainText: { fontFamily: fonts.bold, textDecorationLine: 'none' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space[4], borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, ...shadow },
   page: { flex: 1, backgroundColor: colors.paper },
   pageInner: { padding: space[4], paddingBottom: space[7] * 2, gap: space[4] },
@@ -229,6 +288,35 @@ export const s = StyleSheet.create({
   badgeText: { fontFamily: fonts.bold, fontSize: 14, color: colors.inkSoft },
   row: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingVertical: 14, paddingHorizontal: space[4], minHeight: 52 },
   rowLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
-  rowTitle: { fontFamily: fonts.medium, fontSize: 17, color: colors.ink },
+  rowTitle: { fontFamily: fonts.semibold, fontSize: 16, color: colors.ink },
   chevron: { fontSize: 24, color: colors.muted, marginTop: -2 },
+  emptyArt: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyBadge: {
+    position: 'absolute',
+    right: 4,
+    bottom: 4,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: colors.gold,
+    borderWidth: 2,
+    borderColor: colors.paper,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  subnav: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: radius.md, backgroundColor: colors.paperTint },
+  subnavItem: { flex: 1, minHeight: 40, borderRadius: radius.md - 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 6 },
+  subnavOn: { backgroundColor: colors.card, shadowColor: '#241F1E', shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  subnavText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.inkSoft },
+  subnavCount: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
 })

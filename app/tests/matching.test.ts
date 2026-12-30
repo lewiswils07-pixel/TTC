@@ -24,6 +24,7 @@ describe('why we suggested someone', () => {
     expect(listLabels(['Museums'])).toBe('Museums')
     expect(listLabels(['Museums', 'Theatre'])).toBe('Museums and Theatre')
     expect(listLabels(['Museums', 'Theatre', 'Wine', 'Golf'])).toBe('Museums, Theatre and 2 more')
+    expect(listLabels(['street food', 'golf', 'skiing'], 4)).toBe('street food, golf and skiing')
   })
   it('says when you overlap', () => {
     expect(reasons(base, 'Lisbon')).toEqual(['Both into Museums, Theatre and 2 more', expect.stringMatching(/^There at the same time: 16\s?–\s?20 Nov 2026$/)])

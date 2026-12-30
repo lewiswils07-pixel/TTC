@@ -1,6 +1,6 @@
 // The cards at the top of Me: "Finish your profile", notes from the team, "Did you meet?" and "Would you recommend us?".
 // Same wording and saving as the web app's routes/profile/Prompts.tsx.
-import { ChevronRight } from 'lucide-react-native'
+import { Check, ChevronRight } from 'lucide-react-native'
 import { useEffect, useState } from 'react'
 import { Pressable, Text, TextInput, View } from 'react-native'
 import { dismissNotice, myNotices, type Notice as TeamNotice } from '@lib/admin'
@@ -24,18 +24,22 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
   const done = parts.filter((p) => p.done)
   if (!todo.length) return null
   return (
-    <Card style={{ gap: space[3] }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <H2>Finish your profile</H2>
-        <Text style={[kit.hint, { fontFamily: fonts.semibold }]}>
+    <Card style={{ gap: space[2] }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space[3] }}>
+        <H2 style={{ fontSize: 22 }}>Finish your profile</H2>
+        <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: colors.goldInk }}>
           {done.length} of {parts.length} done
         </Text>
       </View>
-      <P muted>A fuller profile helps members feel they already know you.</P>
-      <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.paperTint, overflow: 'hidden' }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
-        <View style={{ width: `${percent}%`, height: '100%', backgroundColor: colors.accent }} />
+      {/* No sentence under the title, and a gold bar, as on the web app (Lewis, 30 Dec). */}
+      <View
+        style={{ height: 8, borderRadius: 4, backgroundColor: colors.line, overflow: 'hidden', marginBottom: space[1] }}
+        accessibilityRole="progressbar"
+        accessibilityValue={{ min: 0, max: 100, now: percent }}
+      >
+        <View style={{ width: `${percent}%`, height: '100%', borderRadius: 4, backgroundColor: colors.gold }} />
       </View>
-      {todo.map((p) => (
+      {todo.map((p, i) => (
         <Pressable
           key={p.label}
           accessibilityRole="button"
@@ -43,14 +47,24 @@ export function Strength({ profile, interestCount, hasTrip, card }: { profile: P
             tap()
             go(p.to)
           }}
-          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: 44 }, pressed && { opacity: 0.6 }]}
+          style={({ pressed }) => [
+            { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: 50, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: colors.line },
+            pressed && { opacity: 0.6 },
+          ]}
         >
-          <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.line }} />
-          <Text style={[kit.p, { flex: 1 }]}>{p.label}</Text>
+          <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.muted }} />
+          <Text style={[kit.p, { flex: 1, fontFamily: fonts.medium }]}>{p.label}</Text>
           <ChevronRight size={20} color={colors.muted} />
         </Pressable>
       ))}
-      {done.length > 0 && <Text style={kit.hint}>{doneText(done.map((p) => p.label))}</Text>}
+      {done.length > 0 && (
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: space[3], paddingTop: space[3], borderTopWidth: 1, borderTopColor: colors.line }}>
+          <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: colors.success, alignItems: 'center', justifyContent: 'center' }}>
+            <Check size={15} color="#FFF" strokeWidth={3} />
+          </View>
+          <Text style={[kit.p, { flex: 1, color: colors.inkSoft }]}>{doneText(done.map((p) => p.label))}</Text>
+        </View>
+      )}
     </Card>
   )
 }

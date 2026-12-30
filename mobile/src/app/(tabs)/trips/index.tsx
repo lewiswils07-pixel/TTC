@@ -1,13 +1,14 @@
 // Trips: your trips along the top, then the people going your way one at a time, with Connect or Not now.
 // The iPhone version of the web app's Who's going (../app/src/routes/ForYou.tsx), using the same data code.
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router'
-import { Ellipsis, Plane, Plus, Sparkles } from 'lucide-react-native'
+import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router'
+import { ChevronRight, Ellipsis, Plane, Plus, SlidersHorizontal, Sparkles, UsersRound } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native'
 import { peek, remember } from '@lib/cache'
 import { sendRequest } from '@lib/connections'
 import { monthName, shortDates } from '@lib/dates'
 import { messageOf } from '@lib/errors'
+import { groupsICanStart, myGroups, type Group } from '@lib/groups'
 import { clearNotNow, forgetNotNow, loadFeed, NOT_NOW_DAYS, notNowIds, saveNotNow, sameTime, skipMember, skippedCount, unskipAll, unskipMember, type FeedPerson } from '@lib/feed'
 import { fitWords } from '@lib/matching'
 import { loadExtras, type MemberExtras } from '@lib/member'
@@ -19,6 +20,7 @@ import { useSession } from '@lib/session-context'
 import { listMyTrips, type Trip } from '@lib/trips'
 import { useMyProfile } from '@lib/useMyProfile'
 import { Button, Card, Empty, Field, H2, Loading, Notice, P, s as kit, tap } from '../../../ui/kit'
+import { CityPhoto } from '../../../ui/cityphoto'
 import { Logo } from '../../../ui/logo'
 import { PersonHead, WhatYouShare } from '../../../ui/person'
 import { onBlocked, safetyMenu } from '../../../ui/safety'
@@ -129,7 +131,6 @@ export default function WhosGoing() {
 
   return (
     <>
-      <Stack.Screen options={{ headerTitle: () => <Logo height={30} />, headerRight: () => <Button kind="link" title="Filters" onPress={() => go('/filters')} /> }} />
       <ScrollView
         style={kit.page}
         contentContainerStyle={kit.pageInner}
@@ -145,6 +146,34 @@ export default function WhosGoing() {
           />
         }
       >
+        {/* The logo and Filters along the top, as on the web app (Lewis, 30 Dec: the same on both). */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Logo height={40} />
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              tap()
+              go('/filters')
+            }}
+            style={({ pressed }) => [
+              {
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                height: 44,
+                paddingHorizontal: space[4],
+                borderRadius: radius.md,
+                borderWidth: 1,
+                borderColor: colors.line,
+                backgroundColor: colors.card,
+              },
+              pressed && { opacity: 0.7 },
+            ]}
+          >
+            <SlidersHorizontal size={18} color={colors.ink} />
+            <Text style={{ fontFamily: fonts.semibold, fontSize: 16, color: colors.ink }}>Filters</Text>
+          </Pressable>
+        </View>
         {status && (
           <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: space[3], backgroundColor: colors.ink, borderRadius: radius.md, padding: space[3] }}>
             <Text style={[kit.p, { color: '#FFF', flex: 1, fontSize: 15 }]}>{status.text}</Text>
@@ -163,8 +192,8 @@ export default function WhosGoing() {
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <H2>Your trips</H2>
               <View style={{ flexDirection: 'row' }}>
-                {myTrips.length > 0 && <Button kind="link" title="See all" onPress={() => router.push('/trips/mine')} />}
-                <Button kind="link" title="Add a trip" icon={<Plus size={16} color={colors.accent} />} onPress={() => go('/trips/new')} />
+                {myTrips.length > 0 && <Button kind="plain" title="See all" onPress={() => router.push('/trips/mine')} />}
+                <Button kind="plain" title="Add a trip" icon={<Plus size={17} color={colors.accent} strokeWidth={2.4} />} onPress={() => go('/trips/new')} />
               </View>
             </View>
             {trips.length > 0 ? (
@@ -188,38 +217,53 @@ export default function WhosGoing() {
                         tap()
                         setOnly(current ? null : g.city)
                       }}
-                      style={{
-                        minWidth: 150,
-                        borderRadius: radius.md,
-                        padding: space[3],
-                        gap: 2,
-                        borderWidth: 1.5,
-                        borderColor: current ? colors.accent : colors.line,
-                        backgroundColor: current ? colors.accentTint : colors.card,
-                      }}
+                      style={({ pressed }) => [
+                        {
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          gap: space[3],
+                          padding: space[2],
+                          paddingRight: space[4],
+                          borderRadius: radius.md,
+                          borderWidth: current ? 2 : 1,
+                          borderColor: current ? colors.accent : colors.line,
+                          backgroundColor: colors.card,
+                        },
+                        pressed && { transform: [{ scale: 0.98 }] },
+                      ]}
                     >
-                      <Text style={{ fontFamily: fonts.serif, fontSize: 20, color: colors.ink }}>{g.city}</Text>
-                      <Text style={kit.hint}>
-                        {mine ? shortDates(mine.start_date, mine.end_date) : monthName(g.people[0].trips.find((t) => placeOf(t) === g.city)!.start)}
-                        {band ? ` · ${band}` : ''}
-                      </Text>
+                      <CityPhoto city={g.city} width={120} code style={{ width: 56, height: 56, borderRadius: 10, backgroundColor: colors.accentDeep }} />
+                      <View style={{ gap: 2 }}>
+                        <Text style={{ fontFamily: fonts.semibold, fontSize: 16, color: colors.ink }}>{g.city}</Text>
+                        <Text style={kit.hint}>
+                          {mine ? shortDates(mine.start_date, mine.end_date) : monthName(g.people[0].trips.find((t) => placeOf(t) === g.city)!.start)}
+                          {band ? ` · ${band}` : ''}
+                        </Text>
+                      </View>
                     </Pressable>
                   )
                 })}
               </ScrollView>
             ) : (
-              <Card>
-                <Pressable accessibilityRole="button" onPress={() => go('/trips/new')} style={{ gap: 4 }}>
-                  <Text style={kit.strong}>Where are you off to next?</Text>
-                  <P muted>Add a trip to see who’s going when you are.</P>
+              <Card style={{ padding: 0 }}>
+                <Pressable accessibilityRole="button" onPress={() => go('/trips/new')} style={{ flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[4] }}>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[kit.p, kit.strong]}>Where are you off to next?</Text>
+                    <Text style={kit.hint}>Add a trip to see who’s going when you are.</Text>
+                  </View>
+                  <ChevronRight size={20} color={colors.muted} />
                 </Pressable>
               </Card>
             )}
 
-            <View style={{ gap: 2, marginTop: space[2] }}>
-              <H2>{only ? `Going to ${only}` : trips.length ? 'Going your way' : 'People like you'}</H2>
-              <P muted>{only ? 'Members there around your dates.' : trips.length ? 'Members on your trips, and others who travel like you.' : 'Members who travel the way you do.'}</P>
-              {deck.length > 0 && <Text style={[kit.hint, { fontFamily: fonts.semibold }]}>{deck.length === 1 ? 'Last one for now' : `${deck.length} people to meet`}</Text>}
+            {/* The heading and how many there are on one line, without a sentence under it (as on the web app). */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[3], marginTop: space[2] }}>
+              <H2 style={{ flexShrink: 1 }}>{only ? `Going to ${only}` : trips.length ? 'Going your way' : 'People like you'}</H2>
+              {deck.length > 0 && (
+                <View style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.paperTint }}>
+                  <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: colors.inkSoft }}>{deck.length === 1 ? 'Last one for now' : `${deck.length} people to meet`}</Text>
+                </View>
+              )}
             </View>
 
             {person && (
@@ -256,10 +300,73 @@ export default function WhosGoing() {
               </Empty>
             )}
             {requests.left <= 3 && <P muted>{requestsLeftText(requests)}</P>}
+            {/* Sodalis+ only on iPhone (no locked teasers there). */}
+            {trips.length > 0 && requests.plus && <Button kind="link" title="See the exact days you overlap" onPress={() => router.push('/trips/same-time')} />}
+            <TravelGroups />
           </>
         )}
       </ScrollView>
     </>
+  )
+}
+
+/** Your travel groups under the people, with a way to the rest (as the web app's Trips page). */
+function TravelGroups() {
+  const [groups, setGroups] = useState<Group[] | null>(() => peek<Group[]>('groups') ?? null)
+  const [canStart, setCanStart] = useState(() => peek<number>('canStart') ?? 0)
+  useFocusEffect(
+    useCallback(() => {
+      remember(
+        'groups',
+        myGroups().then((g) => g ?? []),
+      ).then(setGroups, () => setGroups([]))
+      remember(
+        'canStart',
+        groupsICanStart().catch(() => 0),
+      ).then(setCanStart, () => undefined)
+    }, []),
+  )
+  const mine = (groups ?? []).filter((g) => g.my_status === 'joined' && !g.is_pair).slice(0, 3)
+  return (
+    <View style={{ gap: space[3], marginTop: space[4] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[3] }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <H2>Travel groups</H2>
+          <P muted>{mine.length ? 'The groups you’re in.' : canStart > 0 ? 'Plan a trip with a few members, or join an open group.' : 'Join an open group going your way.'}</P>
+        </View>
+        <Button kind="plain" title="See all" onPress={() => go('/groups')} />
+      </View>
+      {mine.length > 0 && (
+        <Card style={{ padding: 0 }}>
+          {mine.map((g, i) => (
+            <Pressable
+              key={g.id}
+              accessibilityRole="button"
+              onPress={() => {
+                tap()
+                router.push(`/chats/groups/${g.id}` as Href)
+              }}
+              style={({ pressed }) => [kit.row, i < mine.length - 1 && kit.rowLine, pressed && { backgroundColor: colors.paperTint }]}
+            >
+              <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: colors.accentTint, alignItems: 'center', justifyContent: 'center' }}>
+                <UsersRound size={22} color={colors.accent} />
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={kit.rowTitle} numberOfLines={1}>
+                  {g.name}
+                </Text>
+                <Text style={kit.hint} numberOfLines={1}>
+                  {[g.start_date && g.end_date ? shortDates(g.start_date, g.end_date) : g.city, g.members === 1 ? '1 member' : `${g.members} members`].filter(Boolean).join(' · ')}
+                </Text>
+              </View>
+              <View style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.line }}>
+                <Text style={{ fontFamily: fonts.semibold, fontSize: 14, color: colors.ink }}>View</Text>
+              </View>
+            </Pressable>
+          ))}
+        </Card>
+      )}
+    </View>
   )
 }
 
@@ -294,8 +401,8 @@ function PersonCard(props: CardProps) {
   return (
     <Card style={{ padding: 0, overflow: 'hidden' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[3], backgroundColor: colors.accentTint, paddingVertical: 14, paddingLeft: space[4], paddingRight: space[2] }}>
-        <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' }}>
-          {trip ? <Plane size={19} color={colors.accent} /> : <Sparkles size={19} color={colors.accent} />}
+        <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
+          {trip ? <Plane size={19} color={colors.onAccent} /> : <Sparkles size={19} color={colors.onAccent} />}
         </View>
         <View style={{ flex: 1 }}>
           <Text style={kit.strong}>{banner.title}</Text>
