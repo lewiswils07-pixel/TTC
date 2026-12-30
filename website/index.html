@@ -23,7 +23,7 @@
     <div class="wrap">
       <div class="top-row">
         <a href="/" class="brand" aria-label="Sodalis Collective home"><img src="/img/logo.svg" alt="Sodalis Collective" width="120" height="58"></a>
-        <a href="#join" class="btn btn-small">Join the waiting list</a>
+        <a href="#join" class="btn btn-small">Coming soon</a>
       </div>
     </div>
   </header>
@@ -107,32 +107,12 @@
       </div>
     </section>
 
+    <!-- The waiting list is switched off for now (no form, so nothing is collected).
+         To switch it back on, restore the form from git history (PR 67's version of this section). -->
     <section class="section join" id="join" aria-labelledby="join-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="join-title">Be the first to know when we open</h2>
-          <p>Add your details and we'll email you when we open.</p>
-        </div>
-        <div>
-        <form class="join-form" novalidate>
-          <label>First name
-            <input name="first_name" autocomplete="given-name" maxlength="80" required>
-          </label>
-          <label>Email
-            <input name="email" type="email" autocomplete="email" maxlength="254" required>
-          </label>
-          <label class="trap" aria-hidden="true">Leave this empty
-            <input name="website" tabindex="-1" autocomplete="off">
-          </label>
-          <button type="submit" class="btn">Join the waiting list</button>
-          <p class="form-error" role="alert" hidden></p>
-          <p class="fine">We'll only email you about Sodalis. You can unsubscribe at any time.</p>
-        </form>
-        <div class="success" role="status" hidden>
-          <h3>That's it, you're on the list.</h3>
-          <p>We'll email you when Sodalis is live.</p>
-        </div>
-        </div>
+      <div class="wrap">
+        <h2 id="join-title">Our waiting list opens soon</h2>
+        <p>We're nearly ready. Check back in a few days to add your name.</p>
       </div>
     </section>
   </main>
