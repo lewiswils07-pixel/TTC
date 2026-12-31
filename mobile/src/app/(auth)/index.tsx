@@ -20,7 +20,7 @@ export default function Welcome() {
         <Logo height={96} />
         <H1 style={{ textAlign: 'center' }}>{brand.tagline}</H1>
         <P muted style={{ textAlign: 'center' }}>
-          A members’ club for people who love to travel. See who’s going where you are, and plan trips together.
+          A members’ club for travellers, solo or together. See who’s going, and plan trips together.
         </P>
       </View>
       <View style={{ paddingHorizontal: space[5], paddingBottom: space[4], gap: space[3] }}>

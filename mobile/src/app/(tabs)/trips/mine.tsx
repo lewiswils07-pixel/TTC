@@ -85,12 +85,7 @@ export default function MyTripsPage() {
           )
         })}
         <Card style={{ padding: 0 }}>
-          <Row
-            title="Travel as a group"
-            detail="Join or start a small group for one of your trips"
-            icon={<UsersRound size={22} color={colors.inkSoft} />}
-            onPress={() => router.push('/chats/groups')}
-          />
+          <Row title="Travel as a group" detail="Join or start a group for a trip" icon={<UsersRound size={22} color={colors.inkSoft} />} onPress={() => router.push('/chats/groups')} />
           <Row title="Going when you are" detail="See the exact days you overlap" icon={<CalendarDays size={22} color={colors.inkSoft} />} onPress={() => router.push('/trips/same-time')} last />
         </Card>
         <PopularPlaces />

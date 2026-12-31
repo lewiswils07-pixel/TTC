@@ -2,7 +2,7 @@
 // The iPhone version of the web app's Chat screen, using the same data code (../app/src/lib/chat.ts).
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router'
 import { useHeaderHeight } from 'expo-router/react-navigation'
-import { ArrowUp, Ellipsis, ShieldCheck, X } from 'lucide-react-native'
+import { ArrowUp, CalendarDays, Ellipsis, MessageCircle, ShieldCheck, X } from 'lucide-react-native'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActionSheetIOS, ActivityIndicator, FlatList, KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native'
 import {
@@ -30,7 +30,7 @@ import { tripsTogether, type TripTogether } from '@lib/together'
 import { useMyProfile } from '@lib/useMyProfile'
 import { DateOverlap } from '../../../../screens/trips/overlap'
 import { CityPhoto } from '../../../../ui/cityphoto'
-import { Avatar, Button, Loading, Notice, P, s as kit, tap } from '../../../../ui/kit'
+import { Avatar, Button, EmptyNote, Loading, Notice, P, s as kit, tap } from '../../../../ui/kit'
 import { onBlocked, safetyMenu } from '../../../../ui/safety'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { colors, fonts, radius, space } from '../../../../theme'
@@ -181,11 +181,7 @@ export default function Chat() {
             <GuideCard />
             {!group && other.profile_id && <TripsTogether profileId={other.profile_id} name={other.display_name} canPlan={other.can_message} />}
             {more && <ActivityIndicator color={colors.muted} />}
-            {!more && messages.length === 0 && !group && (
-              <P muted style={{ textAlign: 'center' }}>
-                You’re connected. Say hello!
-              </P>
-            )}
+            {!more && messages.length === 0 && !group && <EmptyNote icon={<MessageCircle size={18} color={colors.inkSoft} />}>You’re connected. Say hello!</EmptyNote>}
           </View>
         }
         renderItem={({ item }) => {
@@ -401,7 +397,7 @@ function GroupDatesView({ group, me }: { group: Group & { city: string; start_da
   return (
     <View style={{ paddingHorizontal: space[4], paddingBottom: space[3], gap: space[2] }}>
       <DateOverlap city={group.city} mine={mine ? { start: mine.start_date, end: mine.end_date } : { start: group.start_date, end: group.end_date }} others={others} />
-      {others.length === 0 && <Text style={kit.hint}>No one else has added their dates for {group.city} yet.</Text>}
+      {others.length === 0 && <EmptyNote icon={<CalendarDays size={18} color={colors.inkSoft} />}>No one else has added their dates for {group.city} yet.</EmptyNote>}
     </View>
   )
 }

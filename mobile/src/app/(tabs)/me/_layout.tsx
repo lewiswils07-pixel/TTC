@@ -17,6 +17,9 @@ export default function TabStack() {
         headerLargeTitleStyle: { fontFamily: fonts.serif, color: colors.ink },
         headerBackButtonDisplayMode: 'minimal',
       }}
-    />
+    >
+      {/* The first screen carries its own title ("Your profile"), as on the web app. */}
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+    </Stack>
   )
 }

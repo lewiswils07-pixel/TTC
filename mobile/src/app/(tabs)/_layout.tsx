@@ -9,7 +9,7 @@ import { useMyProfile } from '@lib/useMyProfile'
 import { colors, fonts } from '../../theme'
 import { TabBarContext } from '../../ui/tabbar'
 
-const badge = (n = 0) => (n > 9 ? '9+' : String(n))
+const badge = (n: number) => (n > 9 ? '9+' : String(n))
 
 export default function TabsLayout() {
   const { session } = useSession()
@@ -45,7 +45,8 @@ export default function TabsLayout() {
         <NativeTabs.Trigger name="chats">
           <NativeTabs.Trigger.Icon sf={{ default: 'bubble.left.and.bubble.right', selected: 'bubble.left.and.bubble.right.fill' }} />
           <NativeTabs.Trigger.Label>Chats</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Badge hidden={chats === 0}>{badge(chats)}</NativeTabs.Trigger.Badge>
+          {/* Only when something is waiting: a "0" badge still showed with hidden (Lewis, 30 Dec). */}
+          {chats > 0 && <NativeTabs.Trigger.Badge>{badge(chats)}</NativeTabs.Trigger.Badge>}
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="me">
           <NativeTabs.Trigger.Icon sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }} />

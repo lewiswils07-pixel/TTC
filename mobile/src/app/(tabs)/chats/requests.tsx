@@ -1,7 +1,7 @@
 // Requests: members who'd like to connect with you (their note, what you share, Accept or Not now),
 // then requests you've sent that are waiting for a reply. Same wording as the web app's Connections.tsx.
-import { router, Stack } from 'expo-router'
-import { ChevronDown, Ellipsis, Plane } from 'lucide-react-native'
+import { router } from 'expo-router'
+import { ChevronDown, Ellipsis, Plane, UserPlus } from 'lucide-react-native'
 import { useCallback, useEffect, useState } from 'react'
 import { Alert, Pressable, Text, View } from 'react-native'
 import { keep, peek, remember } from '@lib/cache'
@@ -19,6 +19,7 @@ import { refreshTabCounts } from '@lib/tabCounts'
 import { useMyProfile } from '@lib/useMyProfile'
 import { CardBack } from '../../../ui/extras'
 import { Avatar, Button, Card, Empty, H2, Label, Loading, Notice, P, Page, Row, s as kit } from '../../../ui/kit'
+import { ChatNav } from '../../../ui/chatnav'
 import { WhatYouShare } from '../../../ui/person'
 import { onBlocked, safetyMenu } from '../../../ui/safety'
 import { go } from '../../../ui/links'
@@ -86,16 +87,16 @@ export default function Requests() {
   const sent = items?.filter((c) => c.status === 'pending' && c.direction === 'sent') ?? []
   return (
     <>
-      <Stack.Screen options={{ title: 'Requests' }} />
       <Page>
+        <ChatNav current="requests" requests={items ? received.length : undefined} />
         <Notice kind="success" text={status} />
         <Notice text={error} />
         {!items && !error && <Loading label="Loading your requests…" />}
         {items && received.length > 0 && <P muted>Members who’d like to connect with you.</P>}
         {items && received.length === 0 && (
-          <Empty title="No requests right now" text="When a member asks to connect, you’ll see it here. Adding a trip helps people find you.">
-            <Button title="Add a trip" onPress={() => go('/trips/new')} style={{ alignSelf: 'stretch' }} />
-            <Button kind="secondary" title="Back to your chats" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+          <Empty title="No requests right now" text="When a member asks to connect, you’ll see it here. Adding a trip helps people find you." icon={<UserPlus size={16} color={colors.ink} />}>
+            <Button title="Add a trip" onPress={() => go('/trips/new')} />
+            <Button kind="secondary" title="Back to your chats" onPress={() => router.dismissTo('/chats')} />
           </Empty>
         )}
         {received.map((c) => (

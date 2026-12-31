@@ -1,6 +1,7 @@
 // Travel groups: invites waiting for you, your groups and their chats, a way to start one, and groups to join
 // (as the web app's /groups).
-import { router, Stack, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router'
+import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router'
+import { UsersRound } from 'lucide-react-native'
 import { useCallback, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { peek, remember } from '@lib/cache'
@@ -12,6 +13,7 @@ import { OpenGroups } from '../../../../screens/groups/open'
 import { PopularGroups, SuggestedGroups } from '../../../../screens/groups/suggested'
 import { GroupTile } from '../../../../screens/groups/tile'
 import { colors, fonts, space } from '../../../../theme'
+import { ChatNav } from '../../../../ui/chatnav'
 import { Button, Card, Empty, Label, Loading, Notice, P, Page, s as kit, tap } from '../../../../ui/kit'
 
 export default function Groups() {
@@ -61,15 +63,15 @@ export default function Groups() {
     }
   }
 
-  if (groups === undefined && !error) return <Loading label="Loading your groups…" />
   const invites = groups?.filter((g) => g.my_status === 'invited') ?? []
   const joined = groups?.filter((g) => g.my_status === 'joined') ?? []
   const chats = new Map((conversations ?? []).map((c) => [c.id, c]))
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Travel groups' }} />
       <Page>
+        <ChatNav current="groups" />
+        {groups === undefined && !error && <Loading label="Loading your groups…" />}
         <Notice text={error} />
         <Notice text={done} kind="success" />
         {invites.length > 0 && (
@@ -96,8 +98,8 @@ export default function Groups() {
           </>
         )}
         <Label>Your groups</Label>
-        {joined.length === 0 ? (
-          <Empty title="No groups yet" text="Join one below, or start your own." />
+        {groups === undefined ? null : joined.length === 0 ? (
+          <Empty title="No groups yet" text="Join one below, or start your own." icon={<UsersRound size={16} color={colors.ink} />} />
         ) : (
           <Card style={{ padding: 0 }}>
             {joined.map((g, i) => {

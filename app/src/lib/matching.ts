@@ -64,9 +64,9 @@ export function fitWords(score: number): string {
   return 'Worth a look'
 }
 
-/** "Museums", "Museums and Theatre", "Museums, Theatre and 2 more". */
+/** "Museums", "Museums and Theatre", "Museums, Theatre and Wine", "Museums, Theatre and 2 more". */
 export function listLabels(labels: string[], max = 2): string {
-  if (labels.length <= max) return labels.join(' and ')
+  if (labels.length <= max) return labels.length > 2 ? `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}` : labels.join(' and ')
   const rest = labels.length - max
   return `${labels.slice(0, max).join(', ')} and ${rest} more`
 }
