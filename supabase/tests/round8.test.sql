@@ -1,6 +1,6 @@
 -- pgTAP: round 8 (23 Oct): suggested groups, new interests, stand-in verification.
 begin;
-select plan(14);
+select plan(16);
 
 create function pg_temp.sign_in_as(member uuid) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', member, 'role', 'authenticated')::text, true);
@@ -28,11 +28,17 @@ select is((select reason from public.suggested_groups() where kind = 'interest' 
 select isnt(public.join_suggested_group('place', 2267057), null, 'joining makes the group');
 select is((select club from public.my_groups()), true, 'it shows in my groups as one of ours');
 select isnt((select conversation_id from public.my_groups()), null, 'with its chat');
-select is_empty($$select 1 from public.suggested_groups() where kind = 'place'$$, 'and leaves my suggestions');
+select is_empty($$select 1 from public.suggested_groups() where kind = 'place' and topic_id = 2267057$$, 'and leaves my suggestions');
 select public.join_suggested_group('interest', 1);
 select public.join_suggested_group('interest', 2);
 select throws_ok($$select public.join_suggested_group('interest', 3)$$, '23514', 'Free members can join up to 3 suggested groups', 'free members can be in 3');
 reset role;
+
+-- Starter groups (30 Dec): a member with no trips or interests still sees ready-made groups.
+select pg_temp.sign_in_as(pg_temp.m(3));
+select ok((select count(*) from public.suggested_groups() where reason = 'Starter group') >= 5, 'a new member sees starter groups');
+reset role;
+select isnt((select c.id from public.conversations c join public.groups g on g.id = c.group_id where g.club_city_id = 3128760), null, 'starter groups have their chat ready');
 
 select pg_temp.sign_in_as(pg_temp.m(2));
 select isnt(public.join_suggested_group('interest', 1), null, 'a second member joins');
