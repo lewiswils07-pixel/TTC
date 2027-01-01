@@ -212,3 +212,18 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .btn, .num { transition: none; }
 }
+
+/* Top links */
+h2[id], section[id] { scroll-margin-top: 96px; }
+.nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.nav a { color: var(--ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
+@media (max-width: 640px) {
+  .nav-how { display: none; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 0.875rem; }
+}
+@media (max-width: 400px) {
+  .top-row .btn-small { display: none; }
+  .top-row { padding-right: 18px; }
+}
