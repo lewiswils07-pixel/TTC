@@ -214,7 +214,6 @@ p { margin: 0 0 1em; }
 }
 
 /* Top links */
-h2[id], section[id] { scroll-margin-top: 96px; }
 .nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
 .nav a { color: var(--ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
