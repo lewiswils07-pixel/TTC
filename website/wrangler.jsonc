@@ -7,5 +7,10 @@
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"
-  }
+  },
+  // Web addresses for the site. Cloudflare creates the DNS records itself.
+  "routes": [
+    { "pattern": "sodaliscollective.com", "custom_domain": true },
+    { "pattern": "www.sodaliscollective.com", "custom_domain": true }
+  ]
 }
