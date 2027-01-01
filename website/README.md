@@ -5,9 +5,11 @@ One simple page: what we do, our aim and a waiting-list form (first name + email
 - Form saves to the Supabase `waitlist` table (already live). See the list in Supabase: Table Editor -> waitlist.
 - Colours and fonts match the app (`app/brand.json`, `app/src/assets/fonts`).
 
-## Put it online (Cloudflare Pages, free)
+## Put it online (Cloudflare Workers, free)
 
-1. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git -> pick the TTC repo.
-2. Project name `sodalis-website`, production branch `main`.
-3. Build settings: Framework preset None, build command empty, build output directory `website`.
-4. Save and Deploy. Then Custom domains -> add `sodaliscollective.com` (and `www.sodaliscollective.com`).
+Cloudflare now sets new sites up as Workers. `wrangler.jsonc` in this folder holds the settings (files in `.assetsignore` are not published).
+
+1. Cloudflare dashboard -> Workers & Pages -> Create application -> From Git repository -> Continue with GitHub -> pick the TTC repo.
+2. Project name `sodalis-website` (must match `name` in wrangler.jsonc). Build command empty. Deploy command left as `npx wrangler deploy`.
+3. Advanced settings -> Path (root directory): `website`. Then Deploy.
+4. Open the Worker -> Settings -> Domains & Routes -> Add -> Custom Domain -> `sodaliscollective.com` (and `www.sodaliscollective.com`).

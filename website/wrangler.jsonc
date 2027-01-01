@@ -1,0 +1,11 @@
+// Cloudflare settings for the website (sodaliscollective.com).
+// The website is a Cloudflare Worker that only serves the files in this folder.
+// In Cloudflare the project is called "sodalis-website" and its root directory (Path) is "website".
+{
+  "name": "sodalis-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
